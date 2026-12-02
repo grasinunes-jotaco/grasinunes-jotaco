@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acompanhamento · Cristiano Demartini</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --paper:#EFF2F1;--surface:#fff;--surface-2:#F7F9F8;--sunk:#E2E7E6;--ink:#121921;--ink-2:#333E48;--muted:#56606A;
+  --line:#D4DAD9;--line-2:#E3E8E7;--accent:#2B4C7E;--accent-2:#1E3759;--accent-soft:#E4EAF3;
+  --ok:#1B6E45;--ok-soft:#DFEDE6;--warn:#8A5D06;--warn-soft:#F4EBD6;--late:#A82E26;--late-soft:#F7E3E0;--idle:#6B767F;--idle-soft:#E6EAEA;
+  --capa:#121921;--capa-ink:#F4F6F5;--capa-ink-2:#A8B4BC;--capa-accent:#9BBDEC;--capa-line:#2A343D;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0E1317;--surface:#171E25;--surface-2:#1B232A;--sunk:#222B33;--ink:#EEF2F2;--ink-2:#C2CBCE;--muted:#A3AFB6;
+  --line:#2B353D;--line-2:#222B32;--accent:#8CB2E6;--accent-2:#B0CBF0;--accent-soft:#1B2A3B;
+  --ok:#5FB888;--ok-soft:#15271E;--warn:#DBA845;--warn-soft:#2A2314;--late:#E8857A;--late-soft:#2E1A18;--idle:#97A3AB;--idle-soft:#222B32;
+  --capa:#1A232B;--capa-ink:#EEF2F2;--capa-ink-2:#A6B2B9;--capa-accent:#8CB2E6;--capa-line:#2D3942;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.in{max-width:1000px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);margin:0;letter-spacing:-.012em;text-wrap:balance}
+.eyebrow{font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+.capa{background:var(--capa);color:var(--capa-ink)}
+.capa .in{padding-block:34px 30px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:22px 40px}
+.capa .eyebrow{color:var(--capa-accent)}
+.capa h1{font-size:clamp(30px,5vw,44px);font-weight:800;line-height:1.04;margin-top:9px}
+.capa .sub{color:var(--capa-ink-2);margin-top:9px;max-width:60ch;font-size:14.5px}
+.meta{display:flex;flex-wrap:wrap;margin:0;gap:14px 0}
+.meta div{padding:0 20px;border-left:1px solid var(--capa-line);min-width:110px}
+.meta div:first-child{padding-left:0;border-left:none}
+.meta dt{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--capa-ink-2)}
+.meta dd{margin:5px 0 0;font-family:var(--mono);font-size:14.5px;font-weight:500}
+main.in{padding-block:30px 56px;display:flex;flex-direction:column;gap:30px}
+.msg{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:7px;padding:18px 22px}
+.msg p{font-family:var(--display);font-weight:500;font-size:clamp(17px,2.1vw,21px);line-height:1.38;margin:8px 0 0;max-width:60ch}
+.placar{background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:20px 22px;display:flex;flex-direction:column;gap:14px}
+.num{font-family:var(--display);font-weight:700;font-size:34px;line-height:1;display:flex;align-items:baseline;gap:9px;font-variant-numeric:tabular-nums}
+.num span{font-family:var(--body);font-size:14px;font-weight:500;color:var(--muted)}
+.barra{display:flex;height:11px;border-radius:99px;overflow:hidden;background:var(--sunk)}
+.barra i{display:block;height:100%}
+.s-real{background:var(--ok)}.s-agend{background:var(--accent)}.s-rem{background:var(--warn)}
+.chaves{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:13.5px;color:var(--ink-2)}
+.chaves li{display:flex;align-items:center;gap:8px}.chaves b{font-family:var(--mono)}
+.sw{width:11px;height:11px;border-radius:2px;display:inline-block}
+.head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px 18px;padding-bottom:11px;margin-bottom:16px;border-bottom:2px solid var(--ink)}
+.head h2{font-size:20px;font-weight:600}
+.head .c{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.lista{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.item{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:14px 16px;border-top:1px solid var(--line-2);border-left:3px solid transparent}
+.item:first-child{border-top:none}
+.item[data-s="Realizado"]{border-left-color:var(--ok);background:var(--surface-2)}
+.item[data-s="Agendado"]{border-left-color:var(--accent)}
+.item[data-s="Remarcado"]{border-left-color:var(--warn)}
+.t{font-weight:500;font-size:15px}
+.sub2{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 14px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.prog{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin-top:4px}
+.track{flex:1;height:7px;background:var(--sunk);border-radius:99px;overflow:hidden}
+.fill{height:100%;background:var(--ok);border-radius:99px}
+.prog b{font-family:var(--mono);font-size:12.5px;min-width:40px;text-align:right}
+.pill{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:3px 8px;border-radius:3px;white-space:nowrap;align-self:start}
+.p-Realizado{background:var(--ok-soft);color:var(--ok)}.p-Agendado{background:var(--accent-soft);color:var(--accent-2)}
+.p-Remarcado{background:var(--warn-soft);color:var(--warn)}.p-Cancelado{background:var(--late-soft);color:var(--late)}
+.p-agendar{background:var(--idle-soft);color:var(--muted)}
+.vazio{background:var(--surface);border:1px dashed var(--line);border-radius:7px;padding:16px 18px;color:var(--ink-2);font-size:14px}
+.res{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.rc{background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.rc .ind{font-family:var(--display);font-weight:700;font-size:24px;color:var(--ok)}
+.rc .d{font-family:var(--mono);font-size:12px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding-top:14px;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.aviso{background:var(--warn-soft);color:var(--warn);border-radius:7px;padding:11px 14px;font-size:14px}
+@media (max-width:560px){.meta div{padding:0 14px}.meta div:nth-child(3){padding-left:0;border-left:none}}
+</style>
+</head>
+<body>
+<header class="capa"><div class="in">
+  <div>
+    <div class="eyebrow">Advisory + Publicidade · Jota Co</div>
+    <h1 id="cliente">Cristiano Demartini</h1>
+    <div class="sub" id="programa">—</div>
+  </div>
+  <dl class="meta">
+    <div><dt>Início</dt><dd id="inicio">—</dd></div>
+    <div><dt>Término</dt><dd id="termino">—</dd></div>
+    <div><dt>Próxima entrega</dt><dd id="proxima">a combinar</dd></div>
+  </dl>
+</div></header>
+
+<main class="in">
+  <div id="aviso"></div>
+  <section class="msg"><div class="eyebrow">Mensagem</div><p id="mensagem">—</p></section>
+
+  <section class="placar">
+    <div class="eyebrow">Entregas do contrato</div>
+    <div class="num" id="placar"><strong>—</strong></div>
+    <div class="barra" id="barra"></div>
+    <ul class="chaves" id="chaves"></ul>
+  </section>
+
+  <section>
+    <div class="head"><h2>Entregas contratadas</h2><span class="c" id="c-ent">—</span></div>
+    <div class="lista" id="entregas"></div>
+  </section>
+
+  <section>
+    <div class="head"><h2>Agenda</h2><span class="c" id="c-ag">—</span></div>
+    <div class="lista" id="agenda"></div>
+  </section>
+
+  <section>
+    <div class="head"><h2>Resultados alcançados</h2><span class="c" id="c-res">—</span></div>
+    <div id="resultados"></div>
+  </section>
+
+  <footer id="rodape">Carregando…</footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var SHEET="1TJyAqeaZZFQhB0pFCLk01kSMkNir29Y_AiBZmdoKMQQ";
+  var REFRESH=60000;
+
+  // Cópia de 02/12/2026, usada se a planilha não puder ser lida
+  var FALLBACK={
+    contrato:{"Cliente":"Cristiano Demartini","Programa":"Advisory + Publicidade · JJ Podcast + Podcast Caio Carneiro + Advisory Joel Jota + Palestra DBX + Talk Caio Carneiro + Diárias Jota Lab","Início do contrato":"A definir","Término previsto":"A definir","Status do contrato":"Ativo","Mensagem para a cliente":"Bem-vindo, Cristiano! Aqui você acompanha em tempo real suas entregas, agendamentos e próximos passos.","Última atualização":"2 de dezembro de 2026"},
+    entregas:[["E1","Gravação do JJ Podcast","Joel Jota","1","Gravação"],["E2","Gravação do Podcast Caio Carneiro","Caio Carneiro","1","Gravação"],["E3","Advisory com Joel Jota","Joel Jota","1","Sessão"],["E4","Palestra DBX — Joel Jota","Joel Jota","1","Palestra"],["E5","Talk Caio Carneiro","Caio Carneiro","1","Talk"],["E6","Diárias da Jota Lab","Jota Lab","5","Diária"]],
+    agenda:[["A01","E1","Gravação do JJ Podcast","A definir","","","A definir","","A agendar","Joel Jota",""],["A02","E2","Gravação do Podcast Caio Carneiro","A definir","","","A definir","","A agendar","Caio Carneiro",""],["A03","E3","Advisory com Joel Jota","A definir","","","A definir","","A agendar","Joel Jota",""],["A04","E4","Palestra DBX — Joel Jota","A definir","","","Presencial","","A agendar","Joel Jota",""],["A05","E5","Talk Caio Carneiro","A definir","","","A definir","","A agendar","Caio Carneiro",""],["A06","E6","Diária Jota Lab #1","A definir","","","A definir","","A agendar","Jota Lab",""],["A07","E6","Diária Jota Lab #2","A definir","","","A definir","","A agendar","Jota Lab",""],["A08","E6","Diária Jota Lab #3","A definir","","","A definir","","A agendar","Jota Lab",""],["A09","E6","Diária Jota Lab #4","A definir","","","A definir","","A agendar","Jota Lab",""],["A10","E6","Diária Jota Lab #5","A definir","","","A definir","","A agendar","Jota Lab",""]],
+    resultados:[]
+  };
+
+  function $(id){return document.getElementById(id)}
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+  function csvUrl(aba){return "https://docs.google.com/spreadsheets/d/"+SHEET+"/gviz/tq?tqx=out:csv&headers=1&sheet="+encodeURIComponent(aba)+"&_="+Date.now()}
+  function parseCSV(t){var r=[],row=[],cur="",q=false;for(var i=0;i<t.length;i++){var c=t[i];
+    if(q){if(c=='"'){if(t[i+1]=='"'){cur+='"';i++}else q=false}else cur+=c}
+    else if(c=='"')q=true;else if(c==','){row.push(cur);cur=""}else if(c=='\n'){row.push(cur);r.push(row);row=[];cur=""}else if(c!='\r')cur+=c}
+    if(cur||row.length){row.push(cur);r.push(row)}return r}
+  function ler(aba){return fetch(csvUrl(aba),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.text()}).then(function(t){
+    if(/^\s*</.test(t))throw new Error("privada");return parseCSV(t).slice(1)})}
+  function vazioL(r){return !r||r.every(function(c){return !String(c||"").trim()})}
+
+  // dd/mm/aaaa -> Date
+  function toDate(s){var m=String(s||"").match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);return m?new Date(+m[3],+m[2]-1,+m[1]):null}
+  function stNorm(s){s=String(s||"").trim();return s||"A agendar"}
+
+  function render(d,origem){
+    var c=d.contrato;
+    $("cliente").textContent=c["Cliente"]||"Cristiano Demartini";
+    $("programa").textContent=c["Programa"]||"—";
+    $("inicio").textContent=c["Início do contrato"]||"A definir";
+    $("termino").textContent=c["Término previsto"]||"A definir";
+    $("mensagem").textContent=c["Mensagem para a cliente"]||"—";
+
+    var ag=d.agenda.filter(function(r){return !vazioL(r)&&r[2]});
+    var ent=d.entregas.filter(function(r){return !vazioL(r)&&r[0]});
+
+    // progresso: agendamentos ligados a entregas
+    var lig=ag.filter(function(r){return r[1]});
+    var tot=ent.reduce(function(a,e){return a+(parseInt(e[3],10)||1)},0)||lig.length;
+    var cont={Realizado:0,Agendado:0,Remarcado:0};
+    lig.forEach(function(r){var s=stNorm(r[8]);if(cont[s]!=null)cont[s]++});
+    var falta=Math.max(0,tot-cont.Realizado-cont.Agendado-cont.Remarcado);
+    var pl=$("placar");pl.replaceChildren();pl.appendChild(el("strong",null,cont.Realizado+" de "+tot));pl.appendChild(el("span",null,"entregas realizadas"));
+    var ba=$("barra");ba.replaceChildren();
+    [["Realizado","s-real"],["Agendado","s-agend"],["Remarcado","s-rem"]].forEach(function(x){if(cont[x[0]]&&tot){var i=el("i",x[1]);i.style.width=(cont[x[0]]/tot*100)+"%";ba.appendChild(i)}});
+    var ch=$("chaves");ch.replaceChildren();
+    [["Realizado","realizadas","var(--ok)"],["Agendado","agendadas","var(--accent)"],["Remarcado","remarcadas","var(--warn)"]].forEach(function(x){
+      var li=el("li");var s=el("span","sw");s.style.background=x[2];li.appendChild(s);li.appendChild(el("b",null,cont[x[0]]));li.appendChild(el("span",null,x[1]));ch.appendChild(li)});
+    var li=el("li");var s=el("span","sw");s.style.background="var(--sunk)";li.appendChild(s);li.appendChild(el("b",null,falta));li.appendChild(el("span",null,"a agendar"));ch.appendChild(li);
+
+    // entregas
+    var le=$("entregas");le.replaceChildren();
+    ent.forEach(function(e){
+      var q=parseInt(e[3],10)||1;var feitas=lig.filter(function(r){return r[1]===e[0]&&stNorm(r[8])==="Realizado"}).length;
+      var it=el("div","item");it.setAttribute("data-s",feitas>=q?"Realizado":"");
+      it.appendChild(el("div","t",e[1]));
+      var st=feitas>=q?"Realizado":(lig.some(function(r){return r[1]===e[0]&&stNorm(r[8])==="Agendado"})?"Agendado":"A agendar");
+      it.appendChild(el("span","pill p-"+(st==="A agendar"?"agendar":st),st));
+      var sub=el("div","sub2");sub.appendChild(el("span",null,e[4]||""));sub.appendChild(el("span",null,e[2]||""));sub.appendChild(el("span",null,q+(q>1?" unidades":" unidade")));it.appendChild(sub);
+      var pr=el("div","prog");var tr=el("div","track");var f=el("div","fill");f.style.width=Math.min(100,feitas/q*100)+"%";tr.appendChild(f);pr.appendChild(tr);pr.appendChild(el("b",null,feitas+"/"+q));it.appendChild(pr);
+      le.appendChild(it)});
+    $("c-ent").textContent=ent.length+" itens";
+
+    // agenda: com data primeiro, por data
+    var la=$("agenda");la.replaceChildren();
+    var ord=ag.slice().sort(function(a,b){var da=toDate(a[4]),db=toDate(b[4]);if(da&&db)return da-db;if(da)return -1;if(db)return 1;return String(a[0]).localeCompare(String(b[0]))});
+    ord.forEach(function(r){
+      var stt=stNorm(r[8]);var it=el("div","item");it.setAttribute("data-s",stt);
+      it.appendChild(el("div","t",r[2]));
+      it.appendChild(el("span","pill p-"+(stt==="A agendar"?"agendar":stt),stt));
+      var sub=el("div","sub2");
+      sub.appendChild(el("span",null,r[4]?(r[4]+(r[5]?" · "+r[5]:"")):(r[3]&&r[3]!=="A definir"?r[3]:"data a definir")));
+      if(r[6])sub.appendChild(el("span",null,r[6]));
+      if(r[7]){if(/^https?:\/\//.test(r[7])){var a=el("a",null,"link");a.href=r[7];a.target="_blank";a.rel="noopener";a.style.color="var(--accent)";sub.appendChild(a)}else sub.appendChild(el("span",null,r[7]))}
+      if(r[9])sub.appendChild(el("span",null,r[9]));
+      it.appendChild(sub);
+      if(r[10]){var o=el("div","sub2");o.style.fontFamily="var(--body)";o.textContent=r[10];it.appendChild(o)}
+      la.appendChild(it)});
+    var hoje=new Date();hoje.setHours(0,0,0,0);
+    var prox=ord.filter(function(r){var dt=toDate(r[4]);return dt&&dt>=hoje&&stNorm(r[8])==="Agendado"})[0];
+    $("proxima").textContent=prox?prox[4]+(prox[5]?" "+prox[5]:""):"a combinar";
+    $("c-ag").textContent=ag.length+" agendamentos";
+
+    // resultados
+    var rs=d.resultados.filter(function(r){return !vazioL(r)&&r[1]}).sort(function(a,b){return (toDate(b[0])||0)-(toDate(a[0])||0)});
+    var lr=$("resultados");lr.replaceChildren();
+    if(!rs.length){lr.appendChild(el("div","vazio","Os resultados aparecem aqui conforme forem alcançados."))}
+    else{var g=el("div","res");rs.forEach(function(r){var cd=el("div","rc");cd.appendChild(el("div","d",r[0]));cd.appendChild(el("h3",null,r[1]));
+      if(r[2])cd.appendChild(el("div","ind",r[2]));if(r[3]||r[4])cd.appendChild(el("div","d",(r[3]||"—")+" → "+(r[4]||"—")));
+      if(r[6])cd.appendChild(el("div",null,r[6]));g.appendChild(cd)});lr.appendChild(g)}
+    $("c-res").textContent=rs.length?rs.length+" registros":"—";
+
+    $("rodape").textContent=(origem==="vivo"?"Dados ao vivo · ":"Cópia local · ")+"Última atualização: "+(c["Última atualização"]||"—");
+  }
+
+  function carregar(){
+    Promise.all([ler("Contrato"),ler("Entregas"),ler("Agendamentos"),ler("Resultados").catch(function(){return[]})]).then(function(x){
+      var c={};x[0].forEach(function(r){if(r[0])c[r[0].trim()]=r[1]||""});
+      render({contrato:c,entregas:x[1],agenda:x[2],resultados:x[3]},"vivo");$("aviso").replaceChildren();
+    }).catch(function(){
+      render(FALLBACK,"local");
+    });
+  }
+  render(FALLBACK,"local");
+  carregar();
+  setInterval(carregar,REFRESH);
+})();
+</script>
+</body>
+</html>
