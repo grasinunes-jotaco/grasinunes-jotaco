@@ -72,8 +72,10 @@ main.in{padding-block:30px 56px;display:flex;flex-direction:column;gap:30px}
 .rc .ind{font-family:var(--display);font-weight:700;font-size:24px;color:var(--ok)}
 .rc .d{font-family:var(--mono);font-size:12px;color:var(--muted)}
 footer{border-top:1px solid var(--line);padding-top:14px;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.metas{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
 .meta-ano{background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:20px 22px;display:flex;flex-direction:column;gap:6px}
 .meta-v{font-family:var(--display);font-weight:800;font-size:clamp(34px,6vw,48px);line-height:1;color:var(--ok);font-variant-numeric:tabular-nums}
+.meta-v.txt{font-size:clamp(22px,3.4vw,28px);line-height:1.2}
 .aviso{background:var(--warn-soft);color:var(--warn);border-radius:7px;padding:11px 14px;font-size:14px}
 @media (max-width:560px){.meta div{padding:0 14px}.meta div:nth-child(3){padding-left:0;border-left:none}}
 </style>
@@ -94,7 +96,7 @@ footer{border-top:1px solid var(--line);padding-top:14px;font-family:var(--mono)
 
 <main class="in">
   <div id="aviso"></div>
-  <section class="meta-ano" id="meta-box" hidden><div class="eyebrow" id="meta-rot">Meta 2027</div><div class="meta-v" id="meta-v">—</div></section>
+  <section class="metas" id="metas" hidden></section>
   <section class="msg"><div class="eyebrow">Mensagem</div><p id="mensagem">—</p></section>
 
   <section class="placar">
@@ -130,7 +132,7 @@ footer{border-top:1px solid var(--line);padding-top:14px;font-family:var(--mono)
 
   // Cópia de 02/12/2026, usada se a planilha não puder ser lida
   var FALLBACK={
-    contrato:{"Cliente":"Cristiano Demartini","Programa":"Advisory + Publicidade · JJ Podcast + Podcast Caio Carneiro + Advisory Joel Jota + Palestra DBX + Talk Caio Carneiro + Diárias Jota Lab","Início do contrato":"Janeiro de 2027","Término previsto":"Dezembro de 2027","Status do contrato":"Ativo","Mensagem para a cliente":"Bem-vindo, Cristiano! Aqui você acompanha em tempo real suas entregas, agendamentos e próximos passos.","Última atualização":"2 de dezembro de 2026","Meta 2027":"R$ 60 milhões"},
+    contrato:{"Cliente":"Cristiano Demartini","Programa":"Advisory + Publicidade · JJ Podcast + Podcast Caio Carneiro + Advisory Joel Jota + Palestra DBX + Talk Caio Carneiro + Diárias Jota Lab","Início do contrato":"Janeiro de 2027","Término previsto":"Dezembro de 2027","Status do contrato":"Ativo","Mensagem para a cliente":"Bem-vindo, Cristiano! Aqui você acompanha em tempo real suas entregas, agendamentos e próximos passos.","Última atualização":"2 de dezembro de 2026","Meta 2027":"R$ 60 milhões","Objetivo 2027":"Estar entre os 10 da Blue Table"},
     entregas:[["E1","Gravação do JJ Podcast","Joel Jota","1","Gravação"],["E2","Gravação do Podcast Caio Carneiro","Caio Carneiro","1","Gravação"],["E3","Advisory com Joel Jota","Joel Jota","1","Sessão"],["E4","Palestra DBX — Joel Jota","Joel Jota","1","Palestra"],["E5","Talk Caio Carneiro","Caio Carneiro","1","Talk"],["E6","Diárias da Jota Lab","Jota Lab","5","Diária"]],
     agenda:[["A01","E1","Gravação do JJ Podcast","agosto 2027","13/08/2027","14:00","A definir","","Agendado","Joel Jota","14h às 16h · com João Adib · no lugar da Palestra DBX, que estava marcada nesse horário."],["A02","E2","Gravação do Podcast Caio Carneiro","A definir","","","A definir","","A agendar","Caio Carneiro",""],["A03","E3","Advisory com Joel Jota","A definir","","","A definir","","A agendar","Joel Jota",""],["A04","E4","Palestra DBX — Joel Jota","A definir","","","Presencial","","A agendar","Joel Jota","Estava em 13/08/2027 (14h–16h); a data passou para o JJ Podcast. Reagendar a palestra."],["A05","E5","Talk Caio Carneiro","A definir","","","A definir","","A agendar","Caio Carneiro",""],["A06","E6","Diária Jota Lab #1","A definir","","","A definir","","A agendar","Jota Lab",""],["A07","E6","Diária Jota Lab #2","A definir","","","A definir","","A agendar","Jota Lab",""],["A08","E6","Diária Jota Lab #3","A definir","","","A definir","","A agendar","Jota Lab",""],["A09","E6","Diária Jota Lab #4","A definir","","","A definir","","A agendar","Jota Lab",""],["A10","E6","Diária Jota Lab #5","A definir","","","A definir","","A agendar","Jota Lab",""]],
     resultados:[]
@@ -158,8 +160,11 @@ footer{border-top:1px solid var(--line);padding-top:14px;font-family:var(--mono)
     $("inicio").textContent=c["Início do contrato"]||"A definir";
     $("termino").textContent=c["Término previsto"]||"A definir";
     $("mensagem").textContent=c["Mensagem para a cliente"]||"—";
-    var mk=Object.keys(c).filter(function(k){return /^meta/i.test(k)})[0];
-    if(mk&&c[mk]){$("meta-rot").textContent=mk;$("meta-v").textContent=c[mk];$("meta-box").hidden=false}else{$("meta-box").hidden=true}
+    var mb=$("metas");mb.replaceChildren();
+    Object.keys(c).filter(function(k){return /^(meta|objetivo)/i.test(k)&&c[k]}).forEach(function(k){
+      var b=el("div","meta-ano");b.appendChild(el("div","eyebrow",k));
+      b.appendChild(el("div","meta-v"+(/\d/.test(c[k])&&c[k].length<20?"":" txt"),c[k]));mb.appendChild(b)});
+    mb.hidden=!mb.children.length;
 
     var ag=d.agenda.filter(function(r){return !vazioL(r)&&r[2]});
     var ent=d.entregas.filter(function(r){return !vazioL(r)&&r[0]});
