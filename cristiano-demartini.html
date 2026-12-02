@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cristiano Demartini — Joel Jota Co</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f5f7;--bg2:#fff;--bg3:#f0f1f5;--bg4:#e8eaef;--bg5:#d8dae3;
+  --b1:rgba(0,0,0,.07);--b2:rgba(0,0,0,.12);
+  --text:#111827;--text2:#4b5563;--text3:#9ca3af;
+  --blue:#1d6fdb;--blue2:#1558b8;--bluebg:rgba(29,111,219,.08);--blueb:rgba(29,111,219,.22);
+  --green:#0e9964;--gnbg:rgba(14,153,100,.08);--gnb:rgba(14,153,100,.22);
+  --amber:#b45309;--ambg:rgba(180,83,9,.08);--amb:rgba(180,83,9,.22);
+  --red:#dc2626;--rdbg:rgba(220,38,38,.08);--rdb:rgba(220,38,38,.22);
+  --r:10px;--rl:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;font-size:16px;line-height:1.55}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 20px 60px}
+.hdr{background:#fff;border-bottom:1px solid var(--b1);padding:0 20px;position:sticky;top:0;z-index:50;box-shadow:0 1px 8px rgba(0,0,0,.06)}
+.hdr-in{max-width:1100px;margin:0 auto;height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-family:'Space Mono',monospace;font-size:15px;font-weight:700;color:var(--blue);letter-spacing:.04em;white-space:nowrap;text-decoration:none}
+.logo span{color:var(--text3)}
+.hdr-right{display:flex;align-items:center;gap:10px}
+.upd{font-size:11px;color:var(--text3);font-weight:500;white-space:nowrap}
+.badge-cfg{background:var(--bg3);border:1px solid var(--b2);color:var(--text3);font-size:11px;font-weight:700;padding:4px 10px;border-radius:6px;cursor:pointer;font-family:'Space Grotesk',sans-serif;letter-spacing:.04em;text-decoration:none}
+.badge-cfg:hover{background:var(--bg4);color:var(--text2)}
+.btn-upd{background:var(--blue);color:#fff;border:none;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;padding:8px 16px;border-radius:var(--r);cursor:pointer;white-space:nowrap}
+.btn-upd:hover{background:var(--blue2)}
+.sh{margin-bottom:18px}
+.st{font-size:24px;font-weight:700;letter-spacing:-.01em}
+.ss{font-size:13px;color:var(--text3);font-weight:500;margin-top:2px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:22px}
+.mc{background:#fff;border:1px solid var(--b1);border-radius:var(--rl);padding:20px 18px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.mc.blue{border-color:var(--blueb);background:linear-gradient(135deg,#f0f6ff,#e8f0ff)}
+.ml{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.12em;font-weight:700;margin-bottom:10px}
+.mv{font-size:26px;font-weight:700;color:var(--text);line-height:1;font-family:'Space Mono',monospace;letter-spacing:-.02em}
+.mv.blue{color:var(--blue)}
+.ms{font-size:12px;color:var(--text3);margin-top:6px;font-weight:500}
+.sl{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.12em;font-weight:700;margin:24px 0 12px;display:flex;align-items:center;gap:10px}
+.sl::after{content:'';flex:1;height:1px;background:var(--b1)}
+.card{background:#fff;border:1px solid var(--b1);border-radius:var(--rl);overflow:hidden;margin-bottom:16px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.card-body{padding:0 18px}
+.dr{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--b1)}
+.dr:last-child{border-bottom:none}
+.num{min-width:28px;height:28px;border-radius:50%;background:var(--bluebg);color:var(--blue);font-family:'Space Mono',monospace;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.iname{font-size:14px;font-weight:600;color:var(--text)}
+.isub{font-size:12px;color:var(--text3);margin-top:2px}
+.pbar{flex:1;height:7px;background:var(--bg5);border-radius:999px;overflow:hidden;min-width:60px}
+.pfill{height:100%;border-radius:999px;transition:width .9s cubic-bezier(.4,0,.2,1)}
+.badge{display:inline-flex;align-items:center;font-size:10px;font-weight:700;padding:3px 8px;border-radius:5px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.bg{background:var(--gnbg);color:var(--green);border:1px solid var(--gnb)}
+.ba{background:var(--ambg);color:var(--amber);border:1px solid var(--amb)}
+.bb{background:var(--bluebg);color:var(--blue2);border:1px solid var(--blueb)}
+.bgray{background:var(--bg4);color:var(--text2);border:1px solid var(--b2)}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 24px;padding:6px 18px}
+.info div{padding:10px 0;border-bottom:1px solid var(--b1);font-size:13px;color:var(--text2)}
+.info b{display:block;font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:2px}
+.src{font-size:11px;color:var(--text3);margin-top:10px}
+.mo{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;align-items:flex-end;justify-content:center}
+.mo.open{display:flex}
+.modal{background:#fff;border-radius:20px 20px 0 0;width:100%;max-width:560px;max-height:92vh;overflow-y:auto}
+.modal-head{padding:22px 22px 16px;border-bottom:1px solid var(--b1)}
+.modal-head h2{font-size:18px;font-weight:700;margin-bottom:4px}
+.modal-head p{font-size:13px;color:var(--text3)}
+.modal-body{padding:20px 22px;font-size:13px;color:var(--text2)}
+.modal-body ol{margin:0 0 14px 18px;line-height:1.8}
+.modal-foot{display:flex;gap:10px;padding:16px 22px;border-top:1px solid var(--b1)}
+.fld label{display:block;font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:7px}
+.fld input{width:100%;padding:10px 14px;border-radius:var(--r);border:1px solid var(--b2);font-family:'Space Grotesk',sans-serif;font-size:14px}
+.btn{padding:9px 16px;border-radius:var(--r);border:1px solid var(--b2);background:transparent;color:var(--text2);font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;cursor:pointer}
+.btnp{background:var(--blue);color:#fff;border-color:transparent}
+@media(max-width:600px){.upd{display:none}.mv{font-size:22px}.logo span{display:none}.hdr-right{gap:6px}.badge-cfg{white-space:nowrap;padding:4px 7px}.btn-upd{padding:7px 10px;font-size:12px}.hdr{padding:0 12px}.logo{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="hdr"><div class="hdr-in">
+  <a class="logo" href="index.html">JOEL JOTA CO <span>/ ADVISORY</span></a>
+  <div class="hdr-right">
+    <span class="upd" id="upd">Dados locais</span>
+    <a class="badge-cfg" id="lnk-sheet" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/12DcndRp9lit8y8UmKW5a4ckRmNJu0FStVIc74ajwtwI/edit">Planilha ↗</a>
+    <button class="badge-cfg" onclick="openCfg()">⚙ Sheets</button>
+    <button class="btn-upd" onclick="load()">↻ Atualizar</button>
+  </div>
+</div></div>
+
+<div class="wrap" id="app"></div>
+
+<div class="mo" id="mo" onclick="if(event.target===this)closeCfg()">
+  <div class="modal">
+    <div class="modal-head"><h2>Conectar com Google Sheets</h2><p>A página lê a aba ENTREGAS da planilha do Cristiano Demartini.</p></div>
+    <div class="modal-body">
+      <ol>
+        <li>Abra a planilha <strong>Cristiano Demartini — Advisory + Publicidade</strong></li>
+        <li><strong>Arquivo → Compartilhar → Publicar na web</strong></li>
+        <li>Publique a aba <strong>ENTREGAS</strong> como <strong>CSV</strong> e cole o link abaixo</li>
+        <li>(Opcional) publique a aba <strong>RESUMO</strong> como CSV também</li>
+      </ol>
+      <div class="fld" style="margin-bottom:14px"><label>URL aba ENTREGAS (CSV)</label><input id="cfg-ent" type="url" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv&gid=..."></div>
+      <div class="fld"><label>URL aba RESUMO (CSV)</label><input id="cfg-res" type="url" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv&gid=..."></div>
+    </div>
+    <div class="modal-foot"><button class="btn" onclick="closeCfg()">Cancelar</button><button class="btn btnp" onclick="saveCfg()">Salvar e carregar</button></div>
+  </div>
+</div>
+
+<script>
+// ── GOOGLE SHEETS (publicar como CSV) ───────────────────────────────
+const SHEET_URLS={ entregas:'', resumo:'' };
+let CFG={};
+try{CFG=JSON.parse(localStorage.getItem('jc_cd_cfg')||'{}')}catch(e){}
+
+// ── DADOS LOCAIS (fallback) ─────────────────────────────────────────
+const RESUMO_LOCAL={
+  cliente:'Cristiano Demartini', modalidade:'Advisory + Publicidade', segmento:'Odontologia/Saúde',
+  seleto:'Sim (desde Jan/26)', periodo:'A definir', v:0, rec:0, resp:'Grasi'
+};
+const ENTREGAS_LOCAL=[
+  {n:1, ent:'Podcast JJ',               tipo:'PUBLICIDADE', resp:'Joel Jota',     data:'', st:'AGENDAR', obs:''},
+  {n:2, ent:'Podcast Caio Carneiro',    tipo:'PUBLICIDADE', resp:'Caio Carneiro', data:'', st:'AGENDAR', obs:''},
+  {n:3, ent:'Advisory Joel Jota',       tipo:'ADVISORY',    resp:'Joel Jota',     data:'', st:'AGENDAR', obs:''},
+  {n:4, ent:'Palestra DBX — Joel Jota', tipo:'PALESTRA',    resp:'Joel Jota',     data:'', st:'AGENDAR', obs:''},
+  {n:5, ent:'Talk Caio Carneiro',       tipo:'PALESTRA',    resp:'Caio Carneiro', data:'', st:'AGENDAR', obs:''},
+  {n:6, ent:'5 diárias JOTA LAB',       tipo:'JOTA LAB',    resp:'Jota Lab',      data:'', st:'AGENDAR', obs:'5 diárias'}
+];
+
+const fmt=n=>Number(n||0).toLocaleString('pt-BR',{maximumFractionDigits:0});
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const num=s=>{const t=String(s||'').replace(/[^\d,.-]/g,'').replace(/\./g,'').replace(',','.');return parseFloat(t)||0};
+
+function parseCSV(txt){
+  const rows=[];let row=[],cur='',q=false;
+  for(let i=0;i<txt.length;i++){
+    const c=txt[i];
+    if(q){ if(c==='"'){ if(txt[i+1]==='"'){cur+='"';i++} else q=false } else cur+=c; }
+    else if(c==='"') q=true;
+    else if(c===','){row.push(cur);cur=''}
+    else if(c==='\n'){row.push(cur);rows.push(row);row=[];cur=''}
+    else if(c!=='\r') cur+=c;
+  }
+  if(cur||row.length){row.push(cur);rows.push(row)}
+  return rows;
+}
+async function fetchCSV(url){
+  const r=await fetch(url+(url.includes('?')?'&':'?')+'cachebust='+Date.now(),{cache:'no-store'});
+  if(!r.ok) throw new Error('HTTP '+r.status);
+  return parseCSV(await r.text());
+}
+
+async function load(){
+  const uEnt=CFG.entregas||SHEET_URLS.entregas, uRes=CFG.resumo||SHEET_URLS.resumo;
+  let ent=ENTREGAS_LOCAL, res={...RESUMO_LOCAL}, src='Dados locais';
+  try{
+    if(uEnt){
+      ent=(await fetchCSV(uEnt)).slice(1).filter(r=>r[1]).map(r=>({n:r[0],ent:r[1],tipo:r[2],resp:r[3],data:r[4],st:(r[5]||'AGENDAR').toUpperCase(),obs:r[6]}));
+      src='Google Sheets';
+    }
+    if(uRes){
+      const m={};(await fetchCSV(uRes)).slice(1).forEach(r=>m[(r[0]||'').trim()]=r[1]);
+      res={cliente:m['Cliente']||res.cliente, modalidade:m['Modalidade']||res.modalidade, segmento:m['Segmento']||res.segmento,
+        seleto:m['Membro SELETO']||res.seleto, periodo:m['Período']||res.periodo,
+        v:num(m['Valor contratado (R$)']), rec:num(m['Valor recebido (R$)']), resp:m['Responsável']||res.resp};
+    }
+  }catch(e){ src='Erro ao ler Sheets — exibindo dados locais'; ent=ENTREGAS_LOCAL; res={...RESUMO_LOCAL}; }
+  document.getElementById('upd').textContent=src+' · '+new Date().toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});
+  render(res,ent);
+}
+
+function render(r,ent){
+  const tot=ent.length, done=ent.filter(e=>e.st==='REALIZADO').length, ag=ent.filter(e=>e.st==='AGENDADO').length;
+  const pctE=tot?Math.round(done/tot*100):0, pctP=r.v?Math.round(r.rec/r.v*100):0;
+  const bc=s=>s==='REALIZADO'?'bg':s==='AGENDADO'?'bb':s==='PENDENTE'?'ba':'bgray';
+  const bar=(p,c)=>`<div class="pbar"><div class="pfill" style="width:${p}%;background:${c}"></div></div>`;
+
+  let h=`<div class="sh"><div class="st">${esc(r.cliente)}</div><div class="ss">${esc(r.modalidade)} · ${esc(r.segmento)}</div></div>
+  <div class="mgrid">
+    <div class="mc blue"><div class="ml">Contratado</div><div class="mv blue">${r.v?'R$'+fmt(r.v):'A definir'}</div><div class="ms">${esc(r.periodo)}</div></div>
+    <div class="mc"><div class="ml">Recebido</div><div class="mv" style="color:var(--green)">R$${fmt(r.rec)}</div><div class="ms">${r.v?pctP+'% pago':'—'}</div></div>
+    <div class="mc"><div class="ml">Entregáveis</div><div class="mv">${done}/${tot}</div><div class="ms">${pctE}% realizado</div></div>
+    <div class="mc"><div class="ml">Agendados</div><div class="mv" style="color:var(--blue)">${ag}</div><div class="ms">${tot-done-ag} a agendar</div></div>
+  </div>
+  <div class="card"><div class="card-body" style="display:flex;align-items:center;gap:12px;padding:16px 18px">
+    <span class="ml" style="margin:0">Progresso</span>${bar(pctE,pctE>=80?'#0e9964':'#1d6fdb')}
+    <span style="font-family:'Space Mono',monospace;font-weight:700;color:var(--blue)">${pctE}%</span>
+  </div></div>
+
+  <div class="sl">Entregáveis</div><div class="card"><div class="card-body">`;
+  ent.forEach((e,i)=>{
+    h+=`<div class="dr"><div class="num">${esc(e.n||i+1)}</div>
+      <div style="flex:1;min-width:0"><div class="iname">${esc(e.ent)}</div>
+      <div class="isub">${esc(e.tipo)} · ${esc(e.resp)}${e.data?' · '+esc(e.data):' · data a definir'}${e.obs?' · '+esc(e.obs):''}</div></div>
+      <span class="badge ${bc(e.st)}">${esc(e.st)}</span></div>`;
+  });
+  h+=`</div></div>
+
+  <div class="sl">Contrato</div><div class="card"><div class="info">
+    <div><b>Cliente</b>${esc(r.cliente)}</div><div><b>Modalidade</b>${esc(r.modalidade)}</div>
+    <div><b>Segmento</b>${esc(r.segmento)}</div><div><b>Membro SELETO</b>${esc(r.seleto)}</div>
+    <div><b>Período</b>${esc(r.periodo)}</div><div><b>Responsável</b>${esc(r.resp)}</div>
+  </div></div>
+  <div class="src">Fonte: planilha "Cristiano Demartini — Advisory + Publicidade" (abas RESUMO e ENTREGAS).</div>`;
+  document.getElementById('app').innerHTML=h;
+}
+
+function openCfg(){document.getElementById('cfg-ent').value=CFG.entregas||'';document.getElementById('cfg-res').value=CFG.resumo||'';document.getElementById('mo').classList.add('open')}
+function closeCfg(){document.getElementById('mo').classList.remove('open')}
+function saveCfg(){
+  CFG={entregas:document.getElementById('cfg-ent').value.trim(),resumo:document.getElementById('cfg-res').value.trim()};
+  try{localStorage.setItem('jc_cd_cfg',JSON.stringify(CFG))}catch(e){}
+  closeCfg();load();
+}
+load();
+</script>
+</body>
+</html>
