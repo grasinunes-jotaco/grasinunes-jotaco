@@ -466,6 +466,11 @@ footer b{font-family:'Space Mono',monospace;color:var(--blue);letter-spacing:.04
   <p class="hint">Suas respostas ficam salvas neste celular.</p>
 </main>
 
+<form name="acoes-arthur" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input name="bot-field"><input name="data"><input name="dia"><input name="feitas"><input name="completo">
+  <input name="treino"><input name="acai"><input name="sono"><input name="podcast"><input name="peso"><input name="tarefas"><input name="enviado_em">
+</form>
+
 <footer><b>JOTA CO</b> · Advisory individual com Joel Jota</footer>
 
 <script>
@@ -480,7 +485,19 @@ footer b{font-family:'Space Mono',monospace;color:var(--blue);letter-spacing:.04
   var TASKS=['Falar com a Simone','Definir a área TikTok Shop','Começar as entrevistas do time','Comprar o Whoop ou o Oura','Escolher o prêmio'];
   var st={d:{},t:{},w:{}};
   try{var r=localStorage.getItem(KEY); if(r) st=Object.assign(st,JSON.parse(r));}catch(e){}
-  function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+  var syncT=null;
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){} clearTimeout(syncT); syncT=setTimeout(sync,2500);}
+  function sync(){
+    try{
+      var rec=st.d[K]||{}, q=HABITS.filter(function(x){return !(x.wk&&wk);}), n=q.filter(function(x){return rec[x.k];}).length;
+      var sim=function(v){return v?'sim':'não';};
+      var f={'form-name':'acoes-arthur','data':dd.toLocaleDateString('pt-BR'),'dia':String(cur+1),'feitas':n+' de '+q.length,'completo':sim(n===q.length),
+        'treino':sim(rec.treino),'acai':sim(rec.acai),'sono':wk?'fim de semana':sim(rec.sono),'podcast':sim(rec.podcast),'peso':st.w[K]||'',
+        'tarefas':TASKS.filter(function(t,i){return st.t[i];}).join(' | '),'enviado_em':new Date().toLocaleString('pt-BR')};
+      fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(f).toString()}).catch(function(){});
+    }catch(e){}
+  }
+  window.addEventListener('pagehide',function(){if(syncT){clearTimeout(syncT);sync();}});
   function day0(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate());}
   var t0=day0(new Date()), ti=Math.round((t0-START)/864e5), cur=Math.max(0,Math.min(DAYS-1,ti));
   var dd=new Date(START); dd.setDate(dd.getDate()+cur);
