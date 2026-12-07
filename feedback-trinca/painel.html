@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Respostas Trinca Experience</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE calmo e organizado: um caderno de depoimentos do retiro
+   IDEA o livro de recados de um hotel-retiro, cada depoimento numa página de linho
+   PICTURE os números do feedback em destaque e, logo abaixo, os depoimentos completos
+   COLOUR linho #f1ebe1, tinta oliva-escura, musgo #4f5a3c, terra #8a5a35
+   TYPE Fraunces 600 + DM Sans
+   LAYOUT título e ações no topo, faixa de números, busca, lista de cartões; no celular tudo em uma coluna */
+:root{color-scheme:light dark;--bg:light-dark(#f1ebe1,#17150f);--ink:light-dark(#2f2a1f,#efe8dc);--soft:light-dark(#6b6352,#b8ae9b);--card:light-dark(#fbf8f2,#211e16);--line:light-dark(#ddd3c2,#3a3528);--moss:light-dark(#4f5a3c,#a9b88a);--earth:light-dark(#8a5a35,#d59a6a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1040px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px) 48px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:end}
+h1{font:600 clamp(32px,5vw,48px)/1.05 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+.lead{color:var(--soft);margin:0;max-width:62ch}
+.act{display:flex;gap:10px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--moss);font:700 15px "DM Sans",system-ui,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;background:transparent;color:var(--moss)}
+.btn.pri{background:var(--moss);color:var(--bg)}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,input:focus{outline:2px solid var(--moss);outline-offset:2px}
+.btn[disabled]{opacity:.6;cursor:wait}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin:24px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.stat b{display:block;font:600 clamp(30px,4vw,42px)/1.05 Fraunces,Georgia,serif;color:var(--moss);white-space:nowrap}
+.stat b.sm{font-size:clamp(18px,2.4vw,22px);line-height:1.3;white-space:normal}
+.stat span{color:var(--soft);font-size:14px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px}
+#q{flex:1 1 260px;max-width:420px;font:16px "DM Sans",system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+.fresh{color:var(--soft);font-size:14px}
+.note{background:var(--card);border:1px solid var(--earth);border-radius:14px;padding:16px 18px;margin:0 0 18px}
+.note[hidden]{display:none}
+.list{display:grid;gap:16px}
+.resp{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px clamp(16px,3vw,26px)}
+.resp header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:6px}
+.resp h2{font:600 22px/1.2 Fraunces,Georgia,serif;margin:0}
+.resp time{color:var(--soft);font-size:14px;white-space:nowrap}
+.resp h3{font-size:14px;color:var(--earth);margin:14px 0 4px}
+.resp ol{margin:0;padding-left:1.2em;display:grid;gap:6px}
+.resp p{margin:0;white-space:pre-wrap}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:32px;text-align:center;color:var(--soft)}
+.sk{height:180px;border-radius:14px;background:linear-gradient(90deg,var(--card),color-mix(in srgb,var(--card) 70%,var(--line)),var(--card));background-size:200% 100%}
+@media(prefers-reduced-motion:no-preference){.sk{animation:sh 1.4s linear infinite}@keyframes sh{to{background-position:-200% 0}}}
+footer{margin-top:32px;color:var(--soft);font-size:14px}
+footer a{color:var(--moss)}
+@media(max-width:700px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top">
+    <div>
+      <h1>Respostas do feedback</h1>
+      <p class="lead" id="sub">Buscando as respostas no Netlify…</p>
+    </div>
+    <div class="act">
+      <button class="btn" id="reload" type="button">Atualizar</button>
+      <button class="btn pri" id="copy" type="button">Copiar todas</button>
+    </div>
+  </div>
+
+  <div class="stats" id="stats">
+    <div class="stat"><b>–</b><span>respostas</span></div>
+    <div class="stat"><b>–</b><span>com sugestões de melhoria</span></div>
+    <div class="stat"><b class="sm">–</b><span>última resposta</span></div>
+  </div>
+
+  <div class="note" id="note" hidden></div>
+
+  <div class="bar">
+    <input id="q" type="search" placeholder="Buscar por nome ou palavra" aria-label="Buscar respostas">
+    <span class="fresh" id="fresh"></span>
+  </div>
+
+  <div class="list" id="list"><div class="sk"></div><div class="sk"></div></div>
+
+  <footer>Respostas do formulário <a href="https://atrinca-experience-feedback.netlify.app" target="_blank" rel="noopener">atrinca-experience-feedback.netlify.app</a>, lidas da sua conta Netlify. Atualiza sozinho a cada minuto enquanto a página está aberta.</footer>
+</main>
+
+<script>
+{
+  const SERVER="Netlify",TOOL="netlify-project-services-updater";
+  const SITE="d0240f30-a4cb-41e1-90ba-224aada99441",FORM="6b16c28248b02e6f48230b1f",PAGE=100;
+  const $=id=>document.getElementById(id);
+  const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const fmt=iso=>{const d=new Date(iso);return isNaN(d)?"":d.toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"})};
+  let rows=[],mcp=null,busy=false,loaded=false;
+
+  const parse=p=>{for(let i=0;i<3&&typeof p==="string";i++){try{p=JSON.parse(p)}catch(e){break}}
+    if(Array.isArray(p))return p;if(p&&Array.isArray(p.submissions))return p.submissions;if(p&&Array.isArray(p.data))return p.data;return null};
+  const toRow=s=>{const d=s&&typeof s.data==="object"&&s.data?s.data:{};const t=v=>typeof v==="string"?v.trim():"";
+    return{id:t(s.id),nome:t(d.nome)||"Sem nome",p1:t(d.ponto_1),p2:t(d.ponto_2),p3:t(d.ponto_3),imp:t(d.mais_importante),mel:t(d.melhorias),at:s.created_at||""}};
+
+  const render=()=>{
+    const q=$("q").value.trim().toLowerCase();
+    const shown=rows.filter(r=>!q||[r.nome,r.p1,r.p2,r.p3,r.imp,r.mel].join(" ").toLowerCase().includes(q));
+    const sug=rows.filter(r=>r.mel).length;
+    $("sub").textContent=rows.length?`${rows.length} ${rows.length===1?"pessoa respondeu":"pessoas responderam"} até agora.`:"Nenhuma resposta ainda. Elas aparecem aqui assim que alguém enviar.";
+    $("stats").innerHTML=`<div class="stat"><b>${rows.length}</b><span>respostas</span></div><div class="stat"><b>${sug}</b><span>com sugestões de melhoria</span></div><div class="stat"><b class="sm">${esc(rows[0]?fmt(rows[0].at):"–")}</b><span>última resposta</span></div>`;
+    $("list").innerHTML=shown.length?shown.map(r=>`<article class="resp"><header><h2>${esc(r.nome)}</h2><time>${esc(fmt(r.at))}</time></header>
+      <h3>3 pontos de maior impacto</h3><ol>${[r.p1,r.p2,r.p3].map(x=>`<li><p>${esc(x||"–")}</p></li>`).join("")}</ol>
+      <div class="cols"><div><h3>O que foi mais importante</h3><p>${esc(r.imp||"–")}</p></div>
+      <div><h3>Sugestões de melhoria</h3><p>${esc(r.mel||"Sem sugestões.")}</p></div></div></article>`).join("")
+      :`<div class="empty">${rows.length?"Nada encontrado nessa busca.":"Ainda sem respostas."}</div>`;
+  };
+
+  const note=(html)=>{const n=$("note");if(!html){n.hidden=true;n.innerHTML="";return}n.hidden=false;n.innerHTML=html};
+  const errText=e=>{switch(e&&e.code){
+    case "needs_reauth":return "Sua conexão com o Netlify expirou. Reconecte o Netlify em claude.ai, Configurações, Conectores, e toque em Atualizar.";
+    case "server_not_connected":return "O Netlify não está conectado na sua conta do Claude. Adicione em claude.ai, Configurações, Conectores, e toque em Atualizar.";
+    case "selection_required":return "Você tem mais de uma conexão Netlify. Escolha qual usar no aviso do Claude e toque em Atualizar.";
+    case "approval_required":return "O Claude precisa da sua permissão para ler o Netlify. Toque em Atualizar e escolha Permitir.";
+    case "not_in_manifest":case "blocked_by_policy":return "A leitura do Netlify não está liberada para esta página. Toque em Atualizar e permita o acesso.";
+    case "server_unavailable":case "rate_limited":return "O Netlify não respondeu agora. Tente Atualizar em alguns segundos.";
+    case "tool_error":return "O Netlify recusou a leitura: "+esc(e.message||"")+".";
+    default:return "Não consegui buscar as respostas agora. Toque em Atualizar para tentar de novo.";}};
+
+  const load=async(retried)=>{
+    if(busy||!mcp)return;busy=true;$("reload").disabled=true;$("fresh").textContent="Atualizando…";
+    try{
+      let all=[],off=0;
+      for(let i=0;i<20;i++){
+        const res=await mcp.callTool(SERVER,TOOL,{selectSchema:{operation:"manage-form-submissions",params:{action:"get-submissions",siteId:SITE,formId:FORM,limit:PAGE,offset:off}}});
+        const list=parse(res&&res.payload!==undefined?res.payload:(res?.content?.[0]?.text));
+        if(!list){throw{code:"parse"}}
+        all=all.concat(list);if(list.length<PAGE)break;off+=PAGE;
+      }
+      rows=all.map(toRow).sort((a,b)=>new Date(b.at)-new Date(a.at));loaded=true;note("");render();
+      $("fresh").textContent="Atualizado às "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
+    }catch(e){
+      if(e&&e.retryable&&!retried){busy=false;$("reload").disabled=false;setTimeout(()=>load(true),Math.min(e.retryAfterMs||1500+Math.random()*1500,60000));return}
+      if(["needs_reauth","server_not_connected","selection_required","not_in_manifest","blocked_by_policy","approval_required"].includes(e&&e.code)){rows=[];loaded=false;$("list").innerHTML="";$("sub").textContent="Não foi possível ler as respostas."}
+      else if(!loaded){$("list").innerHTML=""}
+      note(errText(e));$("fresh").textContent=loaded?"Mostrando a última leitura.":"";
+    }
+    busy=false;$("reload").disabled=false;
+  };
+
+  $("q").addEventListener("input",render);
+  $("reload").addEventListener("click",()=>load());
+  $("copy").addEventListener("click",async()=>{
+    const txt=rows.map(r=>`${r.nome} (${fmt(r.at)})\n1. Pontos de impacto:\n - ${r.p1}\n - ${r.p2}\n - ${r.p3}\n2. Mais importante: ${r.imp}\n3. Melhorias: ${r.mel||"-"}`).join("\n\n");
+    try{await navigator.clipboard.writeText(txt||"Sem respostas.");$("copy").textContent="Copiado!"}catch(e){$("copy").textContent="Não deu para copiar"}
+    setTimeout(()=>{$("copy").textContent="Copiar todas"},2000);
+  });
+
+  (async()=>{
+    try{mcp=await window.claude?.use?.("mcp")}catch(e){mcp=null}
+    if(!mcp){$("list").innerHTML="";$("sub").textContent="Abra esta página no Claude, logada na sua conta, para ver as respostas.";return}
+    await load();
+    setInterval(()=>{if(!document.hidden)load()},60000);
+  })();
+}
+</script>
+</body>
+</html>
