@@ -56,11 +56,16 @@ button:hover,.btn:hover{filter:brightness(1.08)}
 .done form,.done .guide{display:none}
 footer{padding:36px 0 48px;color:var(--soft);font-size:14px}
 .req{color:var(--earth)}
+.owner{position:absolute;top:12px;right:max(5vw,16px);z-index:2;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 16px}
+.owner[hidden]{display:none}
+.owner .msg{order:-1;font-size:13px}
+.small{min-height:44px;padding:0 18px;margin:0;font-size:15px}
 @media(max-width:760px){.couple{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:no-preference){.thanks h2{animation:rise .6s ease-out}@keyframes rise{from{opacity:0;transform:translateY(8px)}}}
 </style>
 </head>
 <body>
+<div style="position:relative">
 <div class="hero" aria-hidden="true">
   <svg viewBox="0 0 1600 700" preserveAspectRatio="xMidYMax slice">
     <defs>
@@ -76,7 +81,13 @@ footer{padding:36px 0 48px;color:var(--soft);font-size:14px}
     <g stroke="#c9d1cd" stroke-width="2" opacity=".6"><path d="M120 520h180M520 548h240M980 530h200M1300 566h160M300 590h220"/></g>
     <path d="M0 620 C300 600 700 640 1000 615 S1450 600 1600 612 V700 H0Z" fill="#6e8a4a"/>
   </svg>
-  <img id="photo" alt="" src="foto.jpg" onerror="this.remove()">
+  <img id="photo" alt="" hidden>
+</div>
+<div class="owner" id="owner" hidden>
+  <label class="btn ghost small" for="pick">Trocar foto</label>
+  <input type="file" id="pick" accept="image/*" hidden>
+  <span class="msg" id="pmsg" role="status">Só você vê este botão.</span>
+</div>
 </div>
 
 <main class="wrap" id="page">
@@ -150,7 +161,25 @@ footer{padding:36px 0 48px;color:var(--soft);font-size:14px}
   const missing=d=>{for(const p of people)for(const f of ["nome","imp1","imp2","imp3","imp"])if(!d[p.k][f])return p.k+"-"+f;return null};
 
   let db=null,me=null;
-  (async()=>{try{db=await window.claude?.use?.("db");const u=await window.claude?.use?.("user");me=u?await u.id():null}catch(e){db=null}})();
+  const photo=$("photo");
+  const showPhoto=id=>{if(typeof id!=="string"||!/^[\w-]+$/.test(id))return;photo.onload=()=>{photo.hidden=false};photo.src="/_blob/"+id};
+  (async()=>{
+    try{db=await window.claude?.use?.("db");const u=await window.claude?.use?.("user");me=u?await u.id():null;
+      if(db){const snap=await db.doc("config/foto").get();const v=snap?.data?snap.data():snap;if(v?.id)showPhoto(v.id)}
+      const canEdit=u?await u.canEdit():false;
+      const assets=canEdit?await window.claude?.use?.("assets"):null;
+      if(assets&&db){
+        $("owner").hidden=false;
+        $("pick").addEventListener("change",async ev=>{
+          const file=ev.target.files[0];if(!file)return;
+          const pm=$("pmsg");pm.textContent="Enviando foto…";
+          try{const a=await assets.upload(file);await db.doc("config/foto").set({id:a.id});showPhoto(a.id);pm.textContent="Foto atualizada."}
+          catch(err){pm.textContent="Não consegui enviar. Tente uma foto JPG ou PNG."}
+          ev.target.value="";
+        });
+      }
+    }catch(e){}
+  })();
 
   let busy=false;
   $("f").addEventListener("submit",async e=>{
