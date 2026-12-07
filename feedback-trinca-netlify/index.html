@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feedback A Trinca Experience</title>
+<meta name="description" content="Conte como foi a sua experiência na A Trinca Experience.">
+<meta property="og:title" content="A Trinca Experience: seu feedback">
+<meta property="og:description" content="Conte como foi a sua experiência. Leva uns 10 minutos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f1ebe1,#17150f);--ink:light-dark(#2f2a1f,#efe8dc);--soft:light-dark(#6b6352,#b8ae9b);--card:light-dark(#fbf8f2,#211e16);--line:light-dark(#ddd3c2,#3a3528);--moss:light-dark(#4f5a3c,#a9b88a);--earth:light-dark(#8a5a35,#d59a6a);--mist:light-dark(#dfe3df,#2a2f2c)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+.hero{position:relative;height:clamp(260px,48vw,460px);background:var(--mist);overflow:hidden}
+.hero svg,.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,var(--bg) 100%)}
+.wrap{max-width:780px;margin:0 auto;padding:0 max(5vw,16px)}
+.head{position:relative;margin-top:clamp(-90px,-8vw,-40px);z-index:1}
+h1{font:600 clamp(34px,5.4vw,52px)/1.05 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+.lead{font-size:17px;color:var(--soft);max-width:62ch;margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px clamp(18px,3vw,28px)}
+.guide{margin:28px 0 20px}
+.guide h2{font:600 22px/1.2 Fraunces,Georgia,serif;margin:0 0 12px}
+.guide ol{margin:0;padding-left:1.2em;display:grid;gap:8px}
+.guide li::marker{color:var(--earth);font-weight:700}
+form.card{display:grid;gap:22px}
+label{display:block;font-weight:700;margin-bottom:6px;line-height:1.35}
+.hint{display:block;font-weight:400;color:var(--soft);font-size:14px;margin-top:2px}
+input,textarea{width:100%;font:16px/1.5 "DM Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+textarea{min-height:120px;resize:vertical}
+.three{display:grid;gap:8px}
+.n{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:start}
+.n span{font:600 20px/44px Fraunces,Georgia,serif;color:var(--earth);text-align:center}
+.n textarea{min-height:76px}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--moss);outline-offset:2px}
+.req{color:var(--earth)}
+.send{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+button{min-height:50px;padding:0 28px;border-radius:999px;border:0;background:var(--moss);color:var(--bg);font:700 16px "DM Sans",system-ui,sans-serif;cursor:pointer}
+button:hover{filter:brightness(1.08)}
+button[disabled]{opacity:.6;cursor:wait}
+.msg{font-size:15px;color:var(--soft)}
+.msg.err{color:var(--earth)}
+.hp{position:absolute;left:-9999px}
+.thanks{display:none;text-align:center;padding:40px 8px 8px}
+.thanks h2{font:600 clamp(30px,4.6vw,44px)/1.1 Fraunces,Georgia,serif;margin:0 0 10px}
+.done .thanks{display:block}
+.done form,.done .guide{display:none}
+footer{padding:36px 0 48px;color:var(--soft);font-size:14px}
+@media(prefers-reduced-motion:no-preference){.thanks h2{animation:rise .6s ease-out}@keyframes rise{from{opacity:0;transform:translateY(8px)}}}
+</style>
+</head>
+<body>
+<div class="hero" aria-hidden="true">
+  <svg viewBox="0 0 1600 700" preserveAspectRatio="xMidYMax slice">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef0ee"/><stop offset="1" stop-color="#d9ded9"/></linearGradient>
+      <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8b2ae"/><stop offset="1" stop-color="#7f8b86"/></linearGradient>
+    </defs>
+    <rect width="1600" height="700" fill="url(#sky)"/>
+    <path d="M0 360 C140 300 260 330 380 300 S600 250 760 290 S1000 250 1160 280 S1420 230 1600 270 V470 H0Z" fill="#b9c2bc"/>
+    <path d="M0 410 C180 360 300 400 440 360 S700 330 860 380 S1120 320 1300 360 S1500 330 1600 350 V470 H0Z" fill="#8d9a8c"/>
+    <path d="M0 450 C200 420 380 440 560 425 S900 410 1100 430 S1400 415 1600 428 V480 H0Z" fill="#5f6f55"/>
+    <path d="M180 468 C240 420 330 420 400 462Z" fill="#46553c"/>
+    <rect y="470" width="1600" height="150" fill="url(#lake)"/>
+    <g stroke="#c9d1cd" stroke-width="2" opacity=".6"><path d="M120 520h180M520 548h240M980 530h200M1300 566h160M300 590h220"/></g>
+    <path d="M0 620 C300 600 700 640 1000 615 S1450 600 1600 612 V700 H0Z" fill="#6e8a4a"/>
+  </svg>
+  <img src="foto.jpg" alt="" onerror="this.remove()">
+</div>
+
+<main class="wrap" id="page">
+  <div class="head">
+    <h1>Como foi a A Trinca Experience para você?</h1>
+    <p class="lead">Queremos ouvir a sua experiência. Leva uns 10 minutos e nos ajuda a fazer a próxima edição ainda melhor.</p>
+  </div>
+
+  <section class="guide card" aria-labelledby="g">
+    <h2 id="g">Antes de começar</h2>
+    <ol>
+      <li><b>Cada pessoa do casal responde individualmente</b>, no seu próprio celular, com as suas palavras. O olhar de cada um é o que mais nos interessa.</li>
+      <li>Coloque o seu nome no primeiro campo.</li>
+      <li>Não existe resposta certa. Pode ser curto ou longo, do jeito que sair do coração.</li>
+      <li>No final, toque em <b>Enviar feedback</b>.</li>
+    </ol>
+  </section>
+
+  <form class="card" id="f" name="feedback-trinca" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/obrigado">
+    <input type="hidden" name="form-name" value="feedback-trinca">
+    <input type="hidden" name="subject" value="Novo feedback A Trinca Experience">
+    <p class="hp"><label>Não preencha: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
+    <div><label for="nome">Seu nome <span class="req">*</span></label>
+      <input id="nome" name="nome" type="text" autocomplete="name" required></div>
+
+    <div><label for="ponto1">1. Cite 3 pontos da experiência que mais causaram impacto em você e explique por quê. <span class="req">*</span>
+      <span class="hint">Um ponto em cada campo.</span></label>
+      <div class="three">
+        <div class="n"><span>1</span><textarea id="ponto1" name="ponto_1" placeholder="O que foi e por que marcou você" required></textarea></div>
+        <div class="n"><span>2</span><textarea id="ponto2" name="ponto_2" aria-label="Ponto 2" placeholder="O que foi e por que marcou você" required></textarea></div>
+        <div class="n"><span>3</span><textarea id="ponto3" name="ponto_3" aria-label="Ponto 3" placeholder="O que foi e por que marcou você" required></textarea></div>
+      </div></div>
+
+    <div><label for="importante">2. Com suas palavras, o que foi mais importante para você nessa experiência? <span class="req">*</span></label>
+      <textarea id="importante" name="mais_importante" required></textarea></div>
+
+    <div><label for="melhorias">3. Quanto a melhorias: o que você nos sugere para as próximas edições?</label>
+      <textarea id="melhorias" name="melhorias"></textarea></div>
+
+    <div class="send">
+      <button type="submit" id="go">Enviar feedback</button>
+      <span class="msg" id="msg" role="status">Campos com <span class="req">*</span> são obrigatórios.</span>
+    </div>
+  </form>
+
+  <section class="thanks" aria-live="polite">
+    <h2>Obrigado pelo carinho!</h2>
+    <p class="lead" style="margin:0 auto">Recebemos o seu feedback. Cada palavra vai ajudar a construir a próxima Trinca Experience.</p>
+  </section>
+
+  <footer>A Trinca Experience</footer>
+</main>
+
+<script>
+{
+  const f=document.getElementById("f"),msg=document.getElementById("msg"),go=document.getElementById("go");
+  const KEY="trinca-feedback-rascunho";
+  const names=["nome","ponto_1","ponto_2","ponto_3","mais_importante","melhorias"];
+  try{const d=JSON.parse(localStorage.getItem(KEY)||"{}");names.forEach(n=>{if(d[n])f.elements[n].value=d[n]})}catch(e){}
+  f.addEventListener("input",()=>{try{localStorage.setItem(KEY,JSON.stringify(Object.fromEntries(names.map(n=>[n,f.elements[n].value]))))}catch(e){}});
+  f.addEventListener("submit",async e=>{
+    e.preventDefault();
+    const bad=[...f.querySelectorAll("[required]")].find(el=>!el.value.trim());
+    if(bad){msg.className="msg err";msg.textContent="Falta preencher um campo obrigatório.";bad.focus();return}
+    go.disabled=true;msg.className="msg";msg.textContent="Enviando…";
+    try{
+      const r=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(f)).toString()});
+      if(!r.ok)throw new Error(r.status);
+      try{localStorage.removeItem(KEY)}catch(e){}
+      document.body.classList.add("done");window.scrollTo({top:0,behavior:"smooth"});
+    }catch(err){msg.className="msg err";msg.textContent="Não deu certo agora. Verifique a internet e tente de novo.";go.disabled=false}
+  });
+}
+</script>
+</body>
+</html>
