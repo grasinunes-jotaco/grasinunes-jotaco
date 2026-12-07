@@ -264,7 +264,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Space 
       <div class="fg">
         <div class="fgg full"><label class="fl">Cliente / Empresa</label><input class="fi" id="pc" placeholder="Ex: Coca-Cola"></div>
         <div class="fgg"><label class="fl">BU</label>
-          <select class="fs" id="pb"><option>PUBLICIDADE</option><option>ADVISORY</option><option>PALESTRAS</option><option>JOTA LAB</option><option>JOTA EDITION</option><option>A TRINCA MÍDIA</option><option>SELETO</option></select>
+          <select class="fs" id="pb"><option>PUBLICIDADE</option><option>ADVISORY</option><option>PALESTRAS</option><option>JOTA LAB</option><option>JOTA EDITION</option><option>A TRINCA MÍDIA</option><option>A TRINCA EXPERIENCE</option><option>SELETO</option></select>
         </div>
         <div class="fgg"><label class="fl">Valor (R$)</label><input class="fi" id="pv" type="number" placeholder="500000"></div>
         <div class="fgg"><label class="fl">Estágio</label>
@@ -291,7 +291,7 @@ html,body{height:100%;background:var(--bg);color:var(--text);font-family:'Space 
       <div class="fg">
         <div class="fgg full"><label class="fl">Nome / Empresa</label><input class="fi" id="cn"></div>
         <div class="fgg"><label class="fl">BU</label>
-          <select class="fs" id="cb"><option>PUBLICIDADE</option><option>ADVISORY</option><option>SELETO</option><option>PALESTRAS</option><option>JOTA LAB</option><option>JOTA EDITION</option><option>A TRINCA MÍDIA</option></select>
+          <select class="fs" id="cb"><option>PUBLICIDADE</option><option>ADVISORY</option><option>SELETO</option><option>PALESTRAS</option><option>JOTA LAB</option><option>JOTA EDITION</option><option>A TRINCA MÍDIA</option><option>A TRINCA EXPERIENCE</option></select>
         </div>
         <div class="fgg"><label class="fl">Valor contrato (R$)</label><input class="fi" id="cv" type="number"></div>
         <div class="fgg"><label class="fl">Status</label>
@@ -322,16 +322,17 @@ const METAS={
   'ADVISORY':       {meta:10000000,  real:10300000,  resp:'Grasi'},
   'A TRINCA MÍDIA': {meta:100000000, real:13500000,        resp:'Grasi'},
   'CLUBES SÓCIOS':  {meta:100000000, real:15000000,   resp:'Grasi'},
+  'A TRINCA EXPERIENCE': {meta:0, real:0, resp:'—'}, // estrutura nova — preencher meta/realizado
   'ADSENSE':        {meta:660000,    real:518498,    resp:'—'},
 };
 
 // Metas mensais reais — aba MENSAL da planilha
 const METAS_MENSAIS={
-  'Janeiro':  {'PALESTRAS':670000,  'PUBLICIDADE':1170000, 'JOTA LAB':420000,  'JOTA EDITION':600000, 'ADVISORY':1250000, 'A TRINCA MÍDIA':0,        'CLUBES SÓCIOS':0,       'ADSENSE':55000},
-  'Fevereiro':{'PALESTRAS':570000,  'PUBLICIDADE':1000000, 'JOTA LAB':450000,  'JOTA EDITION':600000, 'ADVISORY':1500000, 'A TRINCA MÍDIA':0,        'CLUBES SÓCIOS':0,       'ADSENSE':55000},
-  'Março':    {'PALESTRAS':570000,  'PUBLICIDADE':1500000, 'JOTA LAB':400000,  'JOTA EDITION':550000, 'ADVISORY':2000000, 'A TRINCA MÍDIA':0,        'CLUBES SÓCIOS':0,       'ADSENSE':52000},
-  'Abril':    {'PALESTRAS':0,       'PUBLICIDADE':2200000, 'JOTA LAB':500000,  'JOTA EDITION':180000, 'ADVISORY':1000000, 'A TRINCA MÍDIA':20000000, 'CLUBES SÓCIOS':9000000, 'ADSENSE':52000},
-  'Maio':     {'PALESTRAS':0,       'PUBLICIDADE':0,       'JOTA LAB':0,       'JOTA EDITION':0,      'ADVISORY':0,       'A TRINCA MÍDIA':0,        'CLUBES SÓCIOS':0,       'ADSENSE':0},
+  'Janeiro':  {'PALESTRAS':670000,  'PUBLICIDADE':1170000, 'JOTA LAB':420000,  'JOTA EDITION':600000, 'ADVISORY':1250000, 'A TRINCA MÍDIA':0,        'CLUBES SÓCIOS':0,       'A TRINCA EXPERIENCE':0, 'ADSENSE':55000},
+  'Fevereiro':{'PALESTRAS':570000,  'PUBLICIDADE':1000000, 'JOTA LAB':450000,  'JOTA EDITION':600000, 'ADVISORY':1500000, 'A TRINCA MÍDIA':0,        'CLUBES SÓCIOS':0,       'A TRINCA EXPERIENCE':0, 'ADSENSE':55000},
+  'Março':    {'PALESTRAS':570000,  'PUBLICIDADE':1500000, 'JOTA LAB':400000,  'JOTA EDITION':550000, 'ADVISORY':2000000, 'A TRINCA MÍDIA':0,        'CLUBES SÓCIOS':0,       'A TRINCA EXPERIENCE':0, 'ADSENSE':52000},
+  'Abril':    {'PALESTRAS':0,       'PUBLICIDADE':2200000, 'JOTA LAB':500000,  'JOTA EDITION':180000, 'ADVISORY':1000000, 'A TRINCA MÍDIA':20000000, 'CLUBES SÓCIOS':9000000, 'A TRINCA EXPERIENCE':0, 'ADSENSE':52000},
+  'Maio':     {'PALESTRAS':0,       'PUBLICIDADE':0,       'JOTA LAB':0,       'JOTA EDITION':0,      'ADVISORY':0,       'A TRINCA MÍDIA':0,        'CLUBES SÓCIOS':0,       'A TRINCA EXPERIENCE':0, 'ADSENSE':0},
 };
 
 const PIPELINE_INICIAL=[
@@ -521,7 +522,7 @@ let editPipIdx=-1, editCliIdx=-1;
 const db={
   pip:JSON.parse(localStorage.getItem('jc3_pip_v2')||JSON.stringify(PIPELINE_INICIAL)),
   cli:JSON.parse(localStorage.getItem('jc3_cli')||'[]'),
-  metas:JSON.parse(localStorage.getItem('jc3_metas')||JSON.stringify(METAS)),
+  metas:Object.assign(JSON.parse(JSON.stringify(METAS)),JSON.parse(localStorage.getItem('jc3_metas')||'{}')),
 };
 function persist(){
   localStorage.setItem('jc3_pip_v2',JSON.stringify(db.pip));
@@ -634,9 +635,9 @@ function renderOv(){
   const totalCli=31+db.cli.length;
 
   const buRows=Object.entries(m).map(([bu,d])=>{
-    const p=Math.min(Math.round(d.real/d.meta*100),100);
-    const clr=d.real>=d.meta?'#0e9964':p>=40?'#1d6fdb':'#dc2626';
-    const badge=d.real>=d.meta?'<span class="badge bg">Meta ✓</span>':p>=40?'<span class="badge bb">Em dia</span>':'<span class="badge br">Risco</span>';
+    const p=d.meta>0?Math.min(Math.round(d.real/d.meta*100),100):0;
+    const clr=d.meta>0&&d.real>=d.meta?'#0e9964':p>=40?'#1d6fdb':'#dc2626';
+    const badge=d.meta===0?'<span class="badge bb">Sem meta</span>':d.real>=d.meta?'<span class="badge bg">Meta ✓</span>':p>=40?'<span class="badge bb">Em dia</span>':'<span class="badge br">Risco</span>';
     return `<div class="dr">
       <div style="flex:1;min-width:0">
         <div class="iname">${bu}</div>
@@ -675,7 +676,7 @@ function renderMesMes(){
   const meses=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
   const now=new Date();
   const nomeMes=meses[now.getMonth()];
-  const buOrder=['PUBLICIDADE','ADVISORY','PALESTRAS','CLUBES SÓCIOS','JOTA LAB','JOTA EDITION','A TRINCA MÍDIA','ADSENSE'];
+  const buOrder=['PUBLICIDADE','ADVISORY','PALESTRAS','CLUBES SÓCIOS','JOTA LAB','JOTA EDITION','A TRINCA MÍDIA','A TRINCA EXPERIENCE','ADSENSE'];
 
   // Vendas do mês atual por BU
   const vendMes={};
@@ -757,7 +758,7 @@ function renderMesMes(){
 
 function renderHistorico(){
   const mesesRealizados=['Janeiro','Fevereiro','Março','Abril'];
-  const buOrder=['PUBLICIDADE','ADVISORY','PALESTRAS','CLUBES SÓCIOS','JOTA LAB','JOTA EDITION','A TRINCA MÍDIA','ADSENSE'];
+  const buOrder=['PUBLICIDADE','ADVISORY','PALESTRAS','CLUBES SÓCIOS','JOTA LAB','JOTA EDITION','A TRINCA MÍDIA','A TRINCA EXPERIENCE','ADSENSE'];
 
   const blocos=mesesRealizados.map(mes=>{
     const vendMes={};
@@ -826,18 +827,18 @@ function renderHistorico(){
 function openEditMetas(){
   const rows=Object.entries(db.metas).map(([bu,d])=>`
     <div class="fgg"><label class="fl">${bu}</label>
-    <input class="fi" data-bu="${bu}" value="${d.real}" type="number" placeholder="Realizado"></div>`).join('');
+    <div style="display:flex;gap:8px"><input class="fi" data-bu="${bu}" value="${d.real}" type="number" placeholder="Realizado" title="Realizado"><input class="fi" data-bu-meta="${bu}" value="${d.meta}" type="number" placeholder="Meta" title="Meta"></div></div>`).join('');
   const div=document.createElement('div');
   div.className='mo open';div.id='memm';
   div.innerHTML=`<div class="modal" style="max-width:560px">
-    <div class="mhead"><div class="mtit">Atualizar realizados</div><button class="mclose" onclick="document.getElementById('memm').remove()">×</button></div>
+    <div class="mhead"><div class="mtit">Atualizar realizado / meta</div><button class="mclose" onclick="document.getElementById('memm').remove()">×</button></div>
     <div class="mbody"><div class="fg">${rows}</div></div>
     <div class="mfoot"><button class="btn" onclick="document.getElementById('memm').remove()">Cancelar</button><button class="btn btnp" onclick="saveMetasEdit(this)">Salvar</button></div>
   </div>`;
   document.body.appendChild(div);
 }
 function saveMetasEdit(btn){
-  btn.closest('.mo').querySelectorAll('input[data-bu]').forEach(i=>{if(db.metas[i.dataset.bu])db.metas[i.dataset.bu].real=+i.value||0;});
+  btn.closest('.mo').querySelectorAll('input[data-bu]').forEach(i=>{if(db.metas[i.dataset.bu])db.metas[i.dataset.bu].real=+i.value||0;});btn.closest('.mo').querySelectorAll('input[data-bu-meta]').forEach(i=>{if(db.metas[i.dataset.buMeta])db.metas[i.dataset.buMeta].meta=+i.value||0;});
   persist();btn.closest('.mo').remove();showP('overview');showToast('Atualizado!');
 }
 
@@ -1184,7 +1185,7 @@ function renderReport(){
   const tMeta=Object.values(m).reduce((a,b)=>a+b.meta,0);
   const hoje=new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'});
   const top3=db.pip.filter(p=>!['Perdido','Fechado'].includes(p.e)).sort((a,b)=>(+b.p||0)-(+a.p||0)).slice(0,3);
-  const buLines=Object.entries(m).map(([bu,d])=>{const p=Math.round(d.real/d.meta*100);return `${bu}: R$${fmt(d.real)} (${p}%)`;}).join('\n');
+  const buLines=Object.entries(m).map(([bu,d])=>{const p=d.meta>0?Math.round(d.real/d.meta*100):0;return `${bu}: R$${fmt(d.real)} (${p}%)`;}).join('\n');
   const pip3=top3.length?top3.map(p=>`• ${p.c} — R$${fmt(+p.v||0)} · ${p.e} · ${p.p}% · ${p.next||'—'}`).join('\n'):'Nenhuma negociação ativa.';
   const adv_abr=ADVISORY_ATIVOS.filter(c=>c.abr_s==='pendente').map(c=>c.n).join(', ');
 
