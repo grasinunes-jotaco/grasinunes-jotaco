@@ -26,12 +26,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans",syst
 .head{position:relative;margin-top:clamp(-90px,-8vw,-40px);z-index:1}
 h1{font:600 clamp(34px,5.4vw,52px)/1.05 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
 .lead{font-size:17px;color:var(--soft);max-width:62ch;margin:0}
-.guide{margin:28px 0 8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px clamp(18px,3vw,28px)}
+.guide{max-width:720px;margin:28px 0 8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px clamp(18px,3vw,28px)}
 .guide h2{font:600 22px/1.2 Fraunces,Georgia,serif;margin:0 0 12px}
 .guide ol{margin:0;padding-left:1.2em;display:grid;gap:8px}
 .guide li::marker{color:var(--earth);font-weight:700}
 form{margin:28px 0 0}
-.couple{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.couple{display:grid;gap:20px;max-width:720px}
 fieldset{margin:0;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:22px clamp(18px,3vw,26px) 26px;display:grid;gap:20px;align-content:start}
 legend{font:600 24px/1.1 Fraunces,Georgia,serif;padding:0 8px;margin-left:-8px;color:var(--moss)}
 label{display:block;font-weight:700;margin-bottom:6px;line-height:1.35}
@@ -92,17 +92,17 @@ footer{padding:36px 0 48px;color:var(--soft);font-size:14px}
 
 <main class="wrap" id="page">
   <div class="head">
-    <h1>Como foi a A Trinca Experience para vocês?</h1>
-    <p class="lead">Queremos ouvir cada um de vocês. Leva uns 10 minutos e nos ajuda a fazer a próxima edição ainda melhor.</p>
+    <h1>Como foi a A Trinca Experience para você?</h1>
+    <p class="lead">Queremos ouvir a sua experiência. Leva uns 10 minutos e nos ajuda a fazer a próxima edição ainda melhor.</p>
   </div>
 
   <section class="guide" aria-labelledby="g">
     <h2 id="g">Antes de começar</h2>
     <ol>
-      <li><b>Cada pessoa do casal responde a sua parte</b>, com as próprias palavras. Vale estarem juntos, mas sem combinar as respostas: o olhar de cada um é o que mais nos interessa.</li>
-      <li>Preencham o nome de cada um no topo da sua coluna.</li>
+      <li><b>Cada pessoa do casal responde individualmente</b>, no seu próprio celular, com as suas palavras. O olhar de cada um é o que mais nos interessa.</li>
+      <li>Coloque o seu nome no primeiro campo.</li>
       <li>Não existe resposta certa. Pode ser curto ou longo, do jeito que sair do coração.</li>
-      <li>Quando os dois terminarem, toquem em <b>Enviar feedback</b> uma única vez para o casal.</li>
+      <li>No final, toque em <b>Enviar feedback</b>.</li>
     </ol>
   </section>
 
@@ -118,7 +118,7 @@ footer{padding:36px 0 48px;color:var(--soft);font-size:14px}
 
   <section class="thanks" aria-live="polite">
     <h2>Obrigado pelo carinho!</h2>
-    <p class="lead" style="margin:0 auto">Recebemos o feedback de vocês. Cada palavra vai ajudar a construir a próxima Trinca Experience.</p>
+    <p class="lead" style="margin:0 auto">Recebemos o seu feedback. Cada palavra vai ajudar a construir a próxima Trinca Experience.</p>
   </section>
 
   <footer>A Trinca Experience</footer>
@@ -126,7 +126,7 @@ footer{padding:36px 0 48px;color:var(--soft);font-size:14px}
 
 <script>
 {
-  const people=[{k:"p1",t:"Pessoa 1"},{k:"p2",t:"Pessoa 2"}];
+  const people=[{k:"p1",t:"Suas respostas"}];
   const box=document.getElementById("couple");
   box.innerHTML=people.map(p=>`
     <fieldset>
@@ -190,7 +190,10 @@ footer{padding:36px 0 48px;color:var(--soft);font-size:14px}
     if(!db||!me){msg.className="msg err";msg.textContent="Não foi possível enviar por aqui. Use o botão Enviar pelo WhatsApp.";return}
     busy=true;$("go").disabled=true;msg.className="msg";msg.textContent="Enviando…";
     try{
-      await db.doc("respostas/"+me).set({...d,enviadoEm:new Date().toLocaleString("pt-BR")});
+      const ref=db.doc("respostas/"+me);let prev=[];
+      try{const sn=await ref.get();const v=sn?.data?sn.data():sn;if(Array.isArray(v?.envios))prev=v.envios}catch(e){}
+      await ref.set({envios:[...prev,{...d.p1,enviadoEm:new Date().toLocaleString("pt-BR")}]});
+      people.forEach(p=>fields.forEach(f=>{$(p.k+"-"+f).value=""}));syncTitles();msg.textContent="";
       try{localStorage.removeItem(KEY)}catch(e){}
       document.body.classList.add("done");window.scrollTo({top:0,behavior:"smooth"});
     }catch(err){msg.className="msg err";msg.textContent="Não deu certo agora. Tente de novo ou use o WhatsApp.";}
