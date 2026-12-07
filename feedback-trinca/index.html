@@ -59,13 +59,31 @@ footer{padding:36px 0 48px;color:var(--soft);font-size:14px}
 .owner{position:absolute;top:12px;right:max(5vw,16px);z-index:2;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 16px}
 .owner[hidden]{display:none}
 .owner .msg{order:-1;font-size:13px}
+.panel{padding-top:clamp(24px,4vw,48px)}
+.panel[hidden],#page[hidden],.hero-box[hidden]{display:none}
+.ptop{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:end}
+.pact{display:flex;gap:10px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:24px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.stat b{display:block;font:600 clamp(30px,4vw,40px)/1 Fraunces,Georgia,serif;color:var(--moss)}
+.stat span{color:var(--soft);font-size:14px}
+#q{max-width:420px;margin-bottom:18px}
+.list{display:grid;gap:16px}
+.resp{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px clamp(16px,3vw,26px)}
+.resp header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+.resp h3{font:600 22px/1.2 Fraunces,Georgia,serif;margin:0}
+.resp time{color:var(--soft);font-size:14px;white-space:nowrap}
+.resp h4{font-size:14px;color:var(--earth);margin:14px 0 4px}
+.resp ol{margin:0;padding-left:1.2em;display:grid;gap:6px}
+.resp p{margin:0;white-space:pre-wrap}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:32px;text-align:center;color:var(--soft)}
 .small{min-height:44px;padding:0 18px;margin:0;font-size:15px}
 @media(max-width:760px){.couple{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:no-preference){.thanks h2{animation:rise .6s ease-out}@keyframes rise{from{opacity:0;transform:translateY(8px)}}}
 </style>
 </head>
 <body>
-<div style="position:relative">
+<div style="position:relative" class="hero-box" id="herobox">
 <div class="hero" aria-hidden="true">
   <svg viewBox="0 0 1600 700" preserveAspectRatio="xMidYMax slice">
     <defs>
@@ -84,6 +102,7 @@ footer{padding:36px 0 48px;color:var(--soft);font-size:14px}
   <img id="photo" alt="" hidden>
 </div>
 <div class="owner" id="owner" hidden>
+  <a class="btn primary small" href="#respostas">Ver respostas</a>
   <label class="btn ghost small" for="pick">Trocar foto</label>
   <input type="file" id="pick" accept="image/*" hidden>
   <span class="msg" id="pmsg" role="status">Só você vê este botão.</span>
@@ -122,6 +141,23 @@ footer{padding:36px 0 48px;color:var(--soft);font-size:14px}
   </section>
 
   <footer>A Trinca Experience</footer>
+</main>
+
+<main class="wrap panel" id="painel" hidden>
+  <div class="ptop">
+    <div>
+      <h1>Respostas do feedback</h1>
+      <p class="lead" id="psub">Carregando respostas…</p>
+    </div>
+    <div class="pact">
+      <a class="btn ghost small" href="#">Voltar ao formulário</a>
+      <button type="button" class="btn primary small" id="copy">Copiar todas</button>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+  <input id="q" type="search" placeholder="Buscar por nome ou palavra" aria-label="Buscar respostas">
+  <div id="list" class="list"></div>
+  <footer>Só você e quem pode editar esta página veem este painel.</footer>
 </main>
 
 <script>
@@ -177,9 +213,43 @@ footer{padding:36px 0 48px;color:var(--soft);font-size:14px}
           catch(err){pm.textContent="Não consegui enviar. Tente uma foto JPG ou PNG."}
           ev.target.value="";
         });
+        startPanel();
       }
     }catch(e){}
   })();
+
+  let rows=[],started=false;
+  const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const route=()=>{const on=location.hash==="#respostas"&&started;$("painel").hidden=!on;$("page").hidden=on;$("herobox").hidden=on;if(on)window.scrollTo(0,0)};
+  window.addEventListener("hashchange",route);
+  const toDate=t=>{const m=/^(\d{2})\/(\d{2})\/(\d{4}),? (\d{2}):(\d{2})/.exec(t||"");return m?new Date(+m[3],m[2]-1,+m[1],+m[4],+m[5]).getTime():0};
+  const renderPanel=()=>{
+    const q=$("q").value.trim().toLowerCase();
+    const shown=rows.filter(r=>!q||Object.values(r).join(" ").toLowerCase().includes(q));
+    const withSug=rows.filter(r=>r.mel).length;
+    const last=rows[0]?.enviadoEm||"-";
+    $("psub").textContent=rows.length?`${rows.length} ${rows.length===1?"resposta recebida":"respostas recebidas"}. Atualiza sozinho quando chega uma nova.`:"Nenhuma resposta ainda. Elas aparecem aqui assim que alguém enviar.";
+    $("stats").innerHTML=`<div class="stat"><b>${rows.length}</b><span>respostas</span></div><div class="stat"><b>${withSug}</b><span>com sugestões de melhoria</span></div><div class="stat"><b style="font-size:20px;line-height:1.3">${esc(last)}</b><span>última resposta</span></div>`;
+    $("list").innerHTML=shown.length?shown.map(r=>`<article class="resp"><header><h3>${esc(r.nome||"Sem nome")}</h3><time>${esc(r.enviadoEm)}</time></header>
+      <h4>3 pontos de maior impacto</h4><ol>${[r.imp1,r.imp2,r.imp3].map(x=>`<li><p>${esc(x||"-")}</p></li>`).join("")}</ol>
+      <h4>O que foi mais importante</h4><p>${esc(r.imp||"-")}</p>
+      <h4>Sugestões de melhoria</h4><p>${esc(r.mel||"Sem sugestões.")}</p></article>`).join(""):`<div class="empty">${rows.length?"Nada encontrado nessa busca.":"Ainda sem respostas."}</div>`;
+  };
+  const startPanel=()=>{
+    if(started||!db)return;started=true;route();
+    const timer=setTimeout(()=>{if(!rows.length)$("psub").textContent="Ainda não consegui carregar as respostas. Verifique a conexão."},10000);
+    db.collection("respostas").onSnapshot(snap=>{
+      if(!snap.metadata.fromCache)clearTimeout(timer);
+      rows=snap.docs.flatMap(d=>{const v=d.data()||{};return Array.isArray(v.envios)?v.envios:(v.p1?[v.p1]:[])}).filter(r=>r&&typeof r==="object").sort((a,b)=>toDate(b.enviadoEm)-toDate(a.enviadoEm));
+      renderPanel();
+    },()=>{clearTimeout(timer);$("psub").textContent="Não foi possível carregar as respostas agora."});
+    $("q").addEventListener("input",renderPanel);
+    $("copy").addEventListener("click",async()=>{
+      const txt=rows.map(r=>`${r.nome} (${r.enviadoEm})\n1. Pontos de impacto:\n - ${r.imp1}\n - ${r.imp2}\n - ${r.imp3}\n2. Mais importante: ${r.imp}\n3. Melhorias: ${r.mel||"-"}`).join("\n\n");
+      try{await navigator.clipboard.writeText(txt);$("copy").textContent="Copiado!"}catch(e){$("copy").textContent="Não deu para copiar"}
+      setTimeout(()=>{$("copy").textContent="Copiar todas"},2000);
+    });
+  };
 
   let busy=false;
   $("f").addEventListener("submit",async e=>{
