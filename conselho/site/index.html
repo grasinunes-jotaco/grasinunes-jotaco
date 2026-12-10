@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confirmação de presença · Conselho</title>
+<meta name="description" content="Formulário de confirmação de presença no Conselho, dia 16 e 17 de dezembro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formal, sóbrio, convite de conselho executivo
+   IDEA: o palco circular da foto — anéis de poltronas em volta de uma cadeira central
+   PICTURE: anel de poltronas claras em SVG, a poltrona de couro no centro
+   COLOUR and TYPE: preto de palco, marfim das poltronas, couro conhaque; Manrope
+   LAYOUT: faixa preta com o anel e o título, formulário em uma coluna logo abaixo */
+:root{color-scheme:light dark;
+  --stage:#0b0b0c;--stage2:#18181a;--ivory:#efe9df;--leather:#a8643a;--leather2:#c27c4c;
+  --bg:light-dark(#f6f3ee,#0f0f10);--card:light-dark(#ffffff,#18181a);--ink:light-dark(#141414,#efe9df);
+  --muted:light-dark(#62605c,#a7a29a);--line:light-dark(#dcd6cc,#2e2d2b);--err:light-dark(#b3261e,#ff8a80)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+.hero{background:radial-gradient(120% 90% at 50% 0%,var(--stage2),var(--stage) 70%);color:var(--ivory);padding:clamp(28px,5vw,56px) max(5vw,16px) clamp(56px,8vw,96px);text-align:center}
+.ring{width:min(320px,70vw);height:auto;display:block;margin:0 auto 18px}
+.ring .seat{fill:var(--ivory)}.ring .floor{fill:none;stroke:#2c2c2e}
+.ring .center{fill:var(--leather)}
+@media (prefers-reduced-motion:no-preference){.ring .outer{transform-origin:160px 160px;animation:turn 90s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}}
+.kicker{font-size:15px;color:#cfc6b8;margin:0 0 6px}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+.date{display:inline-flex;align-items:baseline;gap:10px;margin-top:16px;padding:8px 18px;border:1px solid #3a3836;border-radius:999px;font-weight:600}
+.date b{font-size:22px;color:var(--leather2)}
+.wrap{max-width:640px;margin:-48px auto 0;padding:0 16px 56px;position:relative}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,36px);box-shadow:0 20px 40px -24px rgba(0,0,0,.35)}
+.intro{color:var(--muted);margin:0 0 22px}
+.f{margin-bottom:18px}
+label{display:block;font-weight:600;margin-bottom:6px}
+label span{color:var(--leather)}
+.hint{font-size:13px;color:var(--muted);margin-top:4px}
+input,select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px}
+input:focus,select:focus{outline:3px solid color-mix(in srgb,var(--leather) 45%,transparent);border-color:var(--leather)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 16px}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}}
+.bad input,.bad select{border-color:var(--err)}
+.msg{display:none;color:var(--err);font-size:13px;margin-top:4px}.bad .msg{display:block}
+.chk{display:flex;gap:12px;align-items:flex-start;font-weight:500;font-size:15px;color:var(--muted)}
+.chk input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:var(--leather)}
+button{width:100%;min-height:54px;border:0;border-radius:12px;background:light-dark(var(--stage),var(--leather));color:light-dark(var(--ivory),#fff);font:inherit;font-weight:700;font-size:17px;cursor:pointer;margin-top:8px}
+button:hover{filter:brightness(1.15)}button:focus-visible{outline:3px solid var(--leather);outline-offset:3px}
+button[disabled]{opacity:.6;cursor:wait}
+.hp{position:absolute;left:-9999px}
+.err-box{display:none;background:color-mix(in srgb,var(--err) 12%,transparent);color:var(--err);border-radius:10px;padding:12px 14px;margin-top:14px;font-size:15px}
+.done{display:none;text-align:center;padding:12px 0}
+.done svg{width:64px;height:64px}
+.done h2{font-size:28px;line-height:1.1;margin:12px 0 8px}
+.done p{color:var(--muted);margin:0}
+.sent form,.sent .intro{display:none}.sent .done{display:block}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:20px}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<header class="hero">
+  <svg class="ring" viewBox="0 0 320 320" aria-hidden="true">
+    <defs><rect id="s" x="-7" y="-7" width="14" height="14" rx="4"/></defs>
+    <circle class="floor" cx="160" cy="160" r="150" stroke-width="2"/>
+    <circle class="floor" cx="160" cy="160" r="70" stroke-width="2"/>
+    <g class="outer" id="outer"></g>
+    <g id="inner"></g>
+    <rect class="center" x="146" y="146" width="28" height="28" rx="8"/>
+  </svg>
+  <p class="kicker">Confirmação de presença</p>
+  <h1>Conselho</h1>
+  <div class="date">Encontros em <b>16</b> e <b>17</b> de dezembro</div>
+</header>
+
+<main class="wrap"><div class="card"><p class="intro">Escolha o dia em que você vai participar. Se for aos dois, confirme cada um.</p>
+<a class="day" href="/dia-16">Confirmar presença no <b>dia 16</b></a>
+<a class="day" href="/dia-17">Confirmar presença no <b>dia 17</b></a></div></main>
+<style>.day{display:flex;align-items:center;justify-content:center;min-height:56px;margin-top:12px;border-radius:12px;background:light-dark(var(--stage),var(--leather));color:light-dark(var(--ivory),#fff);text-decoration:none;font-weight:600;font-size:17px;gap:6px}.day:hover{filter:brightness(1.15)}</style>
+<script>{const ns='http://www.w3.org/2000/svg';const ring=(id,n,r)=>{const g=document.getElementById(id);for(let i=0;i<n;i++){const a=i/n*Math.PI*2,u=document.createElementNS(ns,'use');u.setAttribute('href','#s');u.setAttribute('class','seat');u.setAttribute('transform',`translate(${160+r*Math.cos(a)} ${160+r*Math.sin(a)}) rotate(${a*180/Math.PI+90})`);g.appendChild(u)}};ring('outer',30,130);ring('inner',16,96);}</script>
+</body></html>

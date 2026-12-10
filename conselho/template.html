@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confirmação de presença · Conselho · Dia __DIA__</title>
+<meta name="description" content="Formulário de confirmação de presença no Conselho, dia __DIA__ de __MES__.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formal, sóbrio, convite de conselho executivo
+   IDEA: o palco circular da foto — anéis de poltronas em volta de uma cadeira central
+   PICTURE: anel de poltronas claras em SVG, a poltrona de couro no centro
+   COLOUR and TYPE: preto de palco, marfim das poltronas, couro conhaque; Manrope
+   LAYOUT: faixa preta com o anel e o título, formulário em uma coluna logo abaixo */
+:root{color-scheme:light dark;
+  --stage:#0b0b0c;--stage2:#18181a;--ivory:#efe9df;--leather:#a8643a;--leather2:#c27c4c;
+  --bg:light-dark(#f6f3ee,#0f0f10);--card:light-dark(#ffffff,#18181a);--ink:light-dark(#141414,#efe9df);
+  --muted:light-dark(#62605c,#a7a29a);--line:light-dark(#dcd6cc,#2e2d2b);--err:light-dark(#b3261e,#ff8a80)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+.hero{background:radial-gradient(120% 90% at 50% 0%,var(--stage2),var(--stage) 70%);color:var(--ivory);padding:clamp(28px,5vw,56px) max(5vw,16px) clamp(56px,8vw,96px);text-align:center}
+.ring{width:min(320px,70vw);height:auto;display:block;margin:0 auto 18px}
+.ring .seat{fill:var(--ivory)}.ring .floor{fill:none;stroke:#2c2c2e}
+.ring .center{fill:var(--leather)}
+@media (prefers-reduced-motion:no-preference){.ring .outer{transform-origin:160px 160px;animation:turn 90s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}}
+.kicker{font-size:15px;color:#cfc6b8;margin:0 0 6px}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+.date{display:inline-flex;align-items:baseline;gap:10px;margin-top:16px;padding:8px 18px;border:1px solid #3a3836;border-radius:999px;font-weight:600}
+.date b{font-size:22px;color:var(--leather2)}
+.wrap{max-width:640px;margin:-48px auto 0;padding:0 16px 56px;position:relative}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,36px);box-shadow:0 20px 40px -24px rgba(0,0,0,.35)}
+.intro{color:var(--muted);margin:0 0 22px}
+.f{margin-bottom:18px}
+label{display:block;font-weight:600;margin-bottom:6px}
+label span{color:var(--leather)}
+.hint{font-size:13px;color:var(--muted);margin-top:4px}
+input,select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px}
+input:focus,select:focus{outline:3px solid color-mix(in srgb,var(--leather) 45%,transparent);border-color:var(--leather)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 16px}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}}
+.bad input,.bad select{border-color:var(--err)}
+.msg{display:none;color:var(--err);font-size:13px;margin-top:4px}.bad .msg{display:block}
+.chk{display:flex;gap:12px;align-items:flex-start;font-weight:500;font-size:15px;color:var(--muted)}
+.chk input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:var(--leather)}
+button{width:100%;min-height:54px;border:0;border-radius:12px;background:light-dark(var(--stage),var(--leather));color:light-dark(var(--ivory),#fff);font:inherit;font-weight:700;font-size:17px;cursor:pointer;margin-top:8px}
+button:hover{filter:brightness(1.15)}button:focus-visible{outline:3px solid var(--leather);outline-offset:3px}
+button[disabled]{opacity:.6;cursor:wait}
+.hp{position:absolute;left:-9999px}
+.err-box{display:none;background:color-mix(in srgb,var(--err) 12%,transparent);color:var(--err);border-radius:10px;padding:12px 14px;margin-top:14px;font-size:15px}
+.done{display:none;text-align:center;padding:12px 0}
+.done svg{width:64px;height:64px}
+.done h2{font-size:28px;line-height:1.1;margin:12px 0 8px}
+.done p{color:var(--muted);margin:0}
+.sent form,.sent .intro{display:none}.sent .done{display:block}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:20px}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<header class="hero">
+  <svg class="ring" viewBox="0 0 320 320" aria-hidden="true">
+    <defs><rect id="s" x="-7" y="-7" width="14" height="14" rx="4"/></defs>
+    <circle class="floor" cx="160" cy="160" r="150" stroke-width="2"/>
+    <circle class="floor" cx="160" cy="160" r="70" stroke-width="2"/>
+    <g class="outer" id="outer"></g>
+    <g id="inner"></g>
+    <rect class="center" x="146" y="146" width="28" height="28" rx="8"/>
+  </svg>
+  <p class="kicker">Confirmação de presença</p>
+  <h1>Conselho</h1>
+  <div class="date"><b>__DIA__</b> de __MES__</div>
+</header>
+
+<main class="wrap">
+  <div class="card" id="card">
+    <p class="intro">Preencha seus dados para confirmar presença no encontro do dia __DIA__. As informações são confidenciais e usadas apenas para credenciamento.</p>
+
+    <form name="presenca-dia-__DIA__" method="POST" data-netlify="true" netlify-honeypot="campo-extra" novalidate id="form">
+      <input type="hidden" name="form-name" value="presenca-dia-__DIA__">
+      <input type="hidden" name="subject" value="Nova confirmação · Conselho dia __DIA__">
+      <p class="hp"><label>Não preencha <input name="campo-extra" tabindex="-1" autocomplete="off"></label></p>
+
+      <div class="f"><label for="nome">Nome completo <span>*</span></label>
+        <input id="nome" name="nome" autocomplete="name" required>
+        <div class="msg">Informe seu nome completo.</div></div>
+
+      <div class="row">
+        <div class="f"><label for="cpf">CPF <span>*</span></label>
+          <input id="cpf" name="cpf" inputmode="numeric" placeholder="000.000.000-00" maxlength="14" required>
+          <div class="msg">CPF inválido.</div></div>
+        <div class="f"><label for="nascimento">Data de nascimento <span>*</span></label>
+          <input id="nascimento" name="data_nascimento" type="date" min="1920-01-01" required>
+          <div class="msg">Informe a data de nascimento.</div></div>
+      </div>
+
+      <div class="f"><label for="empresa">Empresa <span>*</span></label>
+        <input id="empresa" name="empresa" autocomplete="organization" required>
+        <div class="msg">Informe a empresa.</div></div>
+
+      <div class="row">
+        <div class="f"><label for="email">E-mail <span>*</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+          <div class="msg">E-mail inválido.</div></div>
+        <div class="f"><label for="whatsapp">WhatsApp <span>*</span></label>
+          <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 98765-4321" maxlength="15" required>
+          <div class="msg">Informe o número com DDD.</div></div>
+      </div>
+
+      <div class="f"><label for="cidade">Cidade onde mora <span>*</span></label>
+        <input id="cidade" name="cidade" autocomplete="address-level2" placeholder="Cidade – UF" required>
+        <div class="msg">Informe sua cidade.</div></div>
+
+      <div class="f"><label for="faturamento">Faturamento anual da empresa <span>*</span></label>
+        <select id="faturamento" name="faturamento_anual" required>
+          <option value="">Selecione uma faixa</option>
+          <option>Até R$ 1 milhão</option>
+          <option>De R$ 1 milhão a R$ 5 milhões</option>
+          <option>De R$ 5 milhões a R$ 10 milhões</option>
+          <option>De R$ 10 milhões a R$ 30 milhões</option>
+          <option>De R$ 30 milhões a R$ 50 milhões</option>
+          <option>De R$ 50 milhões a R$ 100 milhões</option>
+          <option>Acima de R$ 100 milhões</option>
+        </select>
+        <div class="msg">Selecione uma faixa.</div></div>
+
+      <div class="f"><label for="convidado">Convidado por <span>*</span></label>
+        <input id="convidado" name="convidado_por" placeholder="Nome de quem fez o convite" required>
+        <div class="msg">Informe quem fez o seu convite.</div></div>
+
+      <div class="f"><label class="chk"><input type="checkbox" id="lgpd" name="consentimento_lgpd" value="Sim" required>
+        Autorizo o uso dos meus dados para credenciamento e comunicação sobre o Conselho.</label>
+        <div class="msg">É preciso autorizar para confirmar.</div></div>
+
+      <button type="submit" id="send">Confirmar presença no dia __DIA__</button>
+      <div class="err-box" id="errbox" role="alert">Não foi possível enviar agora. Verifique sua conexão e tente de novo.</div>
+    </form>
+
+    <div class="done" role="status" aria-live="polite">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#a8643a"/><path d="M19 33l9 9 17-19" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h2>Presença confirmada</h2>
+      <p>Obrigado, <strong id="who"></strong>. Esperamos você no dia __DIA__ de __MES__.<br>Em breve enviaremos mais informações pelo WhatsApp.</p>
+    </div>
+  </div>
+  <footer>__OUTRO__</footer>
+</main>
+
+<script>
+{
+  // Desenha os anéis de poltronas
+  const ns='http://www.w3.org/2000/svg';
+  const ring=(id,n,r)=>{const g=document.getElementById(id);for(let i=0;i<n;i++){const a=i/n*Math.PI*2,u=document.createElementNS(ns,'use');u.setAttribute('href','#s');u.setAttribute('class','seat');u.setAttribute('transform',`translate(${160+r*Math.cos(a)} ${160+r*Math.sin(a)}) rotate(${a*180/Math.PI+90})`);g.appendChild(u)}};
+  ring('outer',30,130);ring('inner',16,96);
+
+  const $=id=>document.getElementById(id);
+  const digits=v=>v.replace(/\D/g,'');
+  const cpfOk=v=>{const c=digits(v);if(c.length!==11||/^(\d)\1+$/.test(c))return false;
+    for(const t of [9,10]){let s=0;for(let i=0;i<t;i++)s+=+c[i]*(t+1-i);const d=(s*10)%11%10;if(d!==+c[t])return false}return true};
+
+  $('cpf').addEventListener('input',e=>{const c=digits(e.target.value).slice(0,11);
+    e.target.value=c.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})\.(\d{3})(\d)/,'$1.$2.$3').replace(/\.(\d{3})(\d{1,2})$/,'.$1-$2')});
+  $('whatsapp').addEventListener('input',e=>{const c=digits(e.target.value).slice(0,11);
+    e.target.value=c.length>10?c.replace(/(\d{2})(\d{5})(\d{0,4})/,'($1) $2-$3'):c.length>6?c.replace(/(\d{2})(\d{4})(\d{0,4})/,'($1) $2-$3'):c.length>2?c.replace(/(\d{2})(\d*)/,'($1) $2'):c});
+
+  const t=new Date();const pad=n=>String(n).padStart(2,'0');
+  $('nascimento').max=`${t.getFullYear()-14}-${pad(t.getMonth()+1)}-${pad(t.getDate())}`;
+
+  const checks={
+    nome:v=>v.trim().split(/\s+/).length>=2,
+    cpf:cpfOk,
+    nascimento:v=>!!v&&v>='1920-01-01'&&v<=$('nascimento').max,
+    empresa:v=>v.trim().length>1,
+    email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),
+    whatsapp:v=>digits(v).length>=10,
+    cidade:v=>v.trim().length>1,
+    faturamento:v=>!!v,
+    convidado:v=>v.trim().length>1,
+    lgpd:(v,el)=>el.checked
+  };
+  const check=id=>{const el=$(id),ok=checks[id](el.value,el);el.closest('.f').classList.toggle('bad',!ok);el.setAttribute('aria-invalid',!ok);return ok};
+  Object.keys(checks).forEach(id=>{$(id).addEventListener('blur',()=>{if($(id).value||id==='lgpd')check(id)});
+    $(id).addEventListener('change',()=>{if($(id).closest('.f').classList.contains('bad'))check(id)})});
+
+  const form=$('form');
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();$('errbox').style.display='none';
+    const bad=Object.keys(checks).filter(id=>!check(id));
+    if(bad.length){$(bad[0]).focus();return}
+    $('send').disabled=true;$('send').textContent='Enviando…';
+    try{
+      const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()});
+      if(!r.ok)throw new Error(r.status);
+      $('who').textContent=$('nome').value.trim().split(/\s+/)[0];
+      $('card').classList.add('sent');window.scrollTo({top:0,behavior:'smooth'});
+    }catch(err){$('errbox').style.display='block';$('send').disabled=false;$('send').textContent='Confirmar presença no dia __DIA__'}
+  });
+}
+</script>
+</body>
+</html>
