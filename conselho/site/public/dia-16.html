@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Confirmação de presença · Conselho Flávio Augusto · Dia 17</title>
-<meta name="description" content="Formulário de confirmação de presença no Conselho Flávio Augusto, dia 17 de dezembro.">
+<title>Confirmação de presença · Conselho Flávio Augusto · Dia 16</title>
+<meta name="description" content="Formulário de confirmação de presença no Conselho Flávio Augusto, dia 16 de dezembro.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -74,23 +74,24 @@ footer a{color:inherit}
   </svg>
   <p class="kicker">Confirmação de presença</p>
   <h1>Conselho<br>Flávio Augusto</h1>
-  <div class="date"><b>17</b> de dezembro</div>
+  <div class="date"><b>16</b> de dezembro</div>
 </header>
 
 <main class="wrap">
   <div class="card" id="card">
     <dl class="info">
-      <div><dt>Data</dt><dd>17 de dezembro</dd></div>
+      <div><dt>Data</dt><dd>16 de dezembro</dd></div>
       <div><dt>Horário</dt><dd>13h30</dd></div>
       <div><dt>Local</dt><dd>MLS House</dd></div>
       <div><dt>Dress code</dt><dd>Alfaiataria em cores neutras</dd></div>
     </dl>
     <div class="warn" role="note"><strong>Não haverá tolerância para atrasos.</strong> O encontro é gravado e, depois de iniciado, não é possível entrar.</div>
-    <p class="intro">Preencha seus dados para confirmar presença no encontro do dia 17. As informações são confidenciais e usadas apenas para credenciamento.</p>
+    <p class="intro">Preencha seus dados para confirmar presença no encontro do dia 16. As informações são confidenciais e usadas apenas para credenciamento.</p>
 
-    <form name="presenca-dia-17" method="POST" data-netlify="true" netlify-honeypot="campo-extra" novalidate id="form">
-      <input type="hidden" name="form-name" value="presenca-dia-17">
-      <input type="hidden" name="subject" value="Nova confirmação · Conselho Flávio Augusto dia 17">
+    <form name="presenca-dia-16" method="POST" data-netlify="true" netlify-honeypot="campo-extra" novalidate id="form">
+      <input type="hidden" name="form-name" value="presenca-dia-16">
+      <input type="hidden" name="dia" value="16">
+      <input type="hidden" name="subject" value="Nova confirmação · Conselho Flávio Augusto dia 16">
       <p class="hp"><label>Não preencha <input name="campo-extra" tabindex="-1" autocomplete="off"></label></p>
 
       <div class="f"><label for="nome">Nome completo <span>*</span></label>
@@ -136,25 +137,33 @@ footer a{color:inherit}
         </select>
         <div class="msg">Selecione uma faixa.</div></div>
 
-      <div class="f"><label for="convidado">Convidado por <span>*</span></label>
-        <input id="convidado" name="convidado_por" placeholder="Nome de quem fez o convite" required>
-        <div class="msg">Informe quem fez o seu convite.</div></div>
+      <div class="f"><label for="convidado">Quem te convidou? <span>*</span></label>
+        <select id="convidado" name="convidado_por" required>
+          <option value="">Selecione</option>
+          <option>Grasi</option>
+          <option>Ana</option>
+          <option>Lari</option>
+          <option>Emily</option>
+          <option>Flávio Augusto</option>
+          <option>Fátima</option>
+        </select>
+        <div class="msg">Selecione quem fez o seu convite.</div></div>
 
       <div class="f"><label class="chk"><input type="checkbox" id="lgpd" name="consentimento_lgpd" value="Sim" required>
         Autorizo o uso dos meus dados para credenciamento e comunicação sobre o Conselho Flávio Augusto.</label>
         <div class="msg">É preciso autorizar para confirmar.</div></div>
 
-      <button type="submit" id="send">Confirmar presença no dia 17</button>
+      <button type="submit" id="send">Confirmar presença no dia 16</button>
       <div class="err-box" id="errbox" role="alert">Não foi possível enviar agora. Verifique sua conexão e tente de novo.</div>
     </form>
 
     <div class="done" role="status" aria-live="polite">
       <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#a8643a"/><path d="M19 33l9 9 17-19" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <h2>Presença confirmada</h2>
-      <p>Obrigado, <strong id="who"></strong>. Esperamos você no dia 17 de dezembro, às 13h30, na MLS House. Chegue com antecedência: após o início da gravação não é possível entrar.<br>Em breve enviaremos mais informações pelo WhatsApp.</p>
+      <p>Obrigado, <strong id="who"></strong>. Esperamos você no dia 16 de dezembro, às 13h30, na MLS House. Chegue com antecedência: após o início da gravação não é possível entrar.<br>Em breve enviaremos mais informações pelo WhatsApp.</p>
     </div>
   </div>
-  <footer>Vai no dia 16? <a href="/dia-16">Confirme também o dia 16</a>.</footer>
+  <footer>Vai no dia 17? <a href="/dia-17">Confirme também o dia 17</a>.</footer>
 </main>
 
 <script>
@@ -186,7 +195,7 @@ footer a{color:inherit}
     whatsapp:v=>digits(v).length>=10,
     cidade:v=>v.trim().length>1,
     faturamento:v=>!!v,
-    convidado:v=>v.trim().length>1,
+    convidado:v=>!!v,
     lgpd:(v,el)=>el.checked
   };
   const check=id=>{const el=$(id),ok=checks[id](el.value,el);el.closest('.f').classList.toggle('bad',!ok);el.setAttribute('aria-invalid',!ok);return ok};
@@ -204,7 +213,7 @@ footer a{color:inherit}
       if(!r.ok)throw new Error(r.status);
       $('who').textContent=$('nome').value.trim().split(/\s+/)[0];
       $('card').classList.add('sent');window.scrollTo({top:0,behavior:'smooth'});
-    }catch(err){$('errbox').style.display='block';$('send').disabled=false;$('send').textContent='Confirmar presença no dia 17'}
+    }catch(err){$('errbox').style.display='block';$('send').disabled=false;$('send').textContent='Confirmar presença no dia 16'}
   });
 }
 </script>

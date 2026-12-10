@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Painel de presença · Conselho Flávio Augusto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sala de controle do evento, sóbria e direta
+   IDEA: a lista de credenciamento na porta da MLS House
+   PICTURE: números grandes por dia e barras de quem convidou
+   COLOUR and TYPE: preto de palco, marfim, couro conhaque; Manrope
+   LAYOUT: faixa preta com totais, ranking e lista com busca e check-in */
+:root{color-scheme:light dark;--stage:#0b0b0c;--ivory:#efe9df;--leather:#a8643a;--leather2:#c27c4c;
+  --bg:light-dark(#f6f3ee,#0f0f10);--card:light-dark(#fff,#18181a);--ink:light-dark(#141414,#efe9df);
+  --muted:light-dark(#62605c,#a7a29a);--line:light-dark(#e3ddd3,#2e2d2b);--ok:light-dark(#2f7a4a,#6fcf97);--err:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+.top{background:var(--stage);color:var(--ivory);padding:28px max(5vw,16px) 30px}
+.top .in,.main{max-width:1240px;margin:0 auto}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
+.head p{margin:0;color:#bdb5a8;font-size:15px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:2px 0 0;font-weight:800;letter-spacing:-.02em}
+.upd{font-size:13px;color:#a39b8f}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{border:1px solid #2c2b29;border-radius:14px;padding:14px 16px}
+.kpi span{font-size:14px;color:#bdb5a8}
+.kpi b{display:block;font-size:clamp(34px,5vw,52px);line-height:1;margin-top:6px;font-variant-numeric:tabular-nums}
+.kpi.hl b{color:var(--leather2)}
+.kpi small{color:#a39b8f;font-size:13px}
+.main{padding:24px max(5vw,16px) 60px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+h2{font-size:19px;margin:0 0 14px}
+.bars .r{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:9px 0;font-size:15px}
+.track{display:flex;height:22px;border-radius:6px;background:color-mix(in srgb,var(--line) 60%,transparent);overflow:hidden}
+.track i{display:block;height:100%}.d16{background:var(--ink)}.d17{background:var(--leather)}
+.bars .n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.tools input,.tools select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+.tools input{flex:1 1 220px}
+button,.btn{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:light-dark(var(--stage),var(--leather));color:light-dark(var(--ivory),#fff);border:0}
+button:focus-visible,input:focus,select:focus{outline:3px solid color-mix(in srgb,var(--leather) 45%,transparent)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--muted);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+td small{display:block;color:var(--muted);font-size:13px}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
+.t16{background:var(--ink);color:var(--bg)}.t17{background:var(--leather);color:#fff}
+.ck{min-height:36px;padding:0 12px;font-size:14px;white-space:nowrap}
+.ck.on{background:var(--ok);color:#fff;border-color:var(--ok)}
+.det{display:none}.open+.det{display:table-row}
+.det td{background:color-mix(in srgb,var(--line) 30%,transparent)}
+.det dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px 20px;margin:0}
+.det dt{font-size:12px;color:var(--muted)}.det dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+tr.row{cursor:pointer}tr.row:hover td{background:color-mix(in srgb,var(--leather) 6%,transparent)}
+.empty{padding:36px 10px;text-align:center;color:var(--muted)}
+.count{color:var(--muted);font-size:14px;margin:0 0 8px}
+.login{max-width:400px;margin:12vh auto;padding:0 16px}
+.login .card{padding:28px}
+.login label{display:block;font-weight:600;margin:16px 0 6px}
+.login input{width:100%;font:inherit;font-size:16px;padding:12px 14px;min-height:48px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.login button{width:100%;margin-top:14px;min-height:50px}
+.msg{color:var(--err);font-size:14px;min-height:20px;margin-top:8px}
+.hide{display:none!important}
+@media(max-width:600px){.tools>*{flex:1 1 100%}table{font-size:14px}.stack thead{display:none}.stack tr.row{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.stack tr.row td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack tr.row td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--muted);font-size:13px}.stack tr.det td{display:block}.bars .r{grid-template-columns:6.5em minmax(0,1fr) 2.5em}}
+</style>
+</head>
+<body>
+
+<div class="login" id="login">
+  <div class="card">
+    <p style="margin:0;color:var(--muted)">Conselho Flávio Augusto</p>
+    <h1 style="font-size:28px">Painel de presença</h1>
+    <form id="lf">
+      <label for="pw">Senha de acesso</label>
+      <input id="pw" type="password" autocomplete="current-password" required>
+      <button class="pri" type="submit">Entrar</button>
+      <div class="msg" id="lmsg" role="alert"></div>
+    </form>
+  </div>
+</div>
+
+<div id="app" class="hide">
+  <header class="top"><div class="in">
+    <div class="head">
+      <div><p>Conselho Flávio Augusto · MLS House · 13h30</p><h1>Painel de presença</h1></div>
+      <div class="upd" id="upd">Carregando…</div>
+    </div>
+    <div class="kpis">
+      <div class="kpi hl"><span>Confirmações</span><b id="kTot">0</b><small id="kPes">0 pessoas</small></div>
+      <div class="kpi"><span>Dia 16</span><b id="k16">0</b><small id="c16">0 check-ins</small></div>
+      <div class="kpi"><span>Dia 17</span><b id="k17">0</b><small id="c17">0 check-ins</small></div>
+      <div class="kpi"><span>Nos dois dias</span><b id="kAmb">0</b><small>mesmo CPF</small></div>
+    </div>
+  </div></header>
+
+  <main class="main">
+    <div class="grid">
+      <section class="card"><h2>Quem convidou</h2><div class="bars" id="bConv"></div>
+        <div class="legend"><span><i class="d16"></i>Dia 16</span><span><i class="d17"></i>Dia 17</span></div></section>
+      <section class="card"><h2>Faturamento anual</h2><div class="bars" id="bFat"></div>
+        <div class="legend"><span><i class="d16"></i>Dia 16</span><span><i class="d17"></i>Dia 17</span></div></section>
+    </div>
+
+    <section class="card">
+      <h2>Lista de confirmados</h2>
+      <div class="tools">
+        <input id="q" type="search" placeholder="Buscar nome, empresa, CPF, cidade…" aria-label="Buscar">
+        <select id="fDia" aria-label="Dia"><option value="">Todos os dias</option><option value="16">Dia 16</option><option value="17">Dia 17</option></select>
+        <select id="fConv" aria-label="Quem convidou"><option value="">Todos os convidantes</option></select>
+        <select id="fCk" aria-label="Check-in"><option value="">Todos</option><option value="sim">Com check-in</option><option value="nao">Sem check-in</option></select>
+        <button id="csv">Baixar planilha (CSV)</button>
+        <button id="ref">Atualizar</button>
+      </div>
+      <p class="count" id="count"></p>
+      <table class="stack">
+        <thead><tr><th>Nome</th><th>Empresa</th><th>Dia</th><th>Quem convidou</th><th>WhatsApp</th><th>Confirmou em</th><th>Check-in</th></tr></thead>
+        <tbody id="tb"></tbody>
+      </table>
+    </section>
+  </main>
+</div>
+
+<script>
+{
+  const $=id=>document.getElementById(id);
+  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const CONV=['Grasi','Ana','Lari','Emily','Flávio Augusto','Fátima'];
+  const FAT=['Até R$ 1 milhão','De R$ 1 milhão a R$ 5 milhões','De R$ 5 milhões a R$ 10 milhões','De R$ 10 milhões a R$ 30 milhões','De R$ 30 milhões a R$ 50 milhões','De R$ 50 milhões a R$ 100 milhões','Acima de R$ 100 milhões'];
+  const FATC=['Até 1 mi','1–5 mi','5–10 mi','10–30 mi','30–50 mi','50–100 mi','+100 mi'];
+  let senha='';try{senha=sessionStorage.getItem('painel-senha')||''}catch(e){}
+  let dados=[],abertos=new Set(),timer=null;
+  $('fConv').innerHTML+=CONV.map(c=>`<option>${esc(c)}</option>`).join('');
+
+  const api=async(opts={})=>{const r=await fetch('/api/painel',{...opts,headers:{'x-painel-senha':senha,'content-type':'application/json'}});
+    if(r.status===401)throw new Error('401');if(!r.ok)throw new Error(r.status);return r.json()};
+
+  const fmtData=iso=>{const d=new Date(iso);return isNaN(d)?'':d.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})};
+  const fmtNasc=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');return m?`${m[3]}/${m[2]}/${m[1]}`:(v||'')};
+  const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+
+  function bars(el,keys,labels,campo){
+    const rows=keys.map((k,i)=>{const a=dados.filter(r=>r[campo]===k&&r.dia==='16').length,b=dados.filter(r=>r[campo]===k&&r.dia==='17').length;return{l:labels[i],a,b}});
+    const outros=dados.filter(r=>!keys.includes(r[campo]));
+    if(outros.length)rows.push({l:'Outros',a:outros.filter(r=>r.dia==='16').length,b:outros.filter(r=>r.dia==='17').length});
+    const max=Math.max(1,...rows.map(r=>r.a+r.b));
+    el.innerHTML=rows.map(r=>`<div class="r"><span>${esc(r.l)}</span><div class="track" title="Dia 16: ${r.a} · Dia 17: ${r.b}"><i class="d16" style="width:${r.a/max*100}%"></i><i class="d17" style="width:${r.b/max*100}%"></i></div><span class="n">${r.a+r.b}</span></div>`).join('');
+  }
+
+  function filtrados(){
+    const q=norm($('q').value),d=$('fDia').value,c=$('fConv').value,k=$('fCk').value;
+    return dados.filter(r=>(!d||r.dia===d)&&(!c||r.convidado_por===c)&&(!k||(k==='sim')===!!r.checkin)&&
+      (!q||norm([r.nome,r.empresa,r.cpf,r.cidade,r.email,r.whatsapp].join(' ')).includes(q)))
+      .sort((a,b)=>norm(a.nome).localeCompare(norm(b.nome)));
+  }
+
+  function render(){
+    const d16=dados.filter(r=>r.dia==='16'),d17=dados.filter(r=>r.dia==='17');
+    const cpfs=s=>new Set(s.map(r=>r.cpf.replace(/\D/g,'')));
+    const c16=cpfs(d16),c17=cpfs(d17),todos=new Set([...c16,...c17]);
+    $('kTot').textContent=dados.length;$('kPes').textContent=`${todos.size} ${todos.size===1?'pessoa':'pessoas'}`;
+    $('k16').textContent=d16.length;$('k17').textContent=d17.length;
+    $('c16').textContent=`${d16.filter(r=>r.checkin).length} check-ins`;$('c17').textContent=`${d17.filter(r=>r.checkin).length} check-ins`;
+    $('kAmb').textContent=[...c16].filter(c=>c17.has(c)).length;
+    bars($('bConv'),CONV,CONV,'convidado_por');bars($('bFat'),FAT,FATC,'faturamento_anual');
+    const f=filtrados();
+    $('count').textContent=`${f.length} de ${dados.length} confirmações`;
+    $('tb').innerHTML=f.length?f.map(r=>`<tr class="row${abertos.has(r.id)?' open':''}" data-id="${esc(r.id)}">
+      <td data-l="Nome"><strong>${esc(r.nome)}</strong><small>${esc(r.cidade)}</small></td>
+      <td data-l="Empresa">${esc(r.empresa)}</td>
+      <td data-l="Dia"><span class="tag t${esc(r.dia)}">Dia ${esc(r.dia)}</span></td>
+      <td data-l="Convidou">${esc(r.convidado_por)}</td>
+      <td data-l="WhatsApp" style="white-space:nowrap">${esc(r.whatsapp)}</td>
+      <td data-l="Confirmou">${esc(fmtData(r.criado_em))}</td>
+      <td data-l="Check-in"><button class="ck${r.checkin?' on':''}" data-ck="${esc(r.id)}">${r.checkin?'✓ '+esc(fmtData(r.checkin).split(' ').pop()):'Marcar chegada'}</button></td></tr>
+      <tr class="det"><td colspan="7"><dl>
+        <div><dt>CPF</dt><dd>${esc(r.cpf)}</dd></div><div><dt>E-mail</dt><dd>${esc(r.email)}</dd></div>
+        <div><dt>Data de nascimento</dt><dd>${esc(fmtNasc(r.data_nascimento))}</dd></div>
+        <div><dt>Faturamento anual</dt><dd>${esc(r.faturamento_anual)}</dd></div>
+        <div><dt>Cidade</dt><dd>${esc(r.cidade)}</dd></div><div><dt>LGPD</dt><dd>${r.consentimento_lgpd?'Autorizado':'—'}</dd></div>
+      </dl></td></tr>`).join(''):`<tr><td colspan="7" class="empty">${dados.length?'Nenhuma confirmação com esses filtros.':'Ainda não há confirmações. Elas aparecem aqui assim que alguém enviar o formulário.'}</td></tr>`;
+  }
+
+  async function carregar(){
+    try{const j=await api();dados=(j.confirmacoes||[]).map(r=>({...r,dia:String(r.dia||''),cpf:String(r.cpf||'')}));
+      $('upd').textContent='Atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});render();return true}
+    catch(e){if(e.message==='401'){sair('Senha incorreta.');}else{$('upd').textContent='Sem conexão. Tentando de novo…'}return false}
+  }
+  function sair(m){clearInterval(timer);senha='';try{sessionStorage.removeItem('painel-senha')}catch(e){}
+    $('app').classList.add('hide');$('login').classList.remove('hide');$('lmsg').textContent=m||''}
+  async function entrar(){$('lmsg').textContent='';
+    if(await carregar()){try{sessionStorage.setItem('painel-senha',senha)}catch(e){}
+      $('login').classList.add('hide');$('app').classList.remove('hide');clearInterval(timer);timer=setInterval(carregar,30000)}}
+
+  $('lf').addEventListener('submit',e=>{e.preventDefault();senha=$('pw').value;entrar()});
+  ['q','fDia','fConv','fCk'].forEach(id=>$(id).addEventListener('input',render));
+  $('ref').addEventListener('click',carregar);
+  $('tb').addEventListener('click',async e=>{
+    const b=e.target.closest('[data-ck]');
+    if(b){e.stopPropagation();const r=dados.find(x=>x.id===b.dataset.ck);if(!r)return;
+      const antes=r.checkin;r.checkin=antes?'':new Date().toISOString();render();
+      try{await api({method:'POST',body:JSON.stringify({id:r.id,presente:!antes})})}catch(err){r.checkin=antes;render();alert('Não foi possível salvar o check-in.')}return}
+    const tr=e.target.closest('tr.row');if(tr){const id=tr.dataset.id;abertos.has(id)?abertos.delete(id):abertos.add(id);render()}
+  });
+  $('csv').addEventListener('click',()=>{
+    const cols=[['dia','Dia'],['nome','Nome'],['cpf','CPF'],['empresa','Empresa'],['email','E-mail'],['whatsapp','WhatsApp'],['cidade','Cidade'],['faturamento_anual','Faturamento anual'],['data_nascimento','Data de nascimento'],['convidado_por','Quem convidou'],['criado_em','Confirmou em'],['checkin','Check-in']];
+    const cel=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+    const linhas=filtrados().map(r=>cols.map(([k])=>cel(k==='data_nascimento'?fmtNasc(r[k]):k==='criado_em'||k==='checkin'?fmtData(r[k]):r[k])).join(';'));
+    const txt='﻿'+[cols.map(c=>cel(c[1])).join(';'),...linhas].join('\r\n');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv;charset=utf-8'}));
+    a.download=`confirmacoes-conselho-${new Date().toLocaleDateString('pt-BR').replace(/\//g,'-')}.csv`;document.body.appendChild(a);a.click();a.remove();
+  });
+  if(senha)entrar();
+}
+</script>
+</body>
+</html>
