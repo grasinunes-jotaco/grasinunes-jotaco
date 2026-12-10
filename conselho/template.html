@@ -33,9 +33,10 @@ h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0;font-weight:800;lett
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,36px);box-shadow:0 20px 40px -24px rgba(0,0,0,.35)}
 .intro{color:var(--muted);margin:0 0 22px}
 .info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin:0 0 18px;padding:0 0 18px;border-bottom:1px solid var(--line)}
+.info .end{grid-column:1/-1}.info .end p{margin:2px 0 6px;color:var(--muted);font-size:15px}.info .end a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:14px}.info .end a:hover{border-color:var(--leather)}
 .info dt{font-size:13px;color:var(--muted);margin:0}.info dd{margin:2px 0 0;font-weight:700;font-size:17px}
 .warn{background:color-mix(in srgb,var(--leather) 14%,transparent);border-left:4px solid var(--leather);border-radius:8px;padding:12px 14px;margin:0 0 20px;font-size:15px}
-.sent .info,.sent .warn{display:none}
+.sent .warn{display:none}
 .f{margin-bottom:18px}
 label{display:block;font-weight:600;margin-bottom:6px}
 label span{color:var(--leather)}
@@ -82,8 +83,8 @@ footer a{color:inherit}
     <dl class="info">
       <div><dt>Data</dt><dd>__DIA__ de __MES__</dd></div>
       <div><dt>Horário</dt><dd>13h30</dd></div>
-      <div><dt>Local</dt><dd>MLS House</dd></div>
       <div><dt>Dress code</dt><dd>Alfaiataria em cores neutras</dd></div>
+      <div class="end"><dt>Local</dt><dd>MLS House</dd><p>Rua Fiandeiras, 1000 — Vila Olímpia, São Paulo - SP, CEP 04545-006</p><a href="https://www.google.com/maps/search/?api=1&query=MLS%20House%2C%20Rua%20Fiandeiras%2C%201000%2C%20Vila%20Ol%C3%ADmpia%2C%20S%C3%A3o%20Paulo%20-%20SP%2C%2004545-006" target="_blank" rel="noopener">Abrir no mapa</a></div>
     </dl>
     <div class="warn" role="note"><strong>Não haverá tolerância para atrasos.</strong> O encontro é gravado e, depois de iniciado, não é possível entrar.</div>
     <p class="intro">Preencha seus dados para confirmar presença no encontro do dia __DIA__. As informações são confidenciais e usadas apenas para credenciamento.</p>
@@ -160,7 +161,7 @@ footer a{color:inherit}
     <div class="done" role="status" aria-live="polite">
       <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#a8643a"/><path d="M19 33l9 9 17-19" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <h2>Presença confirmada</h2>
-      <p>Obrigado, <strong id="who"></strong>. Esperamos você no dia __DIA__ de __MES__, às 13h30, na MLS House. Chegue com antecedência: após o início da gravação não é possível entrar.<br>Em breve enviaremos mais informações pelo WhatsApp.</p>
+      <p>Obrigado, <strong id="who"></strong>. Esperamos você no dia __DIA__ de __MES__, às 13h30, na MLS House (Rua Fiandeiras, 1000, Vila Olímpia). Chegue com antecedência: após o início da gravação não é possível entrar.<br>Em breve enviaremos mais informações pelo WhatsApp.</p>
     </div>
   </div>
   <footer>__OUTRO__</footer>
