@@ -180,6 +180,11 @@ button[disabled]{opacity:.6;cursor:progress}
       body:new URLSearchParams(new FormData(form)).toString()})
     .then(function(r){
       if(!r.ok) throw new Error(r.status);
+      var dados={};new FormData(form).forEach(function(v,k){dados[k]=v;});
+      return fetch('/api/inscricao',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(dados)})
+        .catch(function(){});
+    })
+    .then(function(){
       form.hidden=true; document.getElementById('done').hidden=false;
       window.scrollTo({top:0});
     })

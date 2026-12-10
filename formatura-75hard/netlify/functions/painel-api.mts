@@ -1,11 +1,24 @@
 import { getStore } from "@netlify/blobs"
 import type { Config } from "@netlify/functions"
+import anteriores from "../data/inscricoes-anteriores.json" with { type: "json" }
+
+const TIPOS = ["Coautor", "Membro", "Convidado"]
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
     status,
     headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
   })
+
+const norm = (s: unknown) =>
+  String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/\s+/g, " ").trim()
+
+async function lerPrefixo(store: ReturnType<typeof getStore>, prefixo: string) {
+  const { blobs } = await store.list({ prefix: prefixo })
+  return Promise.all(
+    blobs.map(async (b) => [b.key.slice(prefixo.length), await store.get(b.key, { type: "json" })] as const),
+  )
+}
 
 export default async (req: Request) => {
   const store = getStore({ name: "inscricoes", consistency: "strong" })
@@ -14,10 +27,8 @@ export default async (req: Request) => {
     const { id, presente, voce_e } = await req.json().catch(() => ({}))
     if (typeof id !== "string" || !/^[0-9a-z-]{6,60}$/.test(id)) return json({ erro: "id" }, 400)
     if (voce_e !== undefined) {
-      if (!["Coautor", "Membro", "Convidado"].includes(voce_e)) return json({ erro: "tipo" }, 400)
-      const atual = await store.get(`inscritos/${id}`, { type: "json" })
-      if (!atual) return json({ erro: "nao_encontrado" }, 404)
-      await store.setJSON(`inscritos/${id}`, { ...atual, voce_e, tipo_alterado_em: new Date().toISOString() })
+      if (!TIPOS.includes(voce_e)) return json({ erro: "tipo" }, 400)
+      await store.setJSON(`tipo/${id}`, { voce_e, em: new Date().toISOString() })
       return json({ ok: true })
     }
     if (presente) await store.setJSON(`checkin/${id}`, { em: new Date().toISOString() })
@@ -25,19 +36,26 @@ export default async (req: Request) => {
     return json({ ok: true })
   }
 
-  const [{ blobs: ins }, { blobs: chk }] = await Promise.all([
-    store.list({ prefix: "inscritos/" }),
-    store.list({ prefix: "checkin/" }),
+  const [novos, tipos, checkins] = await Promise.all([
+    lerPrefixo(store, "inscritos/"),
+    lerPrefixo(store, "tipo/"),
+    lerPrefixo(store, "checkin/"),
   ])
-  const registros = await Promise.all(ins.map((b) => store.get(b.key, { type: "json" })))
-  const checkins = await Promise.all(
-    chk.map(async (b) => [b.key.slice("checkin/".length), await store.get(b.key, { type: "json" })] as const),
-  )
-  const mapa = Object.fromEntries(checkins.map(([id, v]) => [id, (v as any)?.em || true]))
-  const lista = registros
-    .filter(Boolean)
-    .map((r: any) => ({ ...r, checkin_em: mapa[r.id] || null }))
-    .sort((a: any, b: any) => String(b.criado_em).localeCompare(String(a.criado_em)))
+  const tipoMap = Object.fromEntries(tipos.map(([id, v]) => [id, (v as any)?.voce_e]))
+  const chkMap = Object.fromEntries(checkins.map(([id, v]) => [id, (v as any)?.em || true]))
+
+  // Earlier submissions (imported) + everything saved since; one entry per person.
+  const vistos = new Set<string>()
+  const lista: any[] = []
+  for (const r of [...(anteriores as any[]), ...novos.map(([, v]) => v as any).sort((a, b) => String(a?.id).localeCompare(String(b?.id)))]) {
+    if (!r || !r.id) continue
+    const chave = norm(r.nome) + "|" + norm(r.email)
+    if (vistos.has(r.id) || vistos.has(chave)) continue
+    vistos.add(r.id)
+    vistos.add(chave)
+    lista.push({ ...r, voce_e: tipoMap[r.id] || r.voce_e, checkin_em: chkMap[r.id] || null })
+  }
+  lista.sort((a, b) => String(b.criado_em).localeCompare(String(a.criado_em)))
   return json({ inscritos: lista, atualizado_em: new Date().toISOString() })
 }
 
