@@ -1,20 +1,8 @@
-// API do painel: lista confirmações e registra check-in. Protegida por senha
-// (variável de ambiente PAINEL_SENHA).
+// API do painel: lista confirmações e registra check-in.
 import { getStore } from "@netlify/blobs"
 import type { Config } from "@netlify/functions"
 
-const igual = (a: string, b: string) => {
-  if (!a || !b || a.length !== b.length) return false
-  let r = 0
-  for (let i = 0; i < a.length; i++) r |= a.charCodeAt(i) ^ b.charCodeAt(i)
-  return r === 0
-}
-
 export default async (req: Request) => {
-  const senha = Netlify.env.get("PAINEL_SENHA") || ""
-  if (!igual(req.headers.get("x-painel-senha") || "", senha))
-    return Response.json({ erro: "Senha incorreta" }, { status: 401 })
-
   const store = getStore({ name: "confirmacoes", consistency: "strong" })
   const checkins = getStore({ name: "checkins", consistency: "strong" })
 
