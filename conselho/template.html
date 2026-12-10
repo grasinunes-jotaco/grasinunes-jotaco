@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Confirmação de presença · Conselho · Dia __DIA__</title>
-<meta name="description" content="Formulário de confirmação de presença no Conselho, dia __DIA__ de __MES__.">
+<title>Confirmação de presença · Conselho Flávio Augusto · Dia __DIA__</title>
+<meta name="description" content="Formulário de confirmação de presença no Conselho Flávio Augusto, dia __DIA__ de __MES__.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -32,6 +32,10 @@ h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0;font-weight:800;lett
 .wrap{max-width:640px;margin:-48px auto 0;padding:0 16px 56px;position:relative}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,36px);box-shadow:0 20px 40px -24px rgba(0,0,0,.35)}
 .intro{color:var(--muted);margin:0 0 22px}
+.info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin:0 0 18px;padding:0 0 18px;border-bottom:1px solid var(--line)}
+.info dt{font-size:13px;color:var(--muted);margin:0}.info dd{margin:2px 0 0;font-weight:700;font-size:17px}
+.warn{background:color-mix(in srgb,var(--leather) 14%,transparent);border-left:4px solid var(--leather);border-radius:8px;padding:12px 14px;margin:0 0 20px;font-size:15px}
+.sent .info,.sent .warn{display:none}
 .f{margin-bottom:18px}
 label{display:block;font-weight:600;margin-bottom:6px}
 label span{color:var(--leather)}
@@ -69,17 +73,24 @@ footer a{color:inherit}
     <rect class="center" x="146" y="146" width="28" height="28" rx="8"/>
   </svg>
   <p class="kicker">Confirmação de presença</p>
-  <h1>Conselho</h1>
+  <h1>Conselho<br>Flávio Augusto</h1>
   <div class="date"><b>__DIA__</b> de __MES__</div>
 </header>
 
 <main class="wrap">
   <div class="card" id="card">
+    <dl class="info">
+      <div><dt>Data</dt><dd>__DIA__ de __MES__</dd></div>
+      <div><dt>Horário</dt><dd>13h30</dd></div>
+      <div><dt>Local</dt><dd>MLS House</dd></div>
+      <div><dt>Dress code</dt><dd>Alfaiataria em cores neutras</dd></div>
+    </dl>
+    <div class="warn" role="note"><strong>Não haverá tolerância para atrasos.</strong> O encontro é gravado e, depois de iniciado, não é possível entrar.</div>
     <p class="intro">Preencha seus dados para confirmar presença no encontro do dia __DIA__. As informações são confidenciais e usadas apenas para credenciamento.</p>
 
     <form name="presenca-dia-__DIA__" method="POST" data-netlify="true" netlify-honeypot="campo-extra" novalidate id="form">
       <input type="hidden" name="form-name" value="presenca-dia-__DIA__">
-      <input type="hidden" name="subject" value="Nova confirmação · Conselho dia __DIA__">
+      <input type="hidden" name="subject" value="Nova confirmação · Conselho Flávio Augusto dia __DIA__">
       <p class="hp"><label>Não preencha <input name="campo-extra" tabindex="-1" autocomplete="off"></label></p>
 
       <div class="f"><label for="nome">Nome completo <span>*</span></label>
@@ -130,7 +141,7 @@ footer a{color:inherit}
         <div class="msg">Informe quem fez o seu convite.</div></div>
 
       <div class="f"><label class="chk"><input type="checkbox" id="lgpd" name="consentimento_lgpd" value="Sim" required>
-        Autorizo o uso dos meus dados para credenciamento e comunicação sobre o Conselho.</label>
+        Autorizo o uso dos meus dados para credenciamento e comunicação sobre o Conselho Flávio Augusto.</label>
         <div class="msg">É preciso autorizar para confirmar.</div></div>
 
       <button type="submit" id="send">Confirmar presença no dia __DIA__</button>
@@ -140,7 +151,7 @@ footer a{color:inherit}
     <div class="done" role="status" aria-live="polite">
       <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#a8643a"/><path d="M19 33l9 9 17-19" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <h2>Presença confirmada</h2>
-      <p>Obrigado, <strong id="who"></strong>. Esperamos você no dia __DIA__ de __MES__.<br>Em breve enviaremos mais informações pelo WhatsApp.</p>
+      <p>Obrigado, <strong id="who"></strong>. Esperamos você no dia __DIA__ de __MES__, às 13h30, na MLS House. Chegue com antecedência: após o início da gravação não é possível entrar.<br>Em breve enviaremos mais informações pelo WhatsApp.</p>
     </div>
   </div>
   <footer>__OUTRO__</footer>
