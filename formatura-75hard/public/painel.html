@@ -67,6 +67,11 @@ td .sub{display:block;color:var(--muted);font-size:.8rem;font-weight:400}
 .pill.Coautor{color:var(--gold);border-color:var(--gold)}
 .pill.Membro{color:#e8d8c2}
 .pill.Convidado{color:var(--muted)}
+.tiposel{font:600 .78rem/1 var(--body);letter-spacing:.04em;text-transform:uppercase;padding:7px 26px 7px 10px;border-radius:999px;cursor:pointer;max-width:100%}
+.tiposel.Coautor{color:var(--gold);border-color:var(--gold)}
+.tiposel.Membro{color:#e8d8c2}
+.tiposel.Convidado{color:var(--muted)}
+.tiposel option{color:var(--fg);background:var(--panel)}
 .chk{min-width:112px;white-space:nowrap}
 .chk.on{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
 tr.presente td.nome{color:var(--ok)}
@@ -228,7 +233,12 @@ tr.presente td.nome{color:var(--ok)}
     rows.forEach(function(d){
       var tr=el('tr',d.checkin_em?'presente':'');
       var tdn=el('td','nome',titulo(d.nome));tr.appendChild(tdn);
-      var tdt=el('td','tipo');tdt.appendChild(el('span','pill '+(d.voce_e||''),d.voce_e||'—'));tr.appendChild(tdt);
+      var tdt=el('td','tipo'),sel=el('select','tiposel '+(d.voce_e||''));
+      sel.setAttribute('aria-label','Tipo de '+titulo(d.nome));
+      if(['Coautor','Membro','Convidado'].indexOf(d.voce_e)<0) sel.appendChild(el('option','','—'));
+      ['Coautor','Membro','Convidado'].forEach(function(t){var o=el('option','',t);o.value=t;if(d.voce_e===t)o.selected=true;sel.appendChild(o);});
+      sel.addEventListener('change',function(){mudarTipo(d,sel);});
+      tdt.appendChild(sel);tr.appendChild(tdt);
       tr.appendChild(el('td','conv',d.quem_convidou?'Convidado por '+titulo(d.quem_convidou):''));
       var tdc=el('td','contato',d.telefone||'');tdc.appendChild(el('span','sub',d.email||''));tr.appendChild(tdc);
       tr.appendChild(el('td','data',dataBR(d.criado_em)));
@@ -240,6 +250,13 @@ tr.presente td.nome{color:var(--ok)}
     });
     // On phones the "convidado por" column is useful as a subtitle only for guests
     $('lista-empty').hidden=rows.length>0;
+  }
+
+  function mudarTipo(d,sel){
+    var antes=d.voce_e, novo=sel.value; sel.disabled=true;
+    api({method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:d.id,voce_e:novo})})
+      .then(function(){d.voce_e=novo;render();})
+      .catch(function(){sel.disabled=false;sel.value=antes||'';alert('Não foi possível alterar. Tente de novo.');});
   }
 
   function checkin(d,b){

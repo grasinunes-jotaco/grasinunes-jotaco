@@ -11,8 +11,15 @@ export default async (req: Request) => {
   const store = getStore({ name: "inscricoes", consistency: "strong" })
 
   if (req.method === "POST") {
-    const { id, presente } = await req.json().catch(() => ({}))
+    const { id, presente, voce_e } = await req.json().catch(() => ({}))
     if (typeof id !== "string" || !/^[0-9a-z-]{6,60}$/.test(id)) return json({ erro: "id" }, 400)
+    if (voce_e !== undefined) {
+      if (!["Coautor", "Membro", "Convidado"].includes(voce_e)) return json({ erro: "tipo" }, 400)
+      const atual = await store.get(`inscritos/${id}`, { type: "json" })
+      if (!atual) return json({ erro: "nao_encontrado" }, 404)
+      await store.setJSON(`inscritos/${id}`, { ...atual, voce_e, tipo_alterado_em: new Date().toISOString() })
+      return json({ ok: true })
+    }
     if (presente) await store.setJSON(`checkin/${id}`, { em: new Date().toISOString() })
     else await store.delete(`checkin/${id}`)
     return json({ ok: true })
