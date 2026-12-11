@@ -104,6 +104,9 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:.14em;color:var(--text
 .mcard .mt{font-size:11.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);font-weight:600}
 .mcard h3{font-size:18px;font-weight:600;line-height:1.25;letter-spacing:-.01em}
 .mcard p{font-size:13.5px;color:var(--text2)}
+.mgroup{font-size:15px;font-weight:600;margin:22px 0 10px;display:flex;align-items:center;gap:8px}
+.mgroup:first-child{margin-top:0}
+.mgroup span{font-family:'Space Mono',monospace;font-size:12px;color:var(--text3);font-weight:400}
 /* resultados */
 .res{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
 .rcard{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
@@ -149,7 +152,7 @@ footer{margin-top:40px;font-size:12px;color:var(--text3);display:flex;justify-co
 
   <div id="metas-wrap" hidden>
   <h2>Metas e direcionamentos</h2>
-  <div class="metas" id="metas"></div>
+  <div id="metas"></div>
   </div>
 
   <h2>Próximo encontro</h2>
@@ -332,11 +335,15 @@ function render(data, live){
   // metas
   const metas=(data.metas||[]).filter(m=>m.Meta||m.Detalhe);
   document.getElementById('metas-wrap').hidden=!metas.length;
-  document.getElementById('metas').innerHTML=metas.map(m=>`<div class="mcard">
-      ${m.Tipo?`<div class="mt">${esc(m.Tipo)}</div>`:''}
+  const grupos=[];const gmap={};
+  metas.forEach(m=>{const g=(m.Grupo||'').trim()||'Metas';if(!gmap[g]){gmap[g]=[];grupos.push(g);}gmap[g].push(m);});
+  const card=m=>`<div class="mcard">
+      ${m.Tipo&&m.Tipo!==m.Meta?`<div class="mt">${esc(m.Tipo)}</div>`:''}
       <h3>${esc(m.Meta)}</h3>
       ${m.Detalhe?`<p>${linkify(m.Detalhe)}</p>`:''}
-    </div>`).join('');
+    </div>`;
+  document.getElementById('metas').innerHTML=grupos.map(g=>
+    `${grupos.length>1?`<div class="mgroup">${esc(g)} <span>${gmap[g].length}</span></div>`:''}<div class="metas">${gmap[g].map(card).join('')}</div>`).join('');
 
   // resultados
   const res=(data.resultados||[]).filter(r=>r.Resultado||r.Indicador||r.Detalhes)
