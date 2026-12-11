@@ -98,6 +98,24 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:.14em;color:var(--text
 .filters button.on{background:var(--text);color:var(--bg);border-color:var(--text)}
 
 .empty{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:18px;color:var(--text3);font-size:14px;text-align:center}
+/* abas */
+.tabs{display:flex;gap:4px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:22px;position:sticky;top:8px;z-index:5}
+.tabs button{flex:1;font:inherit;font-size:14px;font-weight:600;border:0;background:transparent;color:var(--text2);padding:10px 12px;border-radius:9px;cursor:pointer}
+.tabs button.on{background:var(--card);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+/* plano */
+.psum{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.psum .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.psum .big{font-size:28px;font-weight:600;letter-spacing:-.02em}
+.psum .chips{display:flex;gap:6px;flex-wrap:wrap}
+.pgroup{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.pgroup>h3{font-size:15px;font-weight:600;padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
+.pgroup>h3 span{font-family:'Space Mono',monospace;font-size:12px;color:var(--text3);font-weight:400}
+.acao{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px 16px;border-bottom:1px solid var(--line);align-items:start}
+.acao:last-child{border-bottom:0}
+.acao h4{font-size:14.5px;font-weight:500;line-height:1.35}
+.acao .am{grid-column:1/-1;font-size:12.5px;color:var(--text3)}
+.acao.ok h4{text-decoration:line-through;color:var(--text3)}
+.s-andamento{background:var(--amberbg);color:var(--amber)}
 /* metas */
 .metas{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
 .mcard{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
@@ -143,17 +161,18 @@ footer{margin-top:40px;font-size:12px;color:var(--text3);display:flex;justify-co
 </header>
 
 <main class="wrap">
+  <nav class="tabs" id="tabs" hidden>
+    <button data-t="acomp" class="on">Acompanhamento</button>
+    <button data-t="plano">Plano estratégico</button>
+  </nav>
+
+  <div id="tab-acomp">
   <section class="kpis">
     <div class="kpi"><div class="n" id="k-prog">—</div><div class="l">Entregas concluídas</div></div>
     <div class="kpi"><div class="n" id="k-agend">—</div><div class="l">Encontros agendados</div></div>
     <div class="kpi"><div class="n" id="k-extra">—</div><div class="l">A agendar</div></div>
     <div class="kpi"><div class="n" id="k-res">—</div><div class="l">Resultados alcançados</div></div>
   </section>
-
-  <div id="metas-wrap" hidden>
-  <h2>Metas e direcionamentos</h2>
-  <div id="metas"></div>
-  </div>
 
   <h2>Próximo encontro</h2>
   <div id="proximo"></div>
@@ -171,6 +190,19 @@ footer{margin-top:40px;font-size:12px;color:var(--text3);display:flex;justify-co
     <button data-f="realizados">Realizados</button>
   </div>
   <div class="tl" id="agenda"></div>
+  </div>
+
+  <div id="tab-plano" hidden>
+    <div id="plano-sum"></div>
+    <div id="plano-wrap" hidden>
+      <h2>Plano de ação</h2>
+      <div id="plano"></div>
+    </div>
+    <div id="metas-wrap" hidden>
+      <h2>Metas e direcionamentos</h2>
+      <div id="metas"></div>
+    </div>
+  </div>
 
   <footer>
     <span class="live"><span class="dot" id="livedot"></span><span id="livetxt">Carregando…</span></span>
@@ -184,35 +216,715 @@ const REFRESH_MS = 60000;
 
 /* Dados de reserva (usados se a planilha não puder ser lida) */
 const FALLBACK = {
-  metas: [],
-  resultados: [],
-  contrato: {
-    'Cliente':'André Nunes','Início do contrato':'10 de janeiro de 2027','Término previsto':'10 de julho de 2027',
-    'Programa':'GIGANTE · JJ Podcast + Advisory Joel Jota e Caio Carneiro + Talks + Diárias Jota Lab','Duração':'6 meses','Status do contrato':'Ativo',
-    'Mensagem para a cliente':'Bem-vindo ao GIGANTE, André! Aqui você acompanha em tempo real suas entregas, agendamentos e próximos passos.',
-    'Última atualização':'14 de novembro de 2026'
+ "contrato": {
+  "Cliente": "André Nunes",
+  "Programa": "GIGANTE · JJ Podcast + Advisory Joel Jota e Caio Carneiro + Talks + Diárias Jota Lab",
+  "Início do contrato": "10 de janeiro de 2027",
+  "Término previsto": "10 de julho de 2027",
+  "Duração": "6 meses",
+  "Status do contrato": "Ativo",
+  "Responsável pelo acompanhamento": "Equipe Jota Co",
+  "Mensagem para a cliente": "Bem-vindo ao GIGANTE, André! Aqui você acompanha em tempo real suas entregas, agendamentos e próximos passos.",
+  "Última atualização": "11 de dezembro de 2026"
+ },
+ "entregas": [
+  {
+   "ID": "E1",
+   "Entrega": "Gravação do JJ Podcast",
+   "Responsavel": "Joel Jota",
+   "Quantidade": "1",
+   "Tipo": "Gravação",
+   "Descricao": "1 (uma) gravação do JJ Podcast, de Joel Jota."
   },
-  entregas: [
-    {ID:'E1',Entrega:'Gravação do JJ Podcast',Responsavel:'Joel Jota',Quantidade:'1',Tipo:'Gravação',Descricao:'1 (uma) gravação do JJ Podcast, de Joel Jota.'},
-    {ID:'E2',Entrega:'Advisory presencial com Joel Jota',Responsavel:'Joel Jota',Quantidade:'2',Tipo:'Sessão',Descricao:'2 (dois) encontros presenciais de Advisory com Joel Jota.'},
-    {ID:'E3',Entrega:'Advisory online com Joel Jota',Responsavel:'Joel Jota',Quantidade:'1',Tipo:'Sessão',Descricao:'1 (um) encontro online de Advisory com Joel Jota.'},
-    {ID:'E4',Entrega:'Talk Joel Jota',Responsavel:'Joel Jota',Quantidade:'1',Tipo:'Talk',Descricao:'1 (uma) Talk com Joel Jota.'},
-    {ID:'E5',Entrega:'Talk Caio Carneiro',Responsavel:'Caio Carneiro',Quantidade:'1',Tipo:'Talk',Descricao:'1 (uma) Talk com Caio Carneiro.'},
-    {ID:'E6',Entrega:'Advisory presencial com Caio Carneiro',Responsavel:'Caio Carneiro',Quantidade:'1',Tipo:'Sessão',Descricao:'1 (um) encontro presencial de Advisory com Caio Carneiro.'},
-    {ID:'E7',Entrega:'Diárias da Jota Lab',Responsavel:'Jota Lab',Quantidade:'3',Tipo:'Diária',Descricao:'3 (três) diárias da Jota Lab.'}
-  ],
-  agenda: [
-    ['A01','E1','Gravação do JJ Podcast','','Joel Jota','A definir'],
-    ['A02','E2','Advisory #1 – Presencial com Joel Jota','','Joel Jota','Presencial'],
-    ['A03','E2','Advisory #2 – Presencial com Joel Jota','','Joel Jota','Presencial'],
-    ['A04','E3','Advisory – Online com Joel Jota','','Joel Jota','Online'],
-    ['A05','E4','Talk Joel Jota','','Joel Jota','A definir'],
-    ['A06','E5','Talk Caio Carneiro','','Caio Carneiro','A definir'],
-    ['A07','E6','Advisory – Presencial com Caio Carneiro','','Caio Carneiro','Presencial'],
-    ['A08','E7','Diária Jota Lab #1','','Jota Lab','A definir'],
-    ['A09','E7','Diária Jota Lab #2','','Jota Lab','A definir'],
-    ['A10','E7','Diária Jota Lab #3','','Jota Lab','A definir']
-  ].map(([ID,Entrega_ID,Titulo,Observacoes,Responsavel,Formato])=>({ID,Entrega_ID,Titulo,Mes_previsto:'A definir',Data:'',Horario:'',Formato,Local_Link:'',Status:'A agendar',Responsavel,Observacoes}))
+  {
+   "ID": "E2",
+   "Entrega": "Advisory presencial com Joel Jota",
+   "Responsavel": "Joel Jota",
+   "Quantidade": "2",
+   "Tipo": "Sessão",
+   "Descricao": "2 (dois) encontros presenciais de Advisory com Joel Jota."
+  },
+  {
+   "ID": "E3",
+   "Entrega": "Advisory online com Joel Jota",
+   "Responsavel": "Joel Jota",
+   "Quantidade": "1",
+   "Tipo": "Sessão",
+   "Descricao": "1 (um) encontro online de Advisory com Joel Jota."
+  },
+  {
+   "ID": "E4",
+   "Entrega": "Talk Joel Jota",
+   "Responsavel": "Joel Jota",
+   "Quantidade": "1",
+   "Tipo": "Talk",
+   "Descricao": "1 (uma) Talk com Joel Jota."
+  },
+  {
+   "ID": "E5",
+   "Entrega": "Talk Caio Carneiro",
+   "Responsavel": "Caio Carneiro",
+   "Quantidade": "1",
+   "Tipo": "Talk",
+   "Descricao": "1 (uma) Talk com Caio Carneiro."
+  },
+  {
+   "ID": "E6",
+   "Entrega": "Advisory presencial com Caio Carneiro",
+   "Responsavel": "Caio Carneiro",
+   "Quantidade": "1",
+   "Tipo": "Sessão",
+   "Descricao": "1 (um) encontro presencial de Advisory com Caio Carneiro."
+  },
+  {
+   "ID": "E7",
+   "Entrega": "Diárias da Jota Lab",
+   "Responsavel": "Jota Lab",
+   "Quantidade": "3",
+   "Tipo": "Diária",
+   "Descricao": "3 (três) diárias da Jota Lab."
+  }
+ ],
+ "agenda": [
+  {
+   "ID": "A01",
+   "Entrega_ID": "E1",
+   "Titulo": "Gravação do JJ Podcast",
+   "Mes_previsto": "A definir",
+   "Data": "",
+   "Horario": "",
+   "Formato": "A definir",
+   "Local_Link": "",
+   "Status": "A agendar",
+   "Responsavel": "Joel Jota",
+   "Observacoes": ""
+  },
+  {
+   "ID": "A02",
+   "Entrega_ID": "E2",
+   "Titulo": "Advisory #1 – Presencial com Joel Jota",
+   "Mes_previsto": "A definir",
+   "Data": "",
+   "Horario": "",
+   "Formato": "Presencial",
+   "Local_Link": "",
+   "Status": "A agendar",
+   "Responsavel": "Joel Jota",
+   "Observacoes": ""
+  },
+  {
+   "ID": "A03",
+   "Entrega_ID": "E2",
+   "Titulo": "Advisory #2 – Presencial com Joel Jota",
+   "Mes_previsto": "A definir",
+   "Data": "",
+   "Horario": "",
+   "Formato": "Presencial",
+   "Local_Link": "",
+   "Status": "A agendar",
+   "Responsavel": "Joel Jota",
+   "Observacoes": ""
+  },
+  {
+   "ID": "A04",
+   "Entrega_ID": "E3",
+   "Titulo": "Advisory – Online com Joel Jota",
+   "Mes_previsto": "A definir",
+   "Data": "",
+   "Horario": "",
+   "Formato": "Online",
+   "Local_Link": "",
+   "Status": "A agendar",
+   "Responsavel": "Joel Jota",
+   "Observacoes": ""
+  },
+  {
+   "ID": "A05",
+   "Entrega_ID": "E4",
+   "Titulo": "Talk Joel Jota",
+   "Mes_previsto": "A definir",
+   "Data": "",
+   "Horario": "",
+   "Formato": "A definir",
+   "Local_Link": "",
+   "Status": "A agendar",
+   "Responsavel": "Joel Jota",
+   "Observacoes": ""
+  },
+  {
+   "ID": "A06",
+   "Entrega_ID": "E5",
+   "Titulo": "Talk Caio Carneiro",
+   "Mes_previsto": "A definir",
+   "Data": "",
+   "Horario": "",
+   "Formato": "A definir",
+   "Local_Link": "",
+   "Status": "A agendar",
+   "Responsavel": "Caio Carneiro",
+   "Observacoes": ""
+  },
+  {
+   "ID": "A07",
+   "Entrega_ID": "E6",
+   "Titulo": "Advisory – Presencial com Caio Carneiro",
+   "Mes_previsto": "A definir",
+   "Data": "",
+   "Horario": "",
+   "Formato": "Presencial",
+   "Local_Link": "",
+   "Status": "A agendar",
+   "Responsavel": "Caio Carneiro",
+   "Observacoes": ""
+  },
+  {
+   "ID": "A08",
+   "Entrega_ID": "E7",
+   "Titulo": "Diária Jota Lab #1",
+   "Mes_previsto": "A definir",
+   "Data": "",
+   "Horario": "",
+   "Formato": "A definir",
+   "Local_Link": "",
+   "Status": "A agendar",
+   "Responsavel": "Jota Lab",
+   "Observacoes": ""
+  },
+  {
+   "ID": "A09",
+   "Entrega_ID": "E7",
+   "Titulo": "Diária Jota Lab #2",
+   "Mes_previsto": "A definir",
+   "Data": "",
+   "Horario": "",
+   "Formato": "A definir",
+   "Local_Link": "",
+   "Status": "A agendar",
+   "Responsavel": "Jota Lab",
+   "Observacoes": ""
+  },
+  {
+   "ID": "A10",
+   "Entrega_ID": "E7",
+   "Titulo": "Diária Jota Lab #3",
+   "Mes_previsto": "A definir",
+   "Data": "",
+   "Horario": "",
+   "Formato": "A definir",
+   "Local_Link": "",
+   "Status": "A agendar",
+   "Responsavel": "Jota Lab",
+   "Observacoes": ""
+  },
+  {
+   "ID": "A11",
+   "Entrega_ID": "",
+   "Titulo": "Visita ao Instituto com Joel Jota – prédio da futura base do GIGANTE (10:40 às 11:30)",
+   "Mes_previsto": "novembro 2026",
+   "Data": "20/11/2026",
+   "Horario": "10:40",
+   "Formato": "Presencial",
+   "Local_Link": "Alphaville",
+   "Status": "Realizado",
+   "Responsavel": "Joel Jota",
+   "Observacoes": ""
+  },
+  {
+   "ID": "A12",
+   "Entrega_ID": "",
+   "Titulo": "Reunião GIGANTE – definição de metas e direcionamentos",
+   "Mes_previsto": "dezembro 2026",
+   "Data": "11/12/2026",
+   "Horario": "",
+   "Formato": "A definir",
+   "Local_Link": "",
+   "Status": "Realizado",
+   "Responsavel": "Joel Jota",
+   "Observacoes": "Metas (receita R$ 50 mi, marca, casa em Alpha), Instituto 08 de Março, posicionamento, marcos 1 a 9, prêmios, espaço de eventos, fontes de ROI e branding (quiet luxury). Detalhes em Metas e direcionamentos."
+  }
+ ],
+ "metas": [
+  {
+   "Tipo": "Meta de receita",
+   "Meta": "R$ 50 milhões",
+   "Detalhe": "",
+   "Grupo": "Metas"
+  },
+  {
+   "Tipo": "Meta de marca",
+   "Meta": "Ser mais conhecido no Brasil",
+   "Detalhe": "Mais influência e relacionamento",
+   "Grupo": "Metas"
+  },
+  {
+   "Tipo": "Meta de conquista",
+   "Meta": "Comprar casa em Alpha",
+   "Detalhe": "R$ 30 milhões",
+   "Grupo": "Metas"
+  },
+  {
+   "Tipo": "Grande objetivo",
+   "Meta": "Instituto 08 de Março",
+   "Detalhe": "Um dos maiores objetivos",
+   "Grupo": "Metas"
+  },
+  {
+   "Tipo": "Até março de 2027",
+   "Meta": "Gigante no Top 30 da MLS",
+   "Detalhe": "",
+   "Grupo": "Metas"
+  },
+  {
+   "Tipo": "Posicionamento",
+   "Meta": "André Gigante = empresário",
+   "Detalhe": "Relacionamento com quem anda · Sede = Instituto · Resultado",
+   "Grupo": "Posicionamento"
+  },
+  {
+   "Tipo": "Relações",
+   "Meta": "Com quem anda · Como",
+   "Detalhe": "",
+   "Grupo": "Posicionamento"
+  },
+  {
+   "Tipo": "Resultado",
+   "Meta": "Resultado = business",
+   "Detalhe": "",
+   "Grupo": "Posicionamento"
+  },
+  {
+   "Tipo": "Visibilidade",
+   "Meta": "Visibilidade = repetição",
+   "Detalhe": "1. Estética · 2. Comunicação · 3. Narrativa · 4. Contexto · 5. Frequência · 6. Distribuição · 7. Posicionamento mental",
+   "Grupo": "Posicionamento"
+  },
+  {
+   "Tipo": "Ecossistema",
+   "Meta": "HUB · Sede · Ecossistema",
+   "Detalhe": "Cliente · Cliente do cliente · Prospectos (eventos)",
+   "Grupo": "Posicionamento"
+  },
+  {
+   "Tipo": "Collab",
+   "Meta": "Ser embaixador da Minimal",
+   "Detalhe": "Suplemento · posicionamento",
+   "Grupo": "Posicionamento"
+  },
+  {
+   "Tipo": "Marco 1",
+   "Meta": "Lançamento do Instituto no Brasil",
+   "Detalhe": "",
+   "Grupo": "Marcos"
+  },
+  {
+   "Tipo": "Marco 2",
+   "Meta": "Devocional",
+   "Detalhe": "",
+   "Grupo": "Marcos"
+  },
+  {
+   "Tipo": "Marco 3",
+   "Meta": "Instituto nos EUA e depois outros continentes",
+   "Detalhe": "",
+   "Grupo": "Marcos"
+  },
+  {
+   "Tipo": "Marco 4",
+   "Meta": "Lançamento do livro de Comunicação",
+   "Detalhe": "",
+   "Grupo": "Marcos"
+  },
+  {
+   "Tipo": "Marco 5",
+   "Meta": "Lançamento do livro de Vendas",
+   "Detalhe": "",
+   "Grupo": "Marcos"
+  },
+  {
+   "Tipo": "Marco 6",
+   "Meta": "Lançamento de livro como autor principal",
+   "Detalhe": "Com o Infinity",
+   "Grupo": "Marcos"
+  },
+  {
+   "Tipo": "Marco 7",
+   "Meta": "Evento Celebration",
+   "Detalhe": "No Instituto, celebrar parceiros, clientes e os Advisorys (final de 2027)",
+   "Grupo": "Marcos"
+  },
+  {
+   "Tipo": "Marco 8",
+   "Meta": "Evento Awards",
+   "Detalhe": "Premiação",
+   "Grupo": "Marcos"
+  },
+  {
+   "Tipo": "Marco 9",
+   "Meta": "Lançamento do podcast Fala Gigante",
+   "Detalhe": "",
+   "Grupo": "Marcos"
+  },
+  {
+   "Tipo": "De maneira intencional",
+   "Meta": "Prêmios e conquistas",
+   "Detalhe": "Top 30 MLS (março 2027) · Top 10 · iBest · Honraria · Forbes",
+   "Grupo": "Prêmios e conquistas"
+  },
+  {
+   "Tipo": "Espaço de eventos",
+   "Meta": "Espaço de eventos em Alphaville",
+   "Detalhe": "Mais caro por ser em Alphaville · Ter um nome · Sala de pitch dentro do ambiente do evento · Estúdio e podcast · Orientar os clientes que alugarem sobre como usar o espaço",
+   "Grupo": "Espaço de eventos"
+  },
+  {
+   "Tipo": "Tour",
+   "Meta": "Tour pelo espaço, estilo Disney",
+   "Detalhe": "Ter uma pessoa dedicada para conduzir o tour",
+   "Grupo": "Espaço de eventos"
+  },
+  {
+   "Tipo": "Talks com mentorados",
+   "Meta": "Talks com os mentorados no próprio espaço",
+   "Detalhe": "A intenção é que os mentorados usem o espaço e isso pague o escritório e toda a operação",
+   "Grupo": "Espaço de eventos"
+  },
+  {
+   "Tipo": "Evento de comunicação",
+   "Meta": "Gigante quer fazer o evento de comunicação",
+   "Detalhe": "",
+   "Grupo": "Espaço de eventos"
+  },
+  {
+   "Tipo": "Palestras",
+   "Meta": "R$ 1,8 mi por ano",
+   "Detalhe": "36 palestras por ano × ticket de R$ 50 mil",
+   "Grupo": "De onde vem o ROI"
+  },
+  {
+   "Tipo": "Mentoria (braço de educação)",
+   "Meta": "R$ 29 mi por ano",
+   "Detalhe": "Mentoria a R$ 120 mil. Para estar no Top 30 MLS: vender 4 mentorias por semana (16 por mês), vendendo nos eventos = R$ 1,92 mi por mês",
+   "Grupo": "De onde vem o ROI"
+  },
+  {
+   "Tipo": "Advisory",
+   "Meta": "Meta 2027: R$ 10 mi",
+   "Detalhe": "Meta dada pelo Joel. Vender Advisory de 6 meses, e não de 1 ano. Anotado: 20 vendas por mês · R$ 500 mil (1 ano)",
+   "Grupo": "De onde vem o ROI"
+  },
+  {
+   "Tipo": "Curso de formação",
+   "Meta": "R$ 2,16 mi por ano",
+   "Detalhe": "12 turmas por ano, na sede ou em turnê de formações pelo Brasil · DNA de Gigante, ASD",
+   "Grupo": "De onde vem o ROI"
+  },
+  {
+   "Tipo": "Publicidade",
+   "Meta": "R$ 1 mi por ano",
+   "Detalhe": "4 marcas por ano pagando R$ 20 mil por mês",
+   "Grupo": "De onde vem o ROI"
+  },
+  {
+   "Tipo": "Espaço de eventos",
+   "Meta": "R$ 6,1 mi por ano",
+   "Detalhe": "Locação: 200 dias × R$ 10 mil = R$ 2 mi · Talk do Gigante: 50 participações × R$ 50 mil = R$ 2,5 mi · Talk + diárias",
+   "Grupo": "De onde vem o ROI"
+  },
+  {
+   "Tipo": "Evento",
+   "Meta": "Evento",
+   "Detalhe": "",
+   "Grupo": "De onde vem o ROI"
+  },
+  {
+   "Tipo": "Infinity",
+   "Meta": "Infinity",
+   "Detalhe": "",
+   "Grupo": "De onde vem o ROI"
+  },
+  {
+   "Tipo": "Livro",
+   "Meta": "Livro",
+   "Detalhe": "",
+   "Grupo": "De onde vem o ROI"
+  },
+  {
+   "Tipo": "Curso Cúpula",
+   "Meta": "R$ 360 mil por ano · retirar",
+   "Detalhe": "Tirar esse produto porque o esforço é grande",
+   "Grupo": "De onde vem o ROI"
+  },
+  {
+   "Tipo": "Parceria já realizada",
+   "Meta": "R$ 600 mil em parceria",
+   "Detalhe": "Feita com o Cris: permuta do escritório, o Gigante pagou só R$ 370 mil",
+   "Grupo": "De onde vem o ROI"
+  },
+  {
+   "Tipo": "Pergunta do Gigante",
+   "Meta": "O que preciso mudar de branding?",
+   "Detalhe": "Resposta do Joel: está legal",
+   "Grupo": "Branding"
+  },
+  {
+   "Tipo": "Ajuste",
+   "Meta": "Melhorar os destaques",
+   "Detalhe": "Organizar os destaques",
+   "Grupo": "Branding"
+  },
+  {
+   "Tipo": "Direção",
+   "Meta": "Quiet luxury",
+   "Detalhe": "Seguir nessa linha · Referências: Hugo Boss · Brunello Cucinelli · Loro Piana",
+   "Grupo": "Branding"
+  }
+ ],
+ "plano": [
+  {
+   "ID": "P01",
+   "Pilar": "Instituto",
+   "Acao": "Lançar o Instituto 08 de Março no Brasil",
+   "Responsavel": "",
+   "Prazo": "A definir",
+   "Status": "A iniciar",
+   "Observacoes": "Marco 1 · Sede = Instituto"
+  },
+  {
+   "ID": "P02",
+   "Pilar": "Instituto",
+   "Acao": "Levar o Instituto para os EUA e depois para outros continentes",
+   "Responsavel": "",
+   "Prazo": "A definir",
+   "Status": "A iniciar",
+   "Observacoes": "Marco 3"
+  },
+  {
+   "ID": "P03",
+   "Pilar": "Receita",
+   "Acao": "Vender 4 mentorias por semana (16 por mês) a R$ 120 mil",
+   "Responsavel": "",
+   "Prazo": "Março de 2027",
+   "Status": "A iniciar",
+   "Observacoes": "Condição para o Top 30 MLS · vender nos eventos"
+  },
+  {
+   "ID": "P04",
+   "Pilar": "Receita",
+   "Acao": "Advisory: chegar a R$ 10 mi em 2027",
+   "Responsavel": "",
+   "Prazo": "Dezembro de 2027",
+   "Status": "A iniciar",
+   "Observacoes": "Meta dada pelo Joel · vender o formato de 6 meses, e não de 1 ano"
+  },
+  {
+   "ID": "P05",
+   "Pilar": "Receita",
+   "Acao": "Fazer 36 palestras no ano a R$ 50 mil",
+   "Responsavel": "",
+   "Prazo": "Dezembro de 2027",
+   "Status": "A iniciar",
+   "Observacoes": "R$ 1,8 mi por ano"
+  },
+  {
+   "ID": "P06",
+   "Pilar": "Receita",
+   "Acao": "Rodar 12 turmas do curso de formação",
+   "Responsavel": "",
+   "Prazo": "Dezembro de 2027",
+   "Status": "A iniciar",
+   "Observacoes": "Na sede ou em turnê pelo Brasil · DNA de Gigante, ASD · R$ 2,16 mi por ano"
+  },
+  {
+   "ID": "P07",
+   "Pilar": "Receita",
+   "Acao": "Fechar 4 marcas de publicidade a R$ 20 mil por mês",
+   "Responsavel": "",
+   "Prazo": "Dezembro de 2027",
+   "Status": "A iniciar",
+   "Observacoes": "R$ 1 mi por ano"
+  },
+  {
+   "ID": "P08",
+   "Pilar": "Receita",
+   "Acao": "Vender 200 dias de locação do espaço e 50 Talks do Gigante",
+   "Responsavel": "",
+   "Prazo": "Dezembro de 2027",
+   "Status": "A iniciar",
+   "Observacoes": "Locação R$ 2 mi + Talks R$ 2,5 mi"
+  },
+  {
+   "ID": "P09",
+   "Pilar": "Receita",
+   "Acao": "Retirar o curso Cúpula",
+   "Responsavel": "",
+   "Prazo": "A definir",
+   "Status": "A iniciar",
+   "Observacoes": "R$ 360 mil por ano, mas o esforço é grande"
+  },
+  {
+   "ID": "P10",
+   "Pilar": "Espaço de eventos",
+   "Acao": "Definir o nome do espaço",
+   "Responsavel": "",
+   "Prazo": "A definir",
+   "Status": "A iniciar",
+   "Observacoes": ""
+  },
+  {
+   "ID": "P11",
+   "Pilar": "Espaço de eventos",
+   "Acao": "Montar sala de pitch, estúdio e podcast dentro do espaço",
+   "Responsavel": "",
+   "Prazo": "A definir",
+   "Status": "A iniciar",
+   "Observacoes": ""
+  },
+  {
+   "ID": "P12",
+   "Pilar": "Espaço de eventos",
+   "Acao": "Criar o tour do espaço, estilo Disney, com uma pessoa dedicada",
+   "Responsavel": "",
+   "Prazo": "A definir",
+   "Status": "A iniciar",
+   "Observacoes": ""
+  },
+  {
+   "ID": "P13",
+   "Pilar": "Espaço de eventos",
+   "Acao": "Criar a orientação de uso para os clientes que alugarem o espaço",
+   "Responsavel": "",
+   "Prazo": "A definir",
+   "Status": "A iniciar",
+   "Observacoes": ""
+  },
+  {
+   "ID": "P14",
+   "Pilar": "Espaço de eventos",
+   "Acao": "Fazer Talks com os mentorados no próprio espaço",
+   "Responsavel": "",
+   "Prazo": "A definir",
+   "Status": "A iniciar",
+   "Observacoes": "Para o espaço pagar o escritório e toda a operação"
+  },
+  {
+   "ID": "P15",
+   "Pilar": "Conteúdo e livros",
+   "Acao": "Lançar o Devocional",
+   "Responsavel": "",
+   "Prazo": "A definir",
+   "Status": "A iniciar",
+   "Observacoes": "Marco 2"
+  },
+  {
+   "ID": "P16",
+   "Pilar": "Conteúdo e livros",
+   "Acao": "Lançar o livro de Comunicação",
+   "Responsavel": "",
+   "Prazo": "A definir",
+   "Status": "A iniciar",
+   "Observacoes": "Marco 4"
+  },
+  {
+   "ID": "P17",
+   "Pilar": "Conteúdo e livros",
+   "Acao": "Lançar o livro de Vendas",
+   "Responsavel": "",
+   "Prazo": "A definir",
+   "Status": "A iniciar",
+   "Observacoes": "Marco 5"
+  },
+  {
+   "ID": "P18",
+   "Pilar": "Conteúdo e livros",
+   "Acao": "Lançar livro como autor principal, com o Infinity",
+   "Responsavel": "",
+   "Prazo": "A definir",
+   "Status": "A iniciar",
+   "Observacoes": "Marco 6"
+  },
+  {
+   "ID": "P19",
+   "Pilar": "Conteúdo e livros",
+   "Acao": "Lançar o podcast Fala Gigante",
+   "Responsavel": "",
+   "Prazo": "A definir",
+   "Status": "A iniciar",
+   "Observacoes": "Marco 9"
+  },
+  {
+   "ID": "P20",
+   "Pilar": "Eventos",
+   "Acao": "Fazer o evento de comunicação",
+   "Responsavel": "",
+   "Prazo": "A definir",
+   "Status": "A iniciar",
+   "Observacoes": ""
+  },
+  {
+   "ID": "P21",
+   "Pilar": "Eventos",
+   "Acao": "Fazer o Evento Celebration no Instituto",
+   "Responsavel": "",
+   "Prazo": "Final de 2027",
+   "Status": "A iniciar",
+   "Observacoes": "Marco 7 · celebrar parceiros, clientes e os Advisorys"
+  },
+  {
+   "ID": "P22",
+   "Pilar": "Eventos",
+   "Acao": "Fazer o Evento Awards (premiação)",
+   "Responsavel": "",
+   "Prazo": "A definir",
+   "Status": "A iniciar",
+   "Observacoes": "Marco 8"
+  },
+  {
+   "ID": "P23",
+   "Pilar": "Marca e branding",
+   "Acao": "Organizar os destaques",
+   "Responsavel": "",
+   "Prazo": "A definir",
+   "Status": "A iniciar",
+   "Observacoes": "O branding está legal, segundo o Joel"
+  },
+  {
+   "ID": "P24",
+   "Pilar": "Marca e branding",
+   "Acao": "Seguir a linha quiet luxury",
+   "Responsavel": "",
+   "Prazo": "Contínuo",
+   "Status": "Em andamento",
+   "Observacoes": "Referências: Hugo Boss · Brunello Cucinelli · Loro Piana"
+  },
+  {
+   "ID": "P25",
+   "Pilar": "Marca e branding",
+   "Acao": "Fechar a collab como embaixador da Minimal",
+   "Responsavel": "",
+   "Prazo": "A definir",
+   "Status": "A iniciar",
+   "Observacoes": "Suplemento · posicionamento"
+  },
+  {
+   "ID": "P26",
+   "Pilar": "Prêmios",
+   "Acao": "Entrar no Top 30 da MLS",
+   "Responsavel": "",
+   "Prazo": "Março de 2027",
+   "Status": "A iniciar",
+   "Observacoes": "Fazer de maneira intencional"
+  },
+  {
+   "ID": "P27",
+   "Pilar": "Prêmios",
+   "Acao": "Buscar Top 10, iBest, Honraria e Forbes",
+   "Responsavel": "",
+   "Prazo": "A definir",
+   "Status": "A iniciar",
+   "Observacoes": "Fazer de maneira intencional"
+  }
+ ],
+ "resultados": []
 };
 
 const MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
@@ -345,6 +1057,26 @@ function render(data, live){
   document.getElementById('metas').innerHTML=grupos.map(g=>
     `${grupos.length>1?`<div class="mgroup">${esc(g)} <span>${gmap[g].length}</span></div>`:''}<div class="metas">${gmap[g].map(card).join('')}</div>`).join('');
 
+  // plano de ação
+  const plano=(data.plano||[]).filter(r=>r.Acao);
+  const stc=st=>{st=(st||'').toLowerCase();return st.startsWith('conclu')?'s-realizado':st.startsWith('em and')?'s-andamento':st.startsWith('paus')||st.startsWith('cancel')?'s-cancelado':'s-agendar';};
+  document.getElementById('plano-wrap').hidden=!plano.length;
+  const pil=[];const pmap={};
+  plano.forEach(r=>{const g=(r.Pilar||'').trim()||'Geral';if(!pmap[g]){pmap[g]=[];pil.push(g);}pmap[g].push(r);});
+  document.getElementById('plano').innerHTML=pil.map(g=>{
+    const done=pmap[g].filter(r=>/^conclu/i.test(r.Status||'')).length;
+    return `<div class="pgroup"><h3>${esc(g)} <span>${done}/${pmap[g].length}</span></h3>${pmap[g].map(r=>{
+      const meta=[r.Prazo&&!/^a definir/i.test(r.Prazo)&&`Prazo: ${esc(r.Prazo)}`, r.Responsavel&&`com ${esc(r.Responsavel)}`, r.Observacoes&&linkify(r.Observacoes)].filter(Boolean).join(' · ');
+      return `<div class="acao ${/^conclu/i.test(r.Status||'')?'ok':''}"><h4>${esc(r.Acao)}</h4><span class="pill ${stc(r.Status)}">${esc(r.Status||'A iniciar')}</span>${meta?`<div class="am">${meta}</div>`:''}</div>`;}).join('')}</div>`;}).join('');
+  const tot=plano.length, conc=plano.filter(r=>/^conclu/i.test(r.Status||'')).length, and=plano.filter(r=>/^em and/i.test(r.Status||'')).length;
+  document.getElementById('plano-sum').innerHTML = tot ? `<div class="psum">
+      <div class="row"><div><div class="big">${conc}/${tot}</div><div class="l" style="font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:.08em">Ações concluídas</div></div>
+      <div class="chips"><span class="pill s-andamento">${and} em andamento</span><span class="pill s-agendar">${tot-conc-and} a iniciar</span></div></div>
+      <div class="bar"><span style="width:${Math.round(conc/tot*100)}%"></span></div></div>` : '';
+  const temPlano = plano.length || (data.metas||[]).some(m=>m.Meta||m.Detalhe);
+  document.getElementById('tabs').hidden=!temPlano;
+  if(!temPlano) showTab('acomp');
+
   // resultados
   const res=(data.resultados||[]).filter(r=>r.Resultado||r.Indicador||r.Detalhes)
     .map(r=>({...r,_date:parseDate(r.Data)})).sort((a,b)=>(b._date||0)-(a._date||0));
@@ -393,8 +1125,8 @@ async function refresh(){
     const [c,e,a]=await Promise.all([loadSheet('Contrato'),loadSheet('Entregas'),loadSheet('Agendamentos')]);
     const contrato=Object.fromEntries(c.map(r=>[r.Campo,r.Valor]));
     if(!e.length) throw new Error('vazio');
-    const [resultados,metas]=await Promise.all([loadSheet('Resultados').catch(()=>[]),loadSheet('Metas').catch(()=>[])]);
-    STATE={contrato,entregas:e,agenda:a.filter(r=>r.ID||r.Titulo),resultados,metas}; render(STATE,true);
+    const [resultados,metas,plano]=await Promise.all([loadSheet('Resultados').catch(()=>[]),loadSheet('Metas').catch(()=>[]),loadSheet('Plano').catch(()=>[])]);
+    STATE={contrato,entregas:e,agenda:a.filter(r=>r.ID||r.Titulo),resultados,metas,plano}; render(STATE,true);
   }catch(err){
     if(!STATE){STATE=FALLBACK;}
     render(STATE,false);
@@ -405,6 +1137,16 @@ document.getElementById('filters').addEventListener('click',ev=>{
   FILTER=b.dataset.f; document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x===b));
   if(STATE) render(STATE, document.getElementById('livedot').className==='dot');
 });
+function showTab(t){
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  document.getElementById('tab-acomp').hidden=t!=='acomp';
+  document.getElementById('tab-plano').hidden=t!=='plano';
+}
+document.getElementById('tabs').addEventListener('click',ev=>{
+  const b=ev.target.closest('button'); if(!b) return;
+  showTab(b.dataset.t); history.replaceState(null,'',b.dataset.t==='plano'?'#plano':location.pathname);
+});
+if(location.hash==='#plano') showTab('plano');
 refresh(); setInterval(refresh,REFRESH_MS);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden) refresh();});
 </script>
