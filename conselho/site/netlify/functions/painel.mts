@@ -6,6 +6,9 @@ import type { Config } from "@netlify/functions"
 export default async (req: Request) => {
   const store = getStore({ name: "confirmacoes", consistency: "strong" })
   const checkins = getStore({ name: "checkins", consistency: "strong" })
+  // Marcações da equipe visíveis a todos: confirmado (ligação) e onboarding
+  const marcas = getStore({ name: "marcas", consistency: "strong" })
+  const TIPOS = ["confirmado", "onboarding"]
 
   if (req.method === "POST") {
     const body = await req.json()
@@ -46,6 +49,15 @@ export default async (req: Request) => {
       return Response.json({ ok: true })
     }
 
+    if (body.acao === "marcar") {
+      const id = txt(body.id, 80), tipo = txt(body.tipo, 20), quem = txt(body.quem, 40)
+      if (!/^[\w-]{1,80}$/.test(id) || !TIPOS.includes(tipo))
+        return Response.json({ erro: "Dados inválidos" }, { status: 400 })
+      if (body.valor) await marcas.setJSON(`${tipo}/${id}`, { em: new Date().toISOString(), por: quem })
+      else await marcas.delete(`${tipo}/${id}`)
+      return Response.json({ ok: true })
+    }
+
     // Remoção só de inclusões manuais
     if (body.acao === "remover") {
       const id = txt(body.id, 80)
@@ -68,7 +80,13 @@ export default async (req: Request) => {
   const ck = await checkins.list()
   const mapa: Record<string, string> = {}
   await Promise.all(ck.blobs.map(async (b) => { mapa[b.key] = (await checkins.get(b.key)) || "" }))
-  for (const r of regs as any[]) r.checkin = mapa[r.id] || ""
+  const mk = await marcas.list()
+  const marc: Record<string, any> = {}
+  await Promise.all(mk.blobs.map(async (b) => { marc[b.key] = await marcas.get(b.key, { type: "json" }) }))
+  for (const r of regs as any[]) {
+    r.checkin = mapa[r.id] || ""
+    for (const t of TIPOS) { const m = marc[`${t}/${r.id}`]; r[t] = m ? m.em : ""; r[t + "_por"] = m ? m.por || "" : "" }
+  }
   return Response.json({ confirmacoes: regs, atualizado: new Date().toISOString() },
     { headers: { "cache-control": "no-store" } })
 }
