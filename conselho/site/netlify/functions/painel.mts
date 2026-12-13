@@ -1,4 +1,5 @@
-// API do painel: lista confirmações e registra check-in.
+// API do painel: lista confirmações, registra check-in e inclusões manuais.
+// Também alimenta as centrais do conselho (16 e 17).
 import { getStore } from "@netlify/blobs"
 import type { Config } from "@netlify/functions"
 
@@ -7,7 +8,54 @@ export default async (req: Request) => {
   const checkins = getStore({ name: "checkins", consistency: "strong" })
 
   if (req.method === "POST") {
-    const { id, presente } = await req.json()
+    const body = await req.json()
+    const txt = (v: unknown, n = 200) => String(v ?? "").trim().slice(0, n)
+
+    // Inclusão manual feita pela equipe (sem formulário)
+    if (body.acao === "adicionar") {
+      const dia = txt(body.dia, 2)
+      const nome = txt(body.nome, 120)
+      if (!["16", "17"].includes(dia) || nome.length < 2)
+        return Response.json({ erro: "Informe nome e dia (16 ou 17)" }, { status: 400 })
+      const id = "manual-" + crypto.randomUUID()
+      const reg = {
+        id, dia, nome, fonte: "manual",
+        cpf: txt(body.cpf, 20), empresa: txt(body.empresa), email: txt(body.email, 120),
+        whatsapp: txt(body.whatsapp, 30), cidade: txt(body.cidade, 80),
+        faturamento_anual: txt(body.faturamento_anual, 60), data_nascimento: txt(body.data_nascimento, 10),
+        convidado_por: txt(body.convidado_por, 40), consentimento_lgpd: "",
+        criado_em: new Date().toISOString(),
+      }
+      await store.setJSON(`dia-${dia}/${id}`, reg)
+      return Response.json({ ok: true, id })
+    }
+
+    // Troca de dia (ex.: convidado pediu para ir no outro dia)
+    if (body.acao === "mover") {
+      const id = txt(body.id, 80), dia = txt(body.dia, 2)
+      if (!/^[\w-]{1,80}$/.test(id) || !["16", "17"].includes(dia))
+        return Response.json({ erro: "Dados inválidos" }, { status: 400 })
+      const de = dia === "16" ? "17" : "16"
+      const reg: any = await store.get(`dia-${de}/${id}`, { type: "json" })
+      if (!reg) return Response.json({ erro: "Confirmação não encontrada" }, { status: 404 })
+      reg.dia = dia
+      reg.movido_de = de
+      reg.movido_em = new Date().toISOString()
+      await store.setJSON(`dia-${dia}/${id}`, reg)
+      await store.delete(`dia-${de}/${id}`)
+      return Response.json({ ok: true })
+    }
+
+    // Remoção só de inclusões manuais
+    if (body.acao === "remover") {
+      const id = txt(body.id, 80)
+      if (!/^manual-[\w-]+$/.test(id)) return Response.json({ erro: "Só inclusões manuais podem ser removidas" }, { status: 400 })
+      await Promise.all(["16", "17"].map((d) => store.delete(`dia-${d}/${id}`)))
+      await checkins.delete(id)
+      return Response.json({ ok: true })
+    }
+
+    const { id, presente } = body
     if (typeof id !== "string" || !/^[\w-]{1,80}$/.test(id))
       return Response.json({ erro: "id inválido" }, { status: 400 })
     if (presente) await checkins.set(id, new Date().toISOString())
@@ -28,5 +76,5 @@ export default async (req: Request) => {
 export const config: Config = {
   path: "/api/painel",
   method: ["GET", "POST"],
-  rateLimit: { action: "rate_limit", aggregateBy: ["ip", "domain"], windowSize: 60, windowLimit: 60 },
+  rateLimit: { action: "rate_limit", aggregateBy: ["ip", "domain"], windowSize: 60, windowLimit: 400 },
 }

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Painel O Conselho 16/12</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="painel.css">
+</head>
+<body class="painel">
+<header class="top">
+  <div class="topin">
+    <div class="brand">
+      <h1>Confirmações O Conselho <b>gravação de 16 de dezembro de 2026</b></h1>
+      <div class="meta">
+        <span class="pill hot" id="pFalta">—</span>
+        <span class="dot off" id="dot"><i></i><span>conectando</span></span>
+      </div>
+    </div>
+    <div class="dateline"><em>Acompanhamento em tempo real</em><s>/</s><span>Atualiza sozinho a cada 7 segundos</span><s>/</s><span id="agora">—</span></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="prazo" id="prazo">
+    <div class="l">
+      <span class="mk">Prazo</span>
+      <span class="t">Fechar a lista de confirmados <u>antes da gravação</u><small id="prazoSub">—</small></span>
+    </div>
+    <div class="r"><b id="prazoN">—</b><span id="prazoL">—</span></div>
+  </div>
+
+  <div class="hero">
+    <div>
+      <div class="lbl">Participação confirmada</div>
+      <div class="big"><span id="hConf">0</span><em id="hDen"> / 0</em></div>
+      <div class="say" id="hSay"></div>
+    </div>
+    <div>
+      <div class="hb" id="hBar"></div>
+      <div class="hl" id="hLeg"></div>
+    </div>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="sec">
+    <div class="sh"><h2>A lista, um a um</h2><span class="hint">Cada quadrado é um lead, na ordem de faturamento. Cinza = ninguém pegou ainda. A sigla é de quem atendeu.</span></div>
+    <div class="card"><div class="map" id="map"></div></div>
+  </div>
+
+  <div class="sec">
+    <div class="sh"><h2>Produção por pessoa</h2><span class="hint">Conta pelos contatos que cada uma registrou — a lista não é dividida por vendedor.</span></div>
+    <div class="g4" id="pessoas"></div>
+  </div>
+
+  <div class="sec">
+    <div class="sh"><h2>Confirmados</h2><span class="hint" id="confN"></span></div>
+    <div class="card sx"><table class="tb"><thead><tr><th>#</th><th>Nome</th><th>Empresa</th><th>Cidade</th><th>Faturamento</th><th>Confirmado por</th></tr></thead><tbody id="tbConf"></tbody></table></div>
+  </div>
+
+  <div class="sec">
+    <div class="sh"><h2>Últimas movimentações</h2></div>
+    <div class="card sx"><table class="tb"><thead><tr><th>Quando</th><th>Lead</th><th>Situação</th><th>Anotação</th><th>Por</th></tr></thead><tbody id="tbFeed"></tbody></table></div>
+  </div>
+
+  <div class="ft">
+    <span>Gravação de 16 de dezembro de 2026 (quarta-feira) · 13h30 · MLS House.</span>
+    <span>Faturamento autodeclarado pelos participantes.</span>
+  </div>
+</div>
+
+<script src="dados.js"></script>
+<script src="app.js"></script>
+<script>ligarPainel();</script>
+</body>
+</html>

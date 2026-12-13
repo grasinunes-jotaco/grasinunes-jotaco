@@ -92,6 +92,18 @@ tr.row{cursor:pointer}tr.row:hover td{background:color-mix(in srgb,var(--leather
 .login button{width:100%;margin-top:14px;min-height:50px}
 .msg{color:var(--err);font-size:14px;min-height:20px;margin-top:8px}
 .hide{display:none!important}
+dialog{border:0;border-radius:16px;padding:0;width:min(520px,94vw);background:var(--card);color:var(--ink);box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog form{padding:24px}
+dialog h2{margin:0 0 4px}dialog p{margin:0 0 14px;color:var(--muted);font-size:14px}
+.fg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:520px){.fg{grid-template-columns:minmax(0,1fr)}}
+.fg label{display:block;font-weight:600;font-size:14px}.fg .w{grid-column:1/-1}
+.fg input,.fg select{display:block;width:100%;margin-top:4px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+.acts{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+.man{display:inline-block;font-size:12px;font-weight:700;color:var(--leather);margin-left:6px}
+.mv{margin-top:10px;min-height:36px;font-size:14px}
+.rm{margin-top:10px;color:var(--err);border-color:currentColor;min-height:36px;font-size:14px}
 @media(max-width:600px){.tools>*{flex:1 1 100%}table{font-size:14px}.stack thead{display:none}.stack tr.row{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.stack tr.row td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack tr.row td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--muted);font-size:13px}.stack tr.det td{display:block}.bars .r{grid-template-columns:6.5em minmax(0,1fr) 2.5em}}
 </style>
 </head>
@@ -140,6 +152,7 @@ tr.row{cursor:pointer}tr.row:hover td{background:color-mix(in srgb,var(--leather
         <select id="fDia" aria-label="Dia"><option value="">Todos os dias</option><option value="16">Dia 16</option><option value="17">Dia 17</option></select>
         <select id="fConv" aria-label="Quem convidou"><option value="">Todos os convidantes</option></select>
         <select id="fCk" aria-label="Check-in"><option value="">Todos</option><option value="sim">Com check-in</option><option value="nao">Sem check-in</option></select>
+        <button id="add" class="pri">+ Adicionar convidado</button>
         <button id="csv">Baixar planilha (CSV)</button>
         <button id="ref">Atualizar</button>
       </div>
@@ -152,6 +165,23 @@ tr.row{cursor:pointer}tr.row:hover td{background:color-mix(in srgb,var(--leather
   </main>
 </div>
 
+<dialog id="dlg">
+  <form id="fadd" method="dialog">
+    <h2>Adicionar convidado</h2>
+    <p>Para incluir quem confirmou por telefone ou WhatsApp. Aparece no painel e na central do dia.</p>
+    <div class="fg">
+      <label class="w">Nome completo *<input id="aNome" required autocomplete="off"></label>
+      <label>Dia *<select id="aDia"><option value="16">Dia 16 · qua</option><option value="17">Dia 17 · qui</option></select></label>
+      <label>Quem convidou<select id="aConv"><option value="">—</option></select></label>
+      <label>Empresa<input id="aEmp" autocomplete="off"></label>
+      <label>WhatsApp<input id="aWa" type="tel" placeholder="(11) 98765-4321" autocomplete="off"></label>
+      <label class="w">Cidade<input id="aCid" placeholder="Cidade – UF" autocomplete="off"></label>
+    </div>
+    <div class="msg" id="aMsg" role="alert"></div>
+    <div class="acts"><button type="button" id="aCan">Cancelar</button><button type="submit" class="pri" id="aOk">Adicionar</button></div>
+  </form>
+</dialog>
+
 <script>
 {
   const $=id=>document.getElementById(id);
@@ -163,6 +193,7 @@ tr.row{cursor:pointer}tr.row:hover td{background:color-mix(in srgb,var(--leather
   let dados=[],abertos=new Set(),timer=null,vista='';
   const DIAS=[['16','qua · 16/12'],['17','qui · 17/12']];
   $('fConv').innerHTML+=CONV.map(c=>`<option>${esc(c)}</option>`).join('');
+  $('aConv').innerHTML+=CONV.map(c=>`<option>${esc(c)}</option>`).join('');
 
   const api=async(opts={})=>{const r=await fetch('/api/painel',{...opts,headers:{'x-painel-senha':senha,'content-type':'application/json'}});
     if(r.status===401)throw new Error('401');if(!r.ok)throw new Error(r.status);return r.json()};
@@ -172,7 +203,7 @@ tr.row{cursor:pointer}tr.row:hover td{background:color-mix(in srgb,var(--leather
   const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 
   const base=()=>vista?dados.filter(r=>r.dia===vista):dados;
-  const cpf=r=>r.cpf.replace(/\D/g,'');
+  const cpf=r=>r.cpf.replace(/\D/g,'')||r.id;
   const kpi=(t,n,sub,hl)=>`<div class="kpi${hl?' hl':''}"><span>${t}</span><b>${n}</b><small>${sub}</small></div>`;
   function bars(el,keys,labels,campo){
     const D=base();
@@ -222,7 +253,7 @@ tr.row{cursor:pointer}tr.row:hover td{background:color-mix(in srgb,var(--leather
     const f=filtrados();
     $('count').textContent=`${f.length} de ${base().length} confirmações`;
     $('tb').innerHTML=f.length?f.map(r=>`<tr class="row${abertos.has(r.id)?' open':''}" data-id="${esc(r.id)}">
-      <td data-l="Nome"><strong>${esc(r.nome)}</strong><small>${esc(r.cidade)}</small></td>
+      <td data-l="Nome"><strong>${esc(r.nome)}</strong>${r.fonte==='manual'?'<span class="man">incluído pela equipe</span>':''}<small>${esc(r.cidade)}</small></td>
       <td data-l="Empresa">${esc(r.empresa)}</td>
       <td data-l="Dia"><span class="tag t${esc(r.dia)}">Dia ${esc(r.dia)}</span></td>
       <td data-l="Convidou">${esc(r.convidado_por)}</td>
@@ -234,7 +265,7 @@ tr.row{cursor:pointer}tr.row:hover td{background:color-mix(in srgb,var(--leather
         <div><dt>Data de nascimento</dt><dd>${esc(fmtNasc(r.data_nascimento))}</dd></div>
         <div><dt>Faturamento anual</dt><dd>${esc(r.faturamento_anual)}</dd></div>
         <div><dt>Cidade</dt><dd>${esc(r.cidade)}</dd></div><div><dt>LGPD</dt><dd>${r.consentimento_lgpd?'Autorizado':'—'}</dd></div>
-      </dl></td></tr>`).join(''):`<tr><td colspan="7" class="empty">${dados.length?'Nenhuma confirmação com esses filtros.':'Ainda não há confirmações. Elas aparecem aqui assim que alguém enviar o formulário.'}</td></tr>`;
+      </dl>${r.movido_de?`<p class="count" style="margin:10px 0 0">Mudou do dia ${esc(r.movido_de)} para o dia ${esc(r.dia)}.</p>`:''}<button class="mv" data-mv="${esc(r.id)}">Mover para o dia ${r.dia==='16'?17:16}</button>${r.fonte==='manual'?` <button class="rm" data-rm="${esc(r.id)}">Remover ${esc(r.nome.split(' ')[0])}</button>`:''}</td></tr>`).join(''):`<tr><td colspan="7" class="empty">${dados.length?'Nenhuma confirmação com esses filtros.':'Ainda não há confirmações. Elas aparecem aqui assim que alguém enviar o formulário.'}</td></tr>`;
   }
 
   async function carregar(){
@@ -252,12 +283,27 @@ tr.row{cursor:pointer}tr.row:hover td{background:color-mix(in srgb,var(--leather
   ['q','fDia','fConv','fCk'].forEach(id=>$(id).addEventListener('input',render));
   $('ref').addEventListener('click',carregar);
   $('tb').addEventListener('click',async e=>{
+    const mv=e.target.closest('[data-mv]');
+    if(mv){e.stopPropagation();const r=dados.find(x=>x.id===mv.dataset.mv);if(!r)return;const para=r.dia==='16'?'17':'16';
+      if(!confirm(`Mover ${r.nome} para o dia ${para}?`))return;
+      try{await api({method:'POST',body:JSON.stringify({acao:'mover',id:r.id,dia:para})});await carregar()}catch(err){alert('Não foi possível mover.')}return}
+    const rm=e.target.closest('[data-rm]');
+    if(rm){e.stopPropagation();const r=dados.find(x=>x.id===rm.dataset.rm);if(!r||!confirm(`Remover ${r.nome} da lista?`))return;
+      try{await api({method:'POST',body:JSON.stringify({acao:'remover',id:r.id})});dados=dados.filter(x=>x!==r);render()}catch(err){alert('Não foi possível remover.')}return}
     const b=e.target.closest('[data-ck]');
     if(b){e.stopPropagation();const r=dados.find(x=>x.id===b.dataset.ck);if(!r)return;
       const antes=r.checkin;r.checkin=antes?'':new Date().toISOString();render();
       try{await api({method:'POST',body:JSON.stringify({id:r.id,presente:!antes})})}catch(err){r.checkin=antes;render();alert('Não foi possível salvar o check-in.')}return}
     const tr=e.target.closest('tr.row');if(tr){const id=tr.dataset.id;abertos.has(id)?abertos.delete(id):abertos.add(id);render()}
   });
+  $('add').addEventListener('click',()=>{$('fadd').reset();$('aDia').value=vista||'16';$('aMsg').textContent='';$('dlg').showModal();$('aNome').focus()});
+  $('aCan').addEventListener('click',()=>$('dlg').close());
+  $('fadd').addEventListener('submit',async e=>{e.preventDefault();
+    const nome=$('aNome').value.trim();if(nome.length<2){$('aMsg').textContent='Informe o nome.';return}
+    $('aOk').disabled=true;
+    try{await api({method:'POST',body:JSON.stringify({acao:'adicionar',nome,dia:$('aDia').value,convidado_por:$('aConv').value,empresa:$('aEmp').value,whatsapp:$('aWa').value,cidade:$('aCid').value})});
+      $('dlg').close();await carregar()}catch(err){$('aMsg').textContent='Não foi possível salvar. Tente de novo.'}
+    finally{$('aOk').disabled=false}});
   $('csv').addEventListener('click',()=>{
     const cols=[['dia','Dia'],['nome','Nome'],['cpf','CPF'],['empresa','Empresa'],['email','E-mail'],['whatsapp','WhatsApp'],['cidade','Cidade'],['faturamento_anual','Faturamento anual'],['data_nascimento','Data de nascimento'],['convidado_por','Quem convidou'],['criado_em','Confirmou em'],['checkin','Check-in']];
     const cel=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
