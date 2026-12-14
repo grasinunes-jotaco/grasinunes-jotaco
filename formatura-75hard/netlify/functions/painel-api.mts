@@ -1,6 +1,7 @@
 import { getStore } from "@netlify/blobs"
 import type { Config } from "@netlify/functions"
 import anteriores from "../data/inscricoes-anteriores.json" with { type: "json" }
+import excluidosFixos from "../data/excluidos.json" with { type: "json" }
 
 const TIPOS = ["Coautor", "Membro", "Convidado", "Acompanhante"]
 
@@ -53,6 +54,11 @@ export default async (req: Request) => {
 
   // Earlier submissions (imported) + everything saved since; one entry per person.
   const vistos = new Set<string>()
+  // Duplicate entries removed by the organizers (matched by id and by name+email).
+  for (const x of excluidosFixos as any[]) {
+    vistos.add(x.id)
+    vistos.add(norm(x.nome) + "|" + norm(x.email))
+  }
   const lista: any[] = []
   for (const r of [...(anteriores as any[]), ...novos.map(([, v]) => v as any).sort((a, b) => String(a?.id).localeCompare(String(b?.id)))]) {
     if (!r || !r.id) continue
