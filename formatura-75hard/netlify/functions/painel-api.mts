@@ -2,7 +2,7 @@ import { getStore } from "@netlify/blobs"
 import type { Config } from "@netlify/functions"
 import anteriores from "../data/inscricoes-anteriores.json" with { type: "json" }
 
-const TIPOS = ["Coautor", "Membro", "Convidado"]
+const TIPOS = ["Coautor", "Membro", "Convidado", "Acompanhante"]
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {

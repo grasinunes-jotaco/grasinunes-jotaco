@@ -38,8 +38,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 button.primary{background:var(--gold);color:#1a1306;border-color:var(--gold)}
 button.primary:hover{background:var(--gold-dk)}
 input,select{font:inherit;color:var(--fg);background:var(--ink);border:1px solid var(--line);border-radius:9px;padding:10px 12px}
-.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-@media (max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis .k:first-child{grid-column:1/-1}}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+@media (max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis .k:first-child,.kpis .k:last-child{grid-column:1/-1}}
 .k{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .k dt{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .k dd{margin:6px 0 0;font:700 2rem/1 var(--display);font-variant-numeric:tabular-nums}
@@ -66,11 +66,12 @@ td .sub{display:block;color:var(--muted);font-size:.8rem;font-weight:400}
 .pill{display:inline-block;font:600 .72rem/1 var(--body);letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
 .pill.Coautor{color:var(--gold);border-color:var(--gold)}
 .pill.Membro{color:#e8d8c2}
-.pill.Convidado{color:var(--muted)}
+.pill.Convidado,.pill.Acompanhante{color:var(--muted)}
 .tiposel{font:600 .78rem/1 var(--body);letter-spacing:.04em;text-transform:uppercase;padding:7px 26px 7px 10px;border-radius:999px;cursor:pointer;max-width:100%}
 .tiposel.Coautor{color:var(--gold);border-color:var(--gold)}
 .tiposel.Membro{color:#e8d8c2}
 .tiposel.Convidado{color:var(--muted)}
+.tiposel.Acompanhante{color:#9fc3d6;border-color:#4a6575}
 .del{margin-left:6px;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:7px 10px;cursor:pointer;font:600 .78rem/1 var(--body)}.del:hover{color:#e06c5a;border-color:#e06c5a}
 .tiposel option{color:var(--fg);background:var(--panel)}
 .chk{min-width:112px;white-space:nowrap}
@@ -123,6 +124,7 @@ tr.presente td.nome{color:var(--ok)}
     <div class="k"><dt>Coautores</dt><dd id="k-coautor">0</dd></div>
     <div class="k"><dt>Membros</dt><dd id="k-membro">0</dd></div>
     <div class="k"><dt>Convidados</dt><dd id="k-convidado">0</dd></div>
+    <div class="k"><dt>Acompanhantes</dt><dd id="k-acompanhante">0</dd></div>
     <div class="k"><dt>Presentes</dt><dd id="k-presentes">0</dd><small id="k-pres-sub">check-in feito</small></div>
   </dl>
 
@@ -142,6 +144,7 @@ tr.presente td.nome{color:var(--ok)}
           <option>Coautor</option>
           <option>Membro</option>
           <option>Convidado</option>
+          <option>Acompanhante</option>
           <option value="__presentes">Só presentes</option>
           <option value="__faltam">Ainda não chegaram</option>
         </select>
@@ -196,17 +199,17 @@ tr.presente td.nome{color:var(--ok)}
   }
 
   function render(){
-    var c={Coautor:0,Membro:0,Convidado:0},pres=0;
+    var c={Coautor:0,Membro:0,Convidado:0,Acompanhante:0},pres=0;
     dados.forEach(function(d){if(c[d.voce_e]!=null)c[d.voce_e]++;if(d.checkin_em)pres++;});
     $('k-total').textContent=dados.length;
-    $('k-coautor').textContent=c.Coautor;$('k-membro').textContent=c.Membro;$('k-convidado').textContent=c.Convidado;
+    $('k-coautor').textContent=c.Coautor;$('k-membro').textContent=c.Membro;$('k-convidado').textContent=c.Convidado;$('k-acompanhante').textContent=c.Acompanhante;
     $('k-presentes').textContent=pres;
     $('k-pres-sub').textContent=dados.length?Math.round(pres*100/dados.length)+'% dos inscritos':'check-in feito';
 
     // Ranking: people who were named as inviter, counting their guests
     var g={};
     dados.forEach(function(d){
-      if(d.voce_e!=='Convidado')return;
+      if(d.voce_e!=='Convidado'&&d.voce_e!=='Acompanhante')return;
       var k=norm(d.quem_convidou); if(!k)return;
       (g[k]=g[k]||{nome:titulo(d.quem_convidou),n:0}).n++;
     });
@@ -237,8 +240,8 @@ tr.presente td.nome{color:var(--ok)}
       var tdn=el('td','nome',titulo(d.nome));tr.appendChild(tdn);
       var tdt=el('td','tipo'),sel=el('select','tiposel '+(d.voce_e||''));
       sel.setAttribute('aria-label','Tipo de '+titulo(d.nome));
-      if(['Coautor','Membro','Convidado'].indexOf(d.voce_e)<0) sel.appendChild(el('option','','—'));
-      ['Coautor','Membro','Convidado'].forEach(function(t){var o=el('option','',t);o.value=t;if(d.voce_e===t)o.selected=true;sel.appendChild(o);});
+      if(['Coautor','Membro','Convidado','Acompanhante'].indexOf(d.voce_e)<0) sel.appendChild(el('option','','—'));
+      ['Coautor','Membro','Convidado','Acompanhante'].forEach(function(t){var o=el('option','',t);o.value=t;if(d.voce_e===t)o.selected=true;sel.appendChild(o);});
       sel.addEventListener('change',function(){mudarTipo(d,sel);});
       tdt.appendChild(sel);tr.appendChild(tdt);
       tr.appendChild(el('td','conv',d.quem_convidou?'Convidado por '+titulo(d.quem_convidou):''));
