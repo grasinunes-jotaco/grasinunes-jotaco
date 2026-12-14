@@ -24,8 +24,13 @@ export default async (req: Request) => {
   const store = getStore({ name: "inscricoes", consistency: "strong" })
 
   if (req.method === "POST") {
-    const { id, presente, voce_e } = await req.json().catch(() => ({}))
+    const { id, presente, voce_e, excluir } = await req.json().catch(() => ({}))
     if (typeof id !== "string" || !/^[0-9a-z-]{6,60}$/.test(id)) return json({ erro: "id" }, 400)
+    if (excluir !== undefined) {
+      if (excluir) await store.setJSON(`excluido/${id}`, { em: new Date().toISOString() })
+      else await store.delete(`excluido/${id}`)
+      return json({ ok: true })
+    }
     if (voce_e !== undefined) {
       if (!TIPOS.includes(voce_e)) return json({ erro: "tipo" }, 400)
       await store.setJSON(`tipo/${id}`, { voce_e, em: new Date().toISOString() })
@@ -36,11 +41,13 @@ export default async (req: Request) => {
     return json({ ok: true })
   }
 
-  const [novos, tipos, checkins] = await Promise.all([
+  const [novos, tipos, checkins, excluidos] = await Promise.all([
     lerPrefixo(store, "inscritos/"),
     lerPrefixo(store, "tipo/"),
     lerPrefixo(store, "checkin/"),
+    lerPrefixo(store, "excluido/"),
   ])
+  const excl = new Set(excluidos.map(([id]) => id))
   const tipoMap = Object.fromEntries(tipos.map(([id, v]) => [id, (v as any)?.voce_e]))
   const chkMap = Object.fromEntries(checkins.map(([id, v]) => [id, (v as any)?.em || true]))
 
@@ -53,6 +60,7 @@ export default async (req: Request) => {
     if (vistos.has(r.id) || vistos.has(chave)) continue
     vistos.add(r.id)
     vistos.add(chave)
+    if (excl.has(r.id)) continue
     lista.push({ ...r, voce_e: tipoMap[r.id] || r.voce_e, checkin_em: chkMap[r.id] || null })
   }
   lista.sort((a, b) => String(b.criado_em).localeCompare(String(a.criado_em)))

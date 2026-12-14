@@ -71,6 +71,7 @@ td .sub{display:block;color:var(--muted);font-size:.8rem;font-weight:400}
 .tiposel.Coautor{color:var(--gold);border-color:var(--gold)}
 .tiposel.Membro{color:#e8d8c2}
 .tiposel.Convidado{color:var(--muted)}
+.del{margin-left:6px;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:7px 10px;cursor:pointer;font:600 .78rem/1 var(--body)}.del:hover{color:#e06c5a;border-color:#e06c5a}
 .tiposel option{color:var(--fg);background:var(--panel)}
 .chk{min-width:112px;white-space:nowrap}
 .chk.on{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
@@ -82,7 +83,8 @@ tr.presente td.nome{color:var(--ok)}
   tr{border-bottom:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}
   td{border:0;padding:0}
   td.nome{grid-column:1}
-  td.acao{grid-column:2;grid-row:1/span 3;align-self:center}
+  td.acao{grid-column:2;grid-row:1/span 3;align-self:center;display:flex;flex-direction:column;gap:6px}
+  td.acao .del{margin-left:0}
   td.tipo,td.conv,td.contato,td.data{grid-column:1;font-size:.85rem;color:var(--muted)}
   td.data{display:none}
 }
@@ -245,7 +247,10 @@ tr.presente td.nome{color:var(--ok)}
       var tda=el('td','acao'),b=el('button','chk'+(d.checkin_em?' on':''),d.checkin_em?'✓ Presente':'Fazer check-in');
       b.type='button';
       b.addEventListener('click',function(){checkin(d,b);});
-      tda.appendChild(b);tr.appendChild(tda);
+      tda.appendChild(b);
+      var x=el('button','del','Excluir');x.type='button';x.title='Excluir '+titulo(d.nome)+' da lista';
+      x.addEventListener('click',function(){excluir(d,x);});
+      tda.appendChild(x);tr.appendChild(tda);
       tb.appendChild(tr);
     });
     // On phones the "convidado por" column is useful as a subtitle only for guests
@@ -257,6 +262,14 @@ tr.presente td.nome{color:var(--ok)}
     api({method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:d.id,voce_e:novo})})
       .then(function(){d.voce_e=novo;render();})
       .catch(function(){sel.disabled=false;sel.value=antes||'';alert('Não foi possível alterar. Tente de novo.');});
+  }
+
+  function excluir(d,x){
+    if(!confirm('Excluir '+titulo(d.nome)+(d.email?' ('+d.email+')':'')+' da lista?'))return;
+    x.disabled=true;
+    api({method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:d.id,excluir:true})})
+      .then(function(){dados=dados.filter(function(o){return o!==d;});render();})
+      .catch(function(){x.disabled=false;alert('Não foi possível excluir. Tente de novo.');});
   }
 
   function checkin(d,b){
