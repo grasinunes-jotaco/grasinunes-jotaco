@@ -58,12 +58,22 @@ export default async (req: Request) => {
       return Response.json({ ok: true })
     }
 
-    // Remoção só de inclusões manuais
-    if (body.acao === "remover") {
+    // Exclusão de qualquer convidado (guarda cópia em "excluidos" para poder restaurar)
+    if (body.acao === "remover" || body.acao === "excluir") {
       const id = txt(body.id, 80)
-      if (!/^manual-[\w-]+$/.test(id)) return Response.json({ erro: "Só inclusões manuais podem ser removidas" }, { status: 400 })
-      await Promise.all(["16", "17"].map((d) => store.delete(`dia-${d}/${id}`)))
+      if (!/^[\w-]{1,80}$/.test(id)) return Response.json({ erro: "id inválido" }, { status: 400 })
+      const excluidos = getStore({ name: "excluidos", consistency: "strong" })
+      let achou = false
+      for (const d of ["16", "17"]) {
+        const reg: any = await store.get(`dia-${d}/${id}`, { type: "json" })
+        if (!reg) continue
+        achou = true
+        await excluidos.setJSON(id, { ...reg, excluido_em: new Date().toISOString(), excluido_por: txt(body.quem, 40) })
+        await store.delete(`dia-${d}/${id}`)
+      }
+      if (!achou) return Response.json({ erro: "Convidado não encontrado" }, { status: 404 })
       await checkins.delete(id)
+      await Promise.all(TIPOS.map((t) => marcas.delete(`${t}/${id}`)))
       return Response.json({ ok: true })
     }
 

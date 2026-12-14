@@ -278,7 +278,7 @@ dialog h2{margin:0 0 4px}dialog p{margin:0 0 14px;color:var(--muted);font-size:1
         <div><dt>Data de nascimento</dt><dd>${esc(fmtNasc(r.data_nascimento))}</dd></div>
         <div><dt>Faturamento anual</dt><dd>${esc(r.faturamento_anual)}</dd></div>
         <div><dt>Cidade</dt><dd>${esc(r.cidade)}</dd></div><div><dt>LGPD</dt><dd>${r.consentimento_lgpd?'Autorizado':'—'}</dd></div>
-      </dl>${r.movido_de?`<p class="count" style="margin:10px 0 0">Mudou do dia ${esc(r.movido_de)} para o dia ${esc(r.dia)}.</p>`:''}<button class="mv" data-mv="${esc(r.id)}">Mover para o dia ${r.dia==='16'?17:16}</button>${r.fonte==='manual'?` <button class="rm" data-rm="${esc(r.id)}">Remover ${esc(r.nome.split(' ')[0])}</button>`:''}</td></tr>`).join(''):`<tr><td colspan="8" class="empty">${dados.length?'Nenhuma confirmação com esses filtros.':'Ainda não há confirmações. Elas aparecem aqui assim que alguém enviar o formulário.'}</td></tr>`;
+      </dl>${r.movido_de?`<p class="count" style="margin:10px 0 0">Mudou do dia ${esc(r.movido_de)} para o dia ${esc(r.dia)}.</p>`:''}<button class="mv" data-mv="${esc(r.id)}">Mover para o dia ${r.dia==='16'?17:16}</button> <button class="rm" data-rm="${esc(r.id)}">Excluir ${esc(r.nome.split(' ')[0])}</button></td></tr>`).join(''):`<tr><td colspan="8" class="empty">${dados.length?'Nenhuma confirmação com esses filtros.':'Ainda não há confirmações. Elas aparecem aqui assim que alguém enviar o formulário.'}</td></tr>`;
   }
 
   async function carregar(){
@@ -303,8 +303,8 @@ dialog h2{margin:0 0 4px}dialog p{margin:0 0 14px;color:var(--muted);font-size:1
       if(!confirm(`Mover ${r.nome} para o dia ${para}?`))return;
       try{await api({method:'POST',body:JSON.stringify({acao:'mover',id:r.id,dia:para})});await carregar()}catch(err){alert('Não foi possível mover.')}return}
     const rm=e.target.closest('[data-rm]');
-    if(rm){e.stopPropagation();const r=dados.find(x=>x.id===rm.dataset.rm);if(!r||!confirm(`Remover ${r.nome} da lista?`))return;
-      try{await api({method:'POST',body:JSON.stringify({acao:'remover',id:r.id})});dados=dados.filter(x=>x!==r);render()}catch(err){alert('Não foi possível remover.')}return}
+    if(rm){e.stopPropagation();const r=dados.find(x=>x.id===rm.dataset.rm);if(!r||!confirm(`Excluir ${r.nome} do dia ${r.dia}?\n\nA pessoa sai do painel e da central do dia.`))return;
+      try{await api({method:'POST',body:JSON.stringify({acao:'excluir',id:r.id,quem:eu})});dados=dados.filter(x=>x!==r);abertos.delete(r.id);render()}catch(err){alert('Não foi possível excluir.')}return}
     const m=e.target.closest('[data-mk]');
     if(m){e.stopPropagation();const r=dados.find(x=>x.id===m.dataset.mk);if(!r)return;const t=m.dataset.t;
       const antes=[r[t],r[t+'_por']];const valor=!r[t];r[t]=valor?new Date().toISOString():'';r[t+'_por']=valor?eu:'';render();
