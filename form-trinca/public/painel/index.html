@@ -117,7 +117,7 @@ tr.det b{color:var(--text);font-weight:600;}
   </div>
 
   <div class="grid">
-    <div class="card"><h3>Experiência de interesse</h3><div class="hb" id="c-exp"></div></div>
+    <div class="card"><h3>Programa de interesse</h3><div class="hb" id="c-exp"></div></div>
     <div class="card"><h3>Faturamento anual</h3><div class="hb" id="c-fat"></div></div>
     <div class="card"><h3>O que mais trava</h3><div class="hb" id="c-trv"></div></div>
     <div class="card"><h3>Número de funcionários</h3><div class="hb" id="c-fun"></div></div>
@@ -128,12 +128,12 @@ tr.det b{color:var(--text);font-weight:600;}
     <h3>Contatos <small id="cnt"></small></h3>
     <div class="tools">
       <input type="search" id="q" placeholder="Buscar por nome, empresa, segmento, e-mail, @…">
-      <select id="f-exp"><option value="">Todas as experiências</option></select>
+      <select id="f-exp"><option value="">Todos os programas</option></select>
       <select id="f-fat"><option value="">Todo faturamento</option></select>
     </div>
     <div class="scroll">
       <table class="tbl">
-        <thead><tr><th>Data</th><th>Nome</th><th>Empresa</th><th>Experiência</th><th class="hide-m">Faturamento</th><th class="hide-m">Funcion.</th><th>WhatsApp</th><th class="hide-m">Instagram</th></tr></thead>
+        <thead><tr><th>Data</th><th>Nome</th><th>Empresa</th><th>Programa</th><th class="hide-m">Faturamento</th><th class="hide-m">Funcion.</th><th>WhatsApp</th><th class="hide-m">Instagram</th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
     </div>
@@ -142,7 +142,7 @@ tr.det b{color:var(--text);font-weight:600;}
 <div class="tip" id="tip"></div>
 
 <script>
-const EXP=["A Trinca Experience","CLAX Club","No Palco com a Trinca","Podcast Triplo com Plateia","Quero conhecer todas"];
+const EXP=["A Trinca Experience","CLAX Club","Podcast da Trinca","Quero conhecer todas"];
 const FAT=["Até R$ 1 mi","R$ 1 a 5 mi","R$ 5 a 20 mi","R$ 20 a 50 mi","Acima de R$ 50 mi"];
 const FUN=["Até 10","11 a 50","51 a 200","Acima de 200"];
 const OBJ=["Crescer o faturamento","Fazer networking e negócios","Ganhar visibilidade para a marca","Viver uma experiência com Joel, Caio e Flávio"];
@@ -219,7 +219,7 @@ function table(){
   if(!rows.length){$('rows').innerHTML=`<tr><td colspan="8" class="empty">${LEADS.length?'Nenhum contato com esses filtros.':'Ainda não chegou nenhum perfil. Assim que alguém responder o formulário, aparece aqui.'}</td></tr>`;return;}
   $('rows').innerHTML=rows.map(l=>{
     const first=(l.nome||'').split(' ')[0];
-    const msg=encodeURIComponent(`Olá, ${first}! Aqui é do time da Trinca. Recebemos o seu perfil e queria conversar com você sobre a experiência ${l.experiencia||''}.`);
+    const msg=encodeURIComponent(`Olá, ${first}! Aqui é do time da Trinca. Recebemos o seu perfil e queria conversar com você sobre o programa ${l.experiencia||''}.`);
     const wa=waLink(l.whatsapp);
     const main=`<tr class="main" data-id="${esc(l.id)}">
       <td class="mono sub">${fmtDT(l.criado_em)}</td>
