@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Entregas patrocinadores 75 Hard</title>
-<meta name="claude:search" content="Checklist de entregas para patrocinadores e apoiadores de um evento 75 Hard: posts de véspera, menções no treino, stand no evento à noite em feed e stories, e stories de stands e créditos de fornecimento no pós-evento. Cada marca tem um briefing editável. A equipe marca cada entrega como feita ou não se aplica e cola o link do post. Visual preto, aço e vermelho, com placar de progresso que separa os patrocinadores em destaque das marcas de apoio. Também chamado de controle de contrapartidas ou checklist de patrocínio.">
+<meta name="claude:search" content="Checklist de entregas para patrocinadores e apoiadores de um evento 75 Hard: stories de véspera, menções no treino, stand no evento à noite em feed e stories, e stories de stands e créditos de fornecimento no pós-evento. Cada marca tem um briefing editável. A equipe marca cada entrega como feita ou não se aplica e cola o link do post. Visual preto, aço e vermelho, com placar de progresso que separa os patrocinadores em destaque das marcas de apoio. Também chamado de controle de contrapartidas ou checklist de patrocínio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -125,7 +125,7 @@ const P=[
 ];
 const I=[];
 for(const b of ['nf','s1']){
-  I.push({id:b+'-vespera',b,ph:'v',t:`Post anunciando ${B[b].n} como patrocinador oficial`,ch:'Feed'});
+  I.push({id:b+'-vespera',b,ph:'v',t:`Stories anunciando ${B[b].n} como patrocinador oficial`,ch:'Stories'});
   I.push({id:b+'-treino',b,ph:'d',t:`Joel menciona ${B[b].n} durante o treino`,ch:'Treino',who:'Joel'});
   I.push({id:b+'-noite-feed',b,ph:'d',t:'Evento à noite: mostrar o stand e informar patrocínio oficial',ch:'Feed'});
   I.push({id:b+'-noite-stories',b,ph:'d',t:'Evento à noite: mostrar o stand e informar patrocínio oficial',ch:'Stories'});
