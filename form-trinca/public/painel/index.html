@@ -49,7 +49,7 @@ h1{font-size:26px;font-weight:700;letter-spacing:-.01em;margin-top:4px;}
 .tip{position:fixed;pointer-events:none;background:#000;border:1px solid var(--line2);color:var(--text);font-size:12px;padding:6px 9px;border-radius:6px;z-index:50;display:none;white-space:nowrap;}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center;}
 .tools input,.tools select{background:var(--card2);border:1px solid var(--line2);color:var(--text);font:inherit;font-size:13px;padding:8px 12px;border-radius:8px;outline:none;}
-.tools input{flex:1;min-width:200px;}
+.tools input[type=search]{flex:1;min-width:200px;}
 .tools input:focus,.tools select:focus{border-color:var(--gold);}
 .tbl{width:100%;border-collapse:collapse;font-size:13px;}
 .tbl th{text-align:left;color:var(--text3);font-weight:500;font-size:12px;padding:8px 10px;border-bottom:1px solid var(--line2);white-space:nowrap;}
@@ -76,6 +76,17 @@ tr.det b{color:var(--text);font-weight:600;}
 .login .btn{width:100%;justify-content:center;padding:12px;font-size:15px;}
 .err{color:var(--red);font-size:13px;min-height:18px;margin-top:8px;}
 .hidden{display:none!important;}
+.top-kpi{border-color:rgba(212,175,55,.55);background:linear-gradient(180deg,rgba(212,175,55,.14),var(--card));cursor:pointer;}
+.top-kpi .v{color:var(--gold2);}
+.top-kpi:hover{border-color:var(--gold);}
+tr.main.top td{background:rgba(212,175,55,.07);}
+tr.main.top td:first-child{box-shadow:inset 3px 0 0 var(--gold);}
+tr.main.top:hover td{background:rgba(212,175,55,.12);}
+.star{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--gold);color:#0b0c10;font-size:11px;font-weight:700;white-space:nowrap;vertical-align:1px;}
+.fat-top{color:var(--gold2);font-weight:600;}
+.chk{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--text2);background:var(--card2);border:1px solid var(--line2);padding:8px 12px;border-radius:8px;cursor:pointer;user-select:none;}
+.chk:has(input:checked){border-color:var(--gold);color:var(--gold2);background:var(--goldbg);}
+.chk input{accent-color:#d4af37;}
 @media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr);}.grid{grid-template-columns:1fr;}.det-g{grid-template-columns:1fr;}.hide-m{display:none;}}
 </style>
 </head>
@@ -96,7 +107,7 @@ tr.det b{color:var(--text);font-weight:600;}
     <div class="card kpi"><div class="l">Perfis recebidos</div><div class="v" id="k-total">–</div><div class="s">desde o início</div></div>
     <div class="card kpi"><div class="l">Hoje</div><div class="v" id="k-hoje">–</div><div class="s" id="k-ontem"></div></div>
     <div class="card kpi"><div class="l">Últimos 7 dias</div><div class="v" id="k-7">–</div><div class="s" id="k-7p"></div></div>
-    <div class="card kpi"><div class="l">Faturamento acima de R$ 5 mi</div><div class="v" id="k-q">–</div><div class="s" id="k-qp"></div></div>
+    <div class="card kpi top-kpi" id="k-qcard" title="Clique para ver só esses contatos"><div class="l">★ Faturam acima de R$ 10 mi</div><div class="v" id="k-q">–</div><div class="s" id="k-qp"></div></div>
   </div>
 
   <div class="card" style="margin-bottom:12px">
@@ -119,6 +130,7 @@ tr.det b{color:var(--text);font-weight:600;}
       <input type="search" id="q" placeholder="Buscar por nome, empresa, segmento, e-mail, @…">
       <select id="f-exp"><option value="">Todos os programas</option></select>
       <select id="f-fat"><option value="">Todo faturamento</option></select>
+      <label class="chk"><input type="checkbox" id="f-top"> ★ Só acima de R$ 10 mi</label>
     </div>
     <div class="scroll">
       <table class="tbl">
@@ -132,11 +144,12 @@ tr.det b{color:var(--text);font-weight:600;}
 
 <script>
 const EXP=["A Trinca Experience","CLAX Club","Podcast da Trinca","Quero conhecer todas"];
-const FAT=["Até R$ 1 mi","R$ 1 a 5 mi","R$ 5 a 20 mi","R$ 20 a 50 mi","Acima de R$ 50 mi"];
+const FAT=["Até R$ 1 mi","R$ 1 a 5 mi","R$ 5 a 10 mi","R$ 10 a 20 mi","R$ 20 a 50 mi","Acima de R$ 50 mi"];
 const FUN=["Até 10","11 a 50","51 a 200","Acima de 200"];
 const OBJ=["Crescer o faturamento","Fazer networking e negócios","Ganhar visibilidade para a marca","Viver uma experiência com Joel, Caio e Flávio"];
 const TRV=["A operação depende muito de mim","Time sem autonomia","Vendas abaixo do potencial","Pouca visibilidade da marca","Falta de pessoas do mesmo nível para trocar ideias","Outro"];
-const QUAL=new Set(["R$ 5 a 20 mi","R$ 20 a 50 mi","Acima de R$ 50 mi"]);
+const QUAL=new Set(["R$ 10 a 20 mi","R$ 20 a 50 mi","Acima de R$ 50 mi"]);
+const isTop=l=>QUAL.has(l.faturamento);
 let LEADS=[], open=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -191,7 +204,8 @@ function render(){
 function fillSel(id,opts){const s=$(id); if(s.options.length>1) return; opts.forEach(o=>s.add(new Option(o,o)));}
 function filtered(){
   const t=$('q').value.trim().toLowerCase(), e=$('f-exp').value, f=$('f-fat').value;
-  return LEADS.filter(l=>(!e||l.experiencia===e)&&(!f||l.faturamento===f)&&(!t||[l.nome,l.empresa,l.segmento,l.email,l.instagram,l.whatsapp].join(' ').toLowerCase().includes(t)));
+  const top=$('f-top').checked;
+  return LEADS.filter(l=>(!top||isTop(l))&&(!e||l.experiencia===e)&&(!f||l.faturamento===f)&&(!t||[l.nome,l.empresa,l.segmento,l.email,l.instagram,l.whatsapp].join(' ').toLowerCase().includes(t)));
 }
 function waLink(w){let d=String(w||'').replace(/\D/g,''); if(!d) return ''; if(d.length<=11) d='55'+d; return 'https://wa.me/'+d;}
 function igLink(h){h=String(h||'').replace(/^@/,''); return h?'https://instagram.com/'+encodeURIComponent(h):'';}
@@ -203,12 +217,13 @@ function table(){
     const first=(l.nome||'').split(' ')[0];
     const msg=encodeURIComponent(`Olá, ${first}! Aqui é do time da Trinca. Recebemos o seu perfil e queria conversar com você sobre o programa ${l.experiencia||''}.`);
     const wa=waLink(l.whatsapp);
-    const main=`<tr class="main" data-id="${esc(l.id)}">
+    const top=isTop(l);
+    const main=`<tr class="main${top?' top':''}" data-id="${esc(l.id)}">
       <td class="mono sub">${fmtDT(l.criado_em)}</td>
-      <td><b>${esc(l.nome)}</b><div class="sub">${esc(l.email)}</div></td>
+      <td><b>${esc(l.nome)}</b>${top?'<span class="star">★ +10 mi</span>':''}<div class="sub">${esc(l.email)}</div></td>
       <td>${esc(l.empresa)}<div class="sub">${esc(l.segmento)}</div></td>
       <td><span class="tag">${esc(l.experiencia)}</span></td>
-      <td class="hide-m">${esc(l.faturamento)}</td>
+      <td class="hide-m${top?' fat-top':''}">${esc(l.faturamento)}</td>
       <td class="hide-m">${esc(l.funcionarios)}</td>
       <td>${wa?`<a class="wa" href="${wa}?text=${msg}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(l.whatsapp)}</a>`:''}</td>
       <td class="hide-m">${l.instagram?`<a class="ig" href="${igLink(l.instagram)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(l.instagram)}</a>`:''}</td></tr>`;
@@ -223,6 +238,8 @@ function table(){
 }
 $('rows').addEventListener('click',e=>{const tr=e.target.closest('tr.main'); if(!tr) return; open=open===tr.dataset.id?null:tr.dataset.id; table();});
 ['q','f-exp','f-fat'].forEach(id=>$(id).addEventListener('input',table));
+$('f-top').addEventListener('change',table);
+$('k-qcard').onclick=()=>{$('f-top').checked=true;table();$('q').closest('.card').scrollIntoView({behavior:'smooth'});};
 $('csv').onclick=()=>{
   const cols=['criado_em','nome','empresa','segmento','experiencia','trava','trava_outro','faturamento','funcionarios','instagram','whatsapp','email','utm_source','utm_medium','utm_campaign','utm_content','utm_term'];
   const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
