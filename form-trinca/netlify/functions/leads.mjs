@@ -1,11 +1,7 @@
-// Entrega as respostas ao painel, somente com a senha correta.
+// Entrega as respostas ao painel.
 import { getStore } from "@netlify/blobs";
 
 export default async (req) => {
-  const senha = Netlify.env.get("PAINEL_SENHA");
-  if (!senha || req.headers.get("x-painel-senha") !== senha) {
-    return new Response(JSON.stringify({ erro: "senha" }), { status: 401, headers: { "content-type": "application/json" } });
-  }
   const store = getStore({ name: "trinca-leads", consistency: "strong" });
   const { blobs } = await store.list();
   const leads = (await Promise.all(blobs.map((b) => store.get(b.key, { type: "json" })))).filter(Boolean);

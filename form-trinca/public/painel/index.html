@@ -81,17 +81,7 @@ tr.det b{color:var(--text);font-weight:600;}
 </head>
 <body>
 
-<div class="login" id="login">
-  <form class="card" id="lf">
-    <div class="brand">A Trinca 2027</div>
-    <h1>Painel de perfis</h1>
-    <input type="password" id="pw" placeholder="Senha do painel" autocomplete="current-password" autofocus>
-    <button class="btn gold" type="submit">Entrar</button>
-    <div class="err" id="lerr"></div>
-  </form>
-</div>
-
-<div class="wrap hidden" id="app">
+<div class="wrap" id="app">
   <header>
     <div><div class="brand">A Trinca 2027</div><h1>Painel de perfis</h1></div>
     <div class="hdr-r">
@@ -99,7 +89,6 @@ tr.det b{color:var(--text);font-weight:600;}
       <button class="btn" id="refresh">↻ Atualizar</button>
       <button class="btn" id="csv">⬇ Baixar planilha</button>
       <a class="btn" href="/" target="_blank">Ver formulário</a>
-      <button class="btn" id="out">Sair</button>
     </div>
   </header>
 
@@ -156,21 +145,14 @@ const fmtDT=d=>new Date(d).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit'
 const pct=(a,b)=>b?Math.round(a/b*100):0;
 
 async function load(){
-  const pw=localStorage.getItem('trinca_pw');
-  if(!pw){showLogin();return;}
   try{
-    const r=await fetch('/api/leads',{headers:{'x-painel-senha':pw},cache:'no-store'});
-    if(r.status===401){localStorage.removeItem('trinca_pw');showLogin('Senha incorreta.');return;}
+    const r=await fetch('/api/leads',{cache:'no-store'});
     if(!r.ok) throw new Error(r.status);
     const j=await r.json(); LEADS=j.leads||[];
-    $('login').classList.add('hidden'); $('app').classList.remove('hidden');
     $('upd').textContent='Atualizado às '+new Date(j.atualizado_em).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
     render();
   }catch(e){ $('upd').textContent='Não foi possível atualizar agora.'; }
 }
-function showLogin(msg){ $('app').classList.add('hidden'); $('login').classList.remove('hidden'); $('lerr').textContent=msg||''; $('pw').focus(); }
-$('lf').onsubmit=e=>{e.preventDefault(); const v=$('pw').value.trim(); if(!v) return; localStorage.setItem('trinca_pw',v); load();};
-$('out').onclick=()=>{localStorage.removeItem('trinca_pw'); $('pw').value=''; showLogin();};
 $('refresh').onclick=load;
 
 function count(field,order){
@@ -253,7 +235,7 @@ const tip=$('tip');
 document.addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]'); if(!t){tip.style.display='none';return;}
   tip.textContent=t.dataset.tip; tip.style.display='block';
   const x=Math.min(e.clientX+12,innerWidth-tip.offsetWidth-8); tip.style.left=x+'px'; tip.style.top=(e.clientY-34)+'px';});
-load(); setInterval(()=>{ if(!document.hidden && localStorage.getItem('trinca_pw')) load(); },60000);
+load(); setInterval(()=>{ if(!document.hidden) load(); },60000);
 </script>
 </body>
 </html>
