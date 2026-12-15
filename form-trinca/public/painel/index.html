@@ -154,7 +154,7 @@ const QUAL=new Set(["R$ 10 a 20 mi","R$ 20 a 50 mi","Acima de R$ 50 mi"]);
 const isTop=l=>QUAL.has(l.faturamento);
 // Quem atende cada faixa de faturamento
 const ABAIXO10=new Set(["Até R$ 1 mi","R$ 1 a 5 mi","R$ 5 a 10 mi"]);
-const RESP_ABAIXO10="Kathleen", RESP_ACIMA10="Kathleen";
+const RESP_ABAIXO10="Kathleen", RESP_ACIMA10="Grasi e Emily";
 const resp=l=>ABAIXO10.has(l.faturamento)?RESP_ABAIXO10:(isTop(l)?RESP_ACIMA10:"A definir");
 let LEADS=[], open=null;
 const $=id=>document.getElementById(id);
@@ -221,7 +221,7 @@ function table(){
   if(!rows.length){$('rows').innerHTML=`<tr><td colspan="9" class="empty">${LEADS.length?'Nenhum contato com esses filtros.':'Ainda não chegou nenhum perfil. Assim que alguém responder o formulário, aparece aqui.'}</td></tr>`;return;}
   $('rows').innerHTML=rows.map(l=>{
     const first=(l.nome||'').split(' ')[0];
-    const quem=resp(l)==='A definir'?'do time da Trinca':`a ${resp(l)}, do time da Trinca`;
+    const quem=resp(l)==='Kathleen'?'a Kathleen, do time da Trinca':'do time da Trinca';
     const msg=encodeURIComponent(`Olá, ${first}! Aqui é ${quem}. Recebemos o seu perfil e queria conversar com você sobre o programa ${l.experiencia||''}.`);
     const wa=waLink(l.whatsapp);
     const top=isTop(l);
