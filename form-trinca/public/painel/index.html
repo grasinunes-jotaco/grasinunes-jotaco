@@ -87,6 +87,7 @@ tr.main.top:hover td{background:rgba(212,175,55,.12);}
 .chk{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--text2);background:var(--card2);border:1px solid var(--line2);padding:8px 12px;border-radius:8px;cursor:pointer;user-select:none;}
 .chk:has(input:checked){border-color:var(--gold);color:var(--gold2);background:var(--goldbg);}
 .chk input{accent-color:#d4af37;}
+.resp{display:inline-block;padding:2px 9px;border-radius:999px;border:1px solid var(--line2);font-size:12px;white-space:nowrap;}
 @media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr);}.grid{grid-template-columns:1fr;}.det-g{grid-template-columns:1fr;}.hide-m{display:none;}}
 </style>
 </head>
@@ -130,11 +131,12 @@ tr.main.top:hover td{background:rgba(212,175,55,.12);}
       <input type="search" id="q" placeholder="Buscar por nome, empresa, segmento, e-mail, @…">
       <select id="f-exp"><option value="">Todos os programas</option></select>
       <select id="f-fat"><option value="">Todo faturamento</option></select>
+      <select id="f-resp"><option value="">Todos os responsáveis</option></select>
       <label class="chk"><input type="checkbox" id="f-top"> ★ Só acima de R$ 10 mi</label>
     </div>
     <div class="scroll">
       <table class="tbl">
-        <thead><tr><th>Data</th><th>Nome</th><th>Empresa</th><th>Programa</th><th class="hide-m">Faturamento</th><th class="hide-m">Funcion.</th><th>WhatsApp</th><th class="hide-m">Instagram</th></tr></thead>
+        <thead><tr><th>Data</th><th>Nome</th><th>Empresa</th><th>Programa</th><th class="hide-m">Faturamento</th><th class="hide-m">Funcion.</th><th>Atende</th><th>WhatsApp</th><th class="hide-m">Instagram</th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
     </div>
@@ -150,6 +152,10 @@ const OBJ=["Crescer o faturamento","Fazer networking e negócios","Ganhar visibi
 const TRV=["A operação depende muito de mim","Time sem autonomia","Vendas abaixo do potencial","Pouca visibilidade da marca","Falta de pessoas do mesmo nível para trocar ideias","Outro"];
 const QUAL=new Set(["R$ 10 a 20 mi","R$ 20 a 50 mi","Acima de R$ 50 mi"]);
 const isTop=l=>QUAL.has(l.faturamento);
+// Quem atende cada faixa de faturamento
+const ABAIXO10=new Set(["Até R$ 1 mi","R$ 1 a 5 mi","R$ 5 a 10 mi"]);
+const RESP_ABAIXO10="Kathleen", RESP_ACIMA10="A definir";
+const resp=l=>ABAIXO10.has(l.faturamento)?RESP_ABAIXO10:(isTop(l)?RESP_ACIMA10:"A definir");
 let LEADS=[], open=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -198,24 +204,25 @@ function render(){
   bars('c-trv',count('trava',TRV)); bars('c-fun',count('funcionarios',FUN));
   const utm=count('utm_source',[]).map(([k,v])=>[k==='—'?'Direto / sem UTM':k,v]); bars('c-utm',utm.length?utm:[['Sem dados',0]],true);
   // filtros
-  fillSel('f-exp',EXP); fillSel('f-fat',FAT);
+  fillSel('f-exp',EXP); fillSel('f-fat',FAT); fillSel('f-resp',[...new Set([RESP_ABAIXO10,RESP_ACIMA10,'A definir'])]);
   table();
 }
 function fillSel(id,opts){const s=$(id); if(s.options.length>1) return; opts.forEach(o=>s.add(new Option(o,o)));}
 function filtered(){
   const t=$('q').value.trim().toLowerCase(), e=$('f-exp').value, f=$('f-fat').value;
-  const top=$('f-top').checked;
-  return LEADS.filter(l=>(!top||isTop(l))&&(!e||l.experiencia===e)&&(!f||l.faturamento===f)&&(!t||[l.nome,l.empresa,l.segmento,l.email,l.instagram,l.whatsapp].join(' ').toLowerCase().includes(t)));
+  const top=$('f-top').checked, rp=$('f-resp').value;
+  return LEADS.filter(l=>(!top||isTop(l))&&(!rp||resp(l)===rp)&&(!e||l.experiencia===e)&&(!f||l.faturamento===f)&&(!t||[l.nome,l.empresa,l.segmento,l.email,l.instagram,l.whatsapp].join(' ').toLowerCase().includes(t)));
 }
 function waLink(w){let d=String(w||'').replace(/\D/g,''); if(!d) return ''; if(d.length<=11) d='55'+d; return 'https://wa.me/'+d;}
 function igLink(h){h=String(h||'').replace(/^@/,''); return h?'https://instagram.com/'+encodeURIComponent(h):'';}
 function table(){
   const rows=filtered();
   $('cnt').textContent=`${rows.length} de ${LEADS.length}`;
-  if(!rows.length){$('rows').innerHTML=`<tr><td colspan="8" class="empty">${LEADS.length?'Nenhum contato com esses filtros.':'Ainda não chegou nenhum perfil. Assim que alguém responder o formulário, aparece aqui.'}</td></tr>`;return;}
+  if(!rows.length){$('rows').innerHTML=`<tr><td colspan="9" class="empty">${LEADS.length?'Nenhum contato com esses filtros.':'Ainda não chegou nenhum perfil. Assim que alguém responder o formulário, aparece aqui.'}</td></tr>`;return;}
   $('rows').innerHTML=rows.map(l=>{
     const first=(l.nome||'').split(' ')[0];
-    const msg=encodeURIComponent(`Olá, ${first}! Aqui é do time da Trinca. Recebemos o seu perfil e queria conversar com você sobre o programa ${l.experiencia||''}.`);
+    const quem=resp(l)==='A definir'?'do time da Trinca':`a ${resp(l)}, do time da Trinca`;
+    const msg=encodeURIComponent(`Olá, ${first}! Aqui é ${quem}. Recebemos o seu perfil e queria conversar com você sobre o programa ${l.experiencia||''}.`);
     const wa=waLink(l.whatsapp);
     const top=isTop(l);
     const main=`<tr class="main${top?' top':''}" data-id="${esc(l.id)}">
@@ -225,25 +232,27 @@ function table(){
       <td><span class="tag">${esc(l.experiencia)}</span></td>
       <td class="hide-m${top?' fat-top':''}">${esc(l.faturamento)}</td>
       <td class="hide-m">${esc(l.funcionarios)}</td>
+      <td>${resp(l)==='A definir'?'<span class="sub">A definir</span>':'<span class="resp">'+esc(resp(l))+'</span>'}</td>
       <td>${wa?`<a class="wa" href="${wa}?text=${msg}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(l.whatsapp)}</a>`:''}</td>
       <td class="hide-m">${l.instagram?`<a class="ig" href="${igLink(l.instagram)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(l.instagram)}</a>`:''}</td></tr>`;
-    const det=open===l.id?`<tr class="det"><td colspan="8"><div class="det-g">
+    const det=open===l.id?`<tr class="det"><td colspan="9"><div class="det-g">
       <div><b>O que trava:</b> ${esc(l.trava)}${l.trava_outro?' — '+esc(l.trava_outro):''}</div>
       <div><b>Faturamento:</b> ${esc(l.faturamento)} · <b>Funcionários:</b> ${esc(l.funcionarios)}</div>
       <div><b>Instagram:</b> ${esc(l.instagram)}</div>
       <div><b>Origem:</b> ${esc([l.utm_source,l.utm_medium,l.utm_campaign,l.utm_content].filter(Boolean).join(' / ')||'direto')}</div>
+      <div><b>Atende:</b> ${esc(resp(l))}</div>
       <div><b>Enviado:</b> ${new Date(l.criado_em).toLocaleString('pt-BR')}</div></div></td></tr>`:'';
     return main+det;
   }).join('');
 }
 $('rows').addEventListener('click',e=>{const tr=e.target.closest('tr.main'); if(!tr) return; open=open===tr.dataset.id?null:tr.dataset.id; table();});
-['q','f-exp','f-fat'].forEach(id=>$(id).addEventListener('input',table));
+['q','f-exp','f-fat','f-resp'].forEach(id=>$(id).addEventListener('input',table));
 $('f-top').addEventListener('change',table);
 $('k-qcard').onclick=()=>{$('f-top').checked=true;table();$('q').closest('.card').scrollIntoView({behavior:'smooth'});};
 $('csv').onclick=()=>{
-  const cols=['criado_em','nome','empresa','segmento','experiencia','trava','trava_outro','faturamento','funcionarios','instagram','whatsapp','email','utm_source','utm_medium','utm_campaign','utm_content','utm_term'];
+  const cols=['criado_em','responsavel','nome','empresa','segmento','experiencia','trava','trava_outro','faturamento','funcionarios','instagram','whatsapp','email','utm_source','utm_medium','utm_campaign','utm_content','utm_term'];
   const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-  const csv='﻿'+cols.join(';')+'\n'+filtered().map(l=>cols.map(c=>q(c==='criado_em'?new Date(l[c]).toLocaleString('pt-BR'):l[c])).join(';')).join('\n');
+  const csv='﻿'+cols.join(';')+'\n'+filtered().map(l=>cols.map(c=>q(c==='criado_em'?new Date(l[c]).toLocaleString('pt-BR'):c==='responsavel'?resp(l):l[c])).join(';')).join('\n');
   const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
   a.download=`trinca-2027-perfis-${dayKey(new Date())}.csv`; a.click();
 };
