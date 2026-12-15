@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b0c10">
+<title>Trinca — Descubra sua experiência</title>
+<meta name="description" content="Descubra qual experiência da Trinca é para você. Leva 2 minutos.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0c10;--card:#14161c;--card2:#1b1e26;--line:rgba(255,255,255,.10);--line2:rgba(255,255,255,.22);
+  --text:#f4f4f5;--text2:#a1a1aa;--text3:#71717a;
+  --gold:#d4af37;--gold2:#f0d27a;--goldbg:rgba(212,175,55,.10);--goldb:rgba(212,175,55,.45);
+  --red:#f87171;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;font-size:17px;line-height:1.5;}
+body{background:radial-gradient(1200px 600px at 80% -10%,rgba(212,175,55,.10),transparent 60%),var(--bg);min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;}
+.top{position:sticky;top:0;z-index:10;padding:18px 24px 0;background:linear-gradient(var(--bg),rgba(11,12,16,.85) 70%,transparent);}
+.brand{display:flex;justify-content:space-between;align-items:center;font-family:'Space Mono',monospace;font-size:13px;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;}
+.brand small{color:var(--text3);letter-spacing:.08em;}
+.bar{height:3px;background:var(--line);border-radius:3px;margin-top:14px;overflow:hidden;}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .4s ease;}
+main{flex:1;display:flex;align-items:center;justify-content:center;padding:32px 24px 120px;}
+form{width:100%;max-width:640px;}
+.step{display:none;animation:in .35s ease;}
+.step.on{display:block;}
+@keyframes in{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+.num{font-family:'Space Mono',monospace;font-size:13px;color:var(--gold);margin-bottom:10px;letter-spacing:.06em;}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.1;font-weight:700;letter-spacing:-.02em;margin-bottom:16px;}
+h1 em{font-style:normal;color:var(--gold);}
+h2{font-size:clamp(22px,4.4vw,30px);line-height:1.25;font-weight:600;letter-spacing:-.01em;margin-bottom:8px;}
+.hint{color:var(--text2);font-size:15px;margin-bottom:22px;}
+.lead{color:var(--text2);font-size:18px;margin-bottom:30px;max-width:520px;}
+input[type=text],input[type=email],input[type=tel]{width:100%;background:transparent;border:none;border-bottom:2px solid var(--line2);color:var(--text);font:inherit;font-size:22px;padding:10px 2px;outline:none;transition:border-color .2s;border-radius:0;}
+input::placeholder{color:var(--text3);}
+input:focus{border-bottom-color:var(--gold);}
+.field+.field{margin-top:26px;}
+.field label{display:block;font-size:13px;color:var(--text3);font-family:'Space Mono',monospace;letter-spacing:.06em;text-transform:uppercase;}
+.opts{display:flex;flex-direction:column;gap:10px;}
+.opt{position:relative;display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px;cursor:pointer;transition:all .15s;}
+.opt:hover{border-color:var(--line2);background:var(--card2);}
+.opt input{position:absolute;opacity:0;pointer-events:none;}
+.opt .k{flex:none;width:28px;height:28px;border-radius:7px;border:1px solid var(--line2);display:grid;place-items:center;font-family:'Space Mono',monospace;font-size:12px;color:var(--text2);}
+.opt .t{font-size:16px;}
+.opt .t b{font-weight:600;display:block;}
+.opt .t span{color:var(--text2);font-size:14px;}
+.opt:has(input:checked){border-color:var(--gold);background:var(--goldbg);}
+.opt:has(input:checked) .k{background:var(--gold);border-color:var(--gold);color:#0b0c10;}
+.other{margin-top:14px;display:none;}
+.other.on{display:block;}
+.actions{display:flex;align-items:center;gap:16px;margin-top:30px;}
+.btn{appearance:none;border:none;background:var(--gold);color:#0b0c10;font:inherit;font-weight:700;font-size:16px;padding:14px 26px;border-radius:10px;cursor:pointer;transition:transform .1s,background .15s;}
+.btn:hover{background:var(--gold2);}
+.btn:active{transform:scale(.98);}
+.btn[disabled]{opacity:.6;cursor:wait;}
+.enter{color:var(--text3);font-size:13px;}
+.enter kbd{font-family:'Space Mono',monospace;border:1px solid var(--line2);border-radius:4px;padding:1px 6px;font-size:12px;}
+.err{color:var(--red);font-size:14px;margin-top:12px;min-height:20px;}
+.nav{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));display:flex;gap:6px;z-index:10;}
+.nav button{width:42px;height:42px;border-radius:10px;border:1px solid var(--line2);background:var(--card);color:var(--text);font-size:18px;cursor:pointer;}
+.nav button:disabled{opacity:.3;cursor:default;}
+.meta{display:flex;gap:18px;color:var(--text3);font-size:14px;font-family:'Space Mono',monospace;}
+.done{text-align:center;}
+.done .check{width:72px;height:72px;border-radius:50%;background:var(--goldbg);border:1px solid var(--goldb);display:grid;place-items:center;margin:0 auto 24px;font-size:32px;color:var(--gold);}
+.hidden{display:none!important;}
+@media (max-width:560px){
+  body{font-size:16px;}
+  main{align-items:flex-start;padding-top:40px;}
+  input[type=text],input[type=email],input[type=tel]{font-size:19px;}
+  .enter{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- Formulário estático para o Netlify Forms detectar os campos no deploy -->
+<form name="trinca-captacao" netlify netlify-honeypot="bot-field" hidden>
+  <input name="nome"><input name="objetivo"><input name="trava"><input name="trava_outro">
+  <input name="experiencia"><input name="empresa"><input name="segmento"><input name="faturamento">
+  <input name="funcionarios"><input name="instagram"><input name="whatsapp"><input name="email">
+  <input name="utm_source"><input name="utm_medium"><input name="utm_campaign"><input name="utm_content"><input name="utm_term">
+  <input name="pagina"><input name="enviado_em">
+</form>
+
+<div class="top">
+  <div class="brand"><span>Trinca</span><small id="count"></small></div>
+  <div class="bar"><i id="bar"></i></div>
+</div>
+
+<main>
+<form id="f" name="trinca-captacao" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+  <input type="hidden" name="form-name" value="trinca-captacao">
+  <p class="hidden"><label>Não preencha: <input name="bot-field"></label></p>
+  <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign">
+  <input type="hidden" name="utm_content"><input type="hidden" name="utm_term">
+  <input type="hidden" name="pagina"><input type="hidden" name="enviado_em">
+
+  <!-- Abertura -->
+  <section class="step" data-intro>
+    <h1>Descubra qual experiência da <em>Trinca</em> é para você.</h1>
+    <p class="lead">Leva 2 minutos e cada perfil passa por análise.</p>
+    <div class="actions">
+      <button type="button" class="btn" data-next>Começar →</button>
+      <div class="meta"><span>⏱ 2 min</span><span>10 perguntas</span></div>
+    </div>
+  </section>
+
+  <!-- 1 -->
+  <section class="step">
+    <div class="num">1 →</div>
+    <h2>Qual é o seu nome?</h2>
+    <p class="hint">&nbsp;</p>
+    <input type="text" name="nome" placeholder="Digite seu nome" autocomplete="name" required>
+    <div class="err"></div>
+    <div class="actions"><button type="button" class="btn" data-next>OK</button><span class="enter">pressione <kbd>Enter ↵</kbd></span></div>
+  </section>
+
+  <!-- 2 -->
+  <section class="step" data-auto>
+    <div class="num">2 →</div>
+    <h2><span data-name></span>qual é o seu principal objetivo para os próximos 12 meses?</h2>
+    <p class="hint">Escolha uma opção.</p>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="objetivo" value="Crescer o faturamento" required><span class="k">A</span><span class="t">Crescer o faturamento</span></label>
+      <label class="opt"><input type="radio" name="objetivo" value="Fazer networking e negócios"><span class="k">B</span><span class="t">Fazer networking e negócios</span></label>
+      <label class="opt"><input type="radio" name="objetivo" value="Desenvolver liderança e gestão"><span class="k">C</span><span class="t">Desenvolver liderança e gestão</span></label>
+      <label class="opt"><input type="radio" name="objetivo" value="Ganhar visibilidade para a marca"><span class="k">D</span><span class="t">Ganhar visibilidade para a marca</span></label>
+      <label class="opt"><input type="radio" name="objetivo" value="Viver uma experiência com Joel, Caio e Flávio"><span class="k">E</span><span class="t">Viver uma experiência com Joel, Caio e Flávio</span></label>
+    </div>
+    <div class="err"></div>
+  </section>
+
+  <!-- 3 -->
+  <section class="step" data-auto>
+    <div class="num">3 →</div>
+    <h2>O que mais trava esse objetivo hoje?</h2>
+    <p class="hint">Escolha uma opção.</p>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="trava" value="A operação depende muito de mim" required><span class="k">A</span><span class="t">A operação depende muito de mim</span></label>
+      <label class="opt"><input type="radio" name="trava" value="Time sem autonomia"><span class="k">B</span><span class="t">Time sem autonomia</span></label>
+      <label class="opt"><input type="radio" name="trava" value="Vendas abaixo do potencial"><span class="k">C</span><span class="t">Vendas abaixo do potencial</span></label>
+      <label class="opt"><input type="radio" name="trava" value="Pouca visibilidade da marca"><span class="k">D</span><span class="t">Pouca visibilidade da marca</span></label>
+      <label class="opt"><input type="radio" name="trava" value="Falta de pessoas do mesmo nível para trocar ideias"><span class="k">E</span><span class="t">Falta de pessoas do mesmo nível para trocar ideias</span></label>
+      <label class="opt"><input type="radio" name="trava" value="Outro"><span class="k">F</span><span class="t">Outro</span></label>
+    </div>
+    <div class="other" data-other="trava"><input type="text" name="trava_outro" placeholder="Conte o que trava você hoje"></div>
+    <div class="err"></div>
+    <div class="actions hidden" data-other-actions><button type="button" class="btn" data-next>OK</button></div>
+  </section>
+
+  <!-- 4 -->
+  <section class="step" data-auto>
+    <div class="num">4 →</div>
+    <h2>Qual experiência da Trinca mais combina com você?</h2>
+    <p class="hint">Escolha uma opção.</p>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="experiencia" value="A Trinca Experience" required><span class="k">A</span><span class="t"><b>A Trinca Experience</b><span>Uma experiência em Angra dos Reis junto com a Trinca</span></span></label>
+      <label class="opt"><input type="radio" name="experiencia" value="CLAX Club"><span class="k">B</span><span class="t"><b>CLAX Club</b><span>O único clube do Brasil e da MLS com Joel, Caio e Flávio como mentores</span></span></label>
+      <label class="opt"><input type="radio" name="experiencia" value="No Palco com a Trinca"><span class="k">C</span><span class="t"><b>No Palco com a Trinca</b><span>6 encontros no ano, no palco ao lado de Joel, Caio e Flávio</span></span></label>
+      <label class="opt"><input type="radio" name="experiencia" value="Podcast Triplo com Plateia"><span class="k">D</span><span class="t"><b>Podcast Triplo com Plateia</b><span>Entrevista nos podcasts do Joel, do Caio e do Flávio</span></span></label>
+      <label class="opt"><input type="radio" name="experiencia" value="Quero conhecer todas"><span class="k">E</span><span class="t"><b>Quero conhecer todas</b></span></label>
+    </div>
+    <div class="err"></div>
+  </section>
+
+  <!-- 5 -->
+  <section class="step">
+    <div class="num">5 →</div>
+    <h2>Nome da empresa e segmento</h2>
+    <p class="hint">&nbsp;</p>
+    <div class="field"><label>Empresa</label><input type="text" name="empresa" placeholder="Nome da empresa" autocomplete="organization" required></div>
+    <div class="field"><label>Segmento</label><input type="text" name="segmento" placeholder="Ex.: varejo, saúde, tecnologia" required></div>
+    <div class="err"></div>
+    <div class="actions"><button type="button" class="btn" data-next>OK</button><span class="enter">pressione <kbd>Enter ↵</kbd></span></div>
+  </section>
+
+  <!-- 6 -->
+  <section class="step" data-auto>
+    <div class="num">6 →</div>
+    <h2>Faturamento anual</h2>
+    <p class="hint">Escolha uma faixa.</p>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="faturamento" value="Até R$ 1 mi" required><span class="k">A</span><span class="t">Até R$ 1 mi</span></label>
+      <label class="opt"><input type="radio" name="faturamento" value="R$ 1 a 5 mi"><span class="k">B</span><span class="t">R$ 1 a 5 mi</span></label>
+      <label class="opt"><input type="radio" name="faturamento" value="R$ 5 a 20 mi"><span class="k">C</span><span class="t">R$ 5 a 20 mi</span></label>
+      <label class="opt"><input type="radio" name="faturamento" value="R$ 20 a 50 mi"><span class="k">D</span><span class="t">R$ 20 a 50 mi</span></label>
+      <label class="opt"><input type="radio" name="faturamento" value="Acima de R$ 50 mi"><span class="k">E</span><span class="t">Acima de R$ 50 mi</span></label>
+    </div>
+    <div class="err"></div>
+  </section>
+
+  <!-- 7 -->
+  <section class="step" data-auto>
+    <div class="num">7 →</div>
+    <h2>Número de funcionários</h2>
+    <p class="hint">Escolha uma faixa.</p>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="funcionarios" value="Até 10" required><span class="k">A</span><span class="t">Até 10</span></label>
+      <label class="opt"><input type="radio" name="funcionarios" value="11 a 50"><span class="k">B</span><span class="t">11 a 50</span></label>
+      <label class="opt"><input type="radio" name="funcionarios" value="51 a 200"><span class="k">C</span><span class="t">51 a 200</span></label>
+      <label class="opt"><input type="radio" name="funcionarios" value="Acima de 200"><span class="k">D</span><span class="t">Acima de 200</span></label>
+    </div>
+    <div class="err"></div>
+  </section>
+
+  <!-- 8 -->
+  <section class="step">
+    <div class="num">8 →</div>
+    <h2>Instagram (@)</h2>
+    <p class="hint">Seu perfil pessoal ou da empresa.</p>
+    <input type="text" name="instagram" placeholder="@seuperfil" autocapitalize="off" autocorrect="off" spellcheck="false" required data-type="instagram">
+    <div class="err"></div>
+    <div class="actions"><button type="button" class="btn" data-next>OK</button><span class="enter">pressione <kbd>Enter ↵</kbd></span></div>
+  </section>
+
+  <!-- 9 -->
+  <section class="step">
+    <div class="num">9 →</div>
+    <h2>WhatsApp</h2>
+    <p class="hint">É por aqui que nosso time vai falar com você.</p>
+    <input type="tel" name="whatsapp" placeholder="(11) 99999-9999" autocomplete="tel" inputmode="tel" required data-type="phone">
+    <div class="err"></div>
+    <div class="actions"><button type="button" class="btn" data-next>OK</button><span class="enter">pressione <kbd>Enter ↵</kbd></span></div>
+  </section>
+
+  <!-- 10 -->
+  <section class="step">
+    <div class="num">10 →</div>
+    <h2>E-mail</h2>
+    <p class="hint">&nbsp;</p>
+    <input type="email" name="email" placeholder="nome@empresa.com.br" autocomplete="email" inputmode="email" required data-type="email">
+    <div class="err"></div>
+    <div class="actions"><button type="submit" class="btn" id="send">Enviar</button><span class="enter">pressione <kbd>Enter ↵</kbd></span></div>
+  </section>
+
+  <!-- Final -->
+  <section class="step done" data-final>
+    <div class="check">✓</div>
+    <h1>Recebemos o seu perfil!</h1>
+    <p class="lead" style="margin:0 auto">Em breve nosso time fala com você pelo WhatsApp.</p>
+  </section>
+</form>
+</main>
+
+<div class="nav" id="nav">
+  <button type="button" id="prev" aria-label="Voltar">↑</button>
+  <button type="button" id="nextb" aria-label="Avançar">↓</button>
+</div>
+
+<script>
+(function(){
+  const form = document.getElementById('f');
+  const steps = [...form.querySelectorAll('.step')];
+  const total = steps.length - 2; // sem abertura e final
+  let i = 0;
+
+  // UTMs e página de origem
+  const qs = new URLSearchParams(location.search);
+  ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(k=>{ form.elements[k].value = qs.get(k)||''; });
+  form.elements.pagina.value = location.href;
+
+  function show(n){
+    steps[i].classList.remove('on');
+    i = Math.max(0, Math.min(n, steps.length-1));
+    const s = steps[i];
+    s.classList.add('on');
+    const q = (i>0 && i<=total) ? i : (i>total ? total : 0);
+    document.getElementById('bar').style.width = (q/total*100)+'%';
+    document.getElementById('count').textContent = (i>0 && i<=total) ? `${i} / ${total}` : '';
+    document.getElementById('prev').disabled = i<=1 || s.hasAttribute('data-final');
+    document.getElementById('nextb').disabled = i===0 || i>=total;
+    document.getElementById('nav').classList.toggle('hidden', i===0 || s.hasAttribute('data-final'));
+    const nm = (form.elements.nome.value||'').trim().split(/\s+/)[0];
+    form.querySelectorAll('[data-name]').forEach(el=> el.textContent = nm ? nm+', ' : '');
+    const first = s.querySelector('input[type=text],input[type=email],input[type=tel]');
+    if(first && !s.hasAttribute('data-auto')) setTimeout(()=>first.focus({preventScroll:true}), 60);
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  function setErr(s,msg){ const e=s.querySelector('.err'); if(e) e.textContent=msg||''; }
+
+  function validate(s){
+    const inputs=[...s.querySelectorAll('input')];
+    const radios=inputs.filter(x=>x.type==='radio');
+    if(radios.length){
+      const sel=radios.find(r=>r.checked);
+      if(!sel){ setErr(s,'Escolha uma opção para continuar.'); return false; }
+      if(sel.value==='Outro'){
+        const o=s.querySelector('[data-other] input');
+        if(o && !o.value.trim()){ setErr(s,'Conte rapidamente o que trava você.'); o.focus(); return false; }
+      }
+    }
+    for(const x of inputs.filter(x=>x.type!=='radio' && x.required)){
+      const v=x.value.trim();
+      if(!v){ setErr(s,'Preencha este campo para continuar.'); x.focus(); return false; }
+      if(x.dataset.type==='email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){ setErr(s,'Digite um e-mail válido.'); x.focus(); return false; }
+      if(x.dataset.type==='phone'){ const d=v.replace(/\D/g,''); if(d.length<10||d.length>13){ setErr(s,'Digite um WhatsApp válido com DDD.'); x.focus(); return false; } }
+      if(x.dataset.type==='instagram'){ const h=v.replace(/^@+/,''); if(!/^[A-Za-z0-9._]{1,30}$/.test(h)){ setErr(s,'Digite um @ válido do Instagram.'); x.focus(); return false; } x.value='@'+h; }
+    }
+    setErr(s,''); return true;
+  }
+
+  function next(){ if(i===0 || validate(steps[i])) show(i+1); }
+
+  form.addEventListener('click',e=>{ if(e.target.closest('[data-next]')){ e.preventDefault(); next(); } });
+
+  // Escolha única: avança sozinho (exceto "Outro")
+  form.addEventListener('change',e=>{
+    const r=e.target; if(r.type!=='radio') return;
+    const s=r.closest('.step'); setErr(s,'');
+    const other=s.querySelector('[data-other]'), act=s.querySelector('[data-other-actions]');
+    if(other){
+      const isO=r.value==='Outro';
+      other.classList.toggle('on',isO); act&&act.classList.toggle('hidden',!isO);
+      if(isO){ other.querySelector('input').focus(); return; }
+      other.querySelector('input').value='';
+    }
+    setTimeout(()=>{ if(steps[i]===s) next(); }, 320);
+  });
+
+  // Teclado: Enter avança; letras A–F escolhem
+  document.addEventListener('keydown',e=>{
+    const s=steps[i];
+    if(e.key==='Enter' && !e.shiftKey){
+      e.preventDefault();
+      if(i===total){ form.requestSubmit(); } else if(!s.hasAttribute('data-final')) next();
+      return;
+    }
+    if(document.activeElement && document.activeElement.type && ['text','email','tel'].includes(document.activeElement.type)) return;
+    const k=e.key.toUpperCase();
+    if(/^[A-F]$/.test(k)){
+      const opt=[...s.querySelectorAll('.opt')].find(o=>o.querySelector('.k').textContent===k);
+      if(opt){ const r=opt.querySelector('input'); r.checked=true; r.dispatchEvent(new Event('change',{bubbles:true})); }
+    }
+  });
+
+  // Máscara WhatsApp
+  const ph=form.elements.whatsapp;
+  ph.addEventListener('input',()=>{
+    let d=ph.value.replace(/\D/g,'').slice(0,11);
+    if(d.length>10) ph.value=`(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`;
+    else if(d.length>6) ph.value=`(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`;
+    else if(d.length>2) ph.value=`(${d.slice(0,2)}) ${d.slice(2)}`;
+    else ph.value=d;
+  });
+
+  document.getElementById('prev').onclick=()=>show(i-1);
+  document.getElementById('nextb').onclick=next;
+
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const s=steps[i];
+    if(!validate(s)) return;
+    // checagem geral
+    for(let n=1;n<=total;n++){ if(!validate(steps[n])){ show(n); return; } }
+    const btn=document.getElementById('send'); btn.disabled=true; btn.textContent='Enviando…';
+    form.elements.enviado_em.value=new Date().toISOString();
+    try{
+      const body=new URLSearchParams(new FormData(form)).toString();
+      const res=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});
+      if(!res.ok) throw new Error(res.status);
+      show(steps.length-1);
+    }catch(err){
+      setErr(s,'Não foi possível enviar agora. Verifique sua conexão e tente de novo.');
+      btn.disabled=false; btn.textContent='Enviar';
+    }
+  });
+
+  steps[0].classList.add('on'); show(0);
+})();
+</script>
+</body>
+</html>
