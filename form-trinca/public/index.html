@@ -52,6 +52,9 @@ input:focus{border-bottom-color:var(--gold);}
 .opt:has(input:checked) .k{background:var(--gold);border-color:var(--gold);color:#0b0c10;}
 .other{margin-top:14px;display:none;}
 .other.on{display:block;}
+.cond{display:none;margin-top:28px;}
+.cond.on{display:block;animation:in .3s ease;}
+.cond-q{font-size:clamp(19px,3.6vw,24px);margin-bottom:14px;}
 .actions{display:flex;align-items:center;gap:16px;margin-top:30px;}
 .btn{appearance:none;border:none;background:var(--gold);color:#0b0c10;font:inherit;font-weight:700;font-size:16px;padding:14px 26px;border-radius:10px;cursor:pointer;transition:transform .1s,background .15s;}
 .btn:hover{background:var(--gold2);}
@@ -113,7 +116,7 @@ body.hero .done .lead{margin:0!important;}
     <p class="lead">Leva 2 minutos e cada perfil passa por análise.</p>
     <div class="actions">
       <button type="button" class="btn" data-next>Começar →</button>
-      <div class="meta"><span>⏱ 2 min</span><span>9 perguntas</span></div>
+      <div class="meta"><span>⏱ 2 min</span><span>10 perguntas</span></div>
     </div>
   </section>
 
@@ -227,6 +230,27 @@ body.hero .done .lead{margin:0!important;}
     <p class="hint">&nbsp;</p>
     <input type="email" name="email" placeholder="nome@empresa.com.br" autocomplete="email" inputmode="email" required data-type="email">
     <div class="err"></div>
+    <div class="actions"><button type="button" class="btn" data-next>OK</button><span class="enter">pressione <kbd>Enter ↵</kbd></span></div>
+  </section>
+
+  <!-- 10 -->
+  <section class="step">
+    <div class="num">10 →</div>
+    <h2>Quer que a gente te chame agora ou prefere em outro momento?</h2>
+    <p class="hint">Escolha uma opção.</p>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="contato" value="Pode me chamar agora" required><span class="k">A</span><span class="t">Pode me chamar agora</span></label>
+      <label class="opt"><input type="radio" name="contato" value="Prefiro em outro momento"><span class="k">B</span><span class="t">Prefiro em outro momento</span></label>
+    </div>
+    <div class="cond" data-cond="Prefiro em outro momento">
+      <h2 class="cond-q">Qual o melhor período para você?</h2>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="periodo" value="Manhã" required><span class="k">A</span><span class="t"><b>Manhã</b><span>das 8h às 12h</span></span></label>
+        <label class="opt"><input type="radio" name="periodo" value="Tarde"><span class="k">B</span><span class="t"><b>Tarde</b><span>das 12h às 18h</span></span></label>
+        <label class="opt"><input type="radio" name="periodo" value="Noite"><span class="k">C</span><span class="t"><b>Noite</b><span>das 18h às 21h</span></span></label>
+      </div>
+    </div>
+    <div class="err"></div>
     <div class="actions"><button type="submit" class="btn" id="send">Enviar</button><span class="enter">pressione <kbd>Enter ↵</kbd></span></div>
   </section>
 
@@ -280,9 +304,11 @@ body.hero .done .lead{margin:0!important;}
   function validate(s){
     const inputs=[...s.querySelectorAll('input')];
     const radios=inputs.filter(x=>x.type==='radio');
-    if(radios.length){
-      const sel=radios.find(r=>r.checked);
-      if(!sel){ setErr(s,'Escolha uma opção para continuar.'); return false; }
+    for(const name of [...new Set(radios.map(r=>r.name))]){
+      const group=radios.filter(r=>r.name===name);
+      if(group[0].closest('.cond:not(.on)')) continue;
+      const sel=group.find(r=>r.checked);
+      if(!sel){ setErr(s, group[0].closest('.cond')?'Escolha o melhor período para você.':'Escolha uma opção para continuar.'); return false; }
       if(sel.value==='Outro'){
         const o=s.querySelector('[data-other] input');
         if(o && !o.value.trim()){ setErr(s,'Conte rapidamente o que trava você.'); o.focus(); return false; }
@@ -313,6 +339,13 @@ body.hero .done .lead{margin:0!important;}
       if(isO){ other.querySelector('input').focus(); return; }
       other.querySelector('input').value='';
     }
+    const cond=s.querySelector('[data-cond]');
+    if(cond && r.name==='contato'){
+      const show=r.value===cond.dataset.cond;
+      cond.classList.toggle('on',show);
+      if(!show) cond.querySelectorAll('input').forEach(x=>x.checked=false);
+    }
+    if(!s.hasAttribute('data-auto')) return;
     setTimeout(()=>{ if(steps[i]===s) next(); }, 320);
   });
 
@@ -327,7 +360,7 @@ body.hero .done .lead{margin:0!important;}
     if(document.activeElement && document.activeElement.type && ['text','email','tel'].includes(document.activeElement.type)) return;
     const k=e.key.toUpperCase();
     if(/^[A-F]$/.test(k)){
-      const opt=[...s.querySelectorAll('.opt')].find(o=>o.querySelector('.k').textContent===k);
+      const opt=[...s.querySelectorAll('.opt')].filter(o=>!o.closest('.cond:not(.on)')).reverse().find(o=>o.querySelector('.k').textContent===k);
       if(opt){ const r=opt.querySelector('input'); r.checked=true; r.dispatchEvent(new Event('change',{bubbles:true})); }
     }
   });
