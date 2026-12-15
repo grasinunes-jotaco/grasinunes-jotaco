@@ -122,8 +122,11 @@ tr.main.top:hover td{background:rgba(212,175,55,.12);}
       <span class="upd" id="upd"></span>
       <button class="btn" id="refresh">↻ Atualizar</button>
       <button class="btn" id="csv">⬇ Baixar planilha</button>
+      <a class="btn gold" href="/atendimento/" target="_blank">Painel de atendimento</a>
       <a class="btn" href="/kathleen/" target="_blank">Página da Kathleen</a>
       <a class="btn" href="/ana/" target="_blank">Página da Ana</a>
+      <a class="btn" href="/larissa/" target="_blank">Página da Larissa</a>
+      <a class="btn" href="/grasi-emily/" target="_blank">Página Grasi e Emily</a>
       <a class="btn" href="/" target="_blank">Ver formulário</a>
     </div>
   </header>
@@ -265,7 +268,7 @@ function table(){
       <td class="hide-m">${esc(l.funcionarios)}</td>
       <td>${resps(l).map(r=>r==='A definir'?'<span class="sub">A definir</span>':'<span class="resp">'+esc(r)+'</span>').join(' ')}</td>
       <td>${quando(l)==='Agora'?'<span class="now">Agora</span>':esc(quando(l)||'—')}</td>
-      <td><span class="st st-${stKey(l.status)}">${esc(l.status||'Novo')}</span></td>
+      <td><span class="st st-${stKey(l.status)}">${esc(l.status||'Novo')}</span>${l.status_por?`<div style="font-size:11px;color:var(--text3);margin-top:3px">por ${esc(l.status_por)}</div>`:''}</td>
       <td>${wa?`<a class="wa" href="${wa}?text=${msg}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(l.whatsapp)}</a>`:''}</td>
       <td class="hide-m">${l.instagram?`<a class="ig" href="${igLink(l.instagram)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(l.instagram)}</a>`:''}</td></tr>`;
     const det=open===l.id?`<tr class="det"><td colspan="11"><div class="det-g">
@@ -275,7 +278,7 @@ function table(){
       <div><b>Origem:</b> ${esc([l.utm_source,l.utm_medium,l.utm_campaign,l.utm_content].filter(Boolean).join(' / ')||'direto')}</div>
       <div><b>Atende:</b> ${esc(resp(l))}</div>
       <div><b>Quando chamar:</b> ${esc(l.contato||'—')}${l.periodo?' · '+esc(l.periodo):''}</div>
-      <div><b>Status:</b> ${esc(l.status||'Novo')}${l.status_em?' · '+new Date(l.status_em).toLocaleString('pt-BR'):''}</div>
+      <div><b>Status:</b> ${esc(l.status||'Novo')}${l.status_por?' · por '+esc(l.status_por):''}${l.status_em?' · '+new Date(l.status_em).toLocaleString('pt-BR'):''}</div>
       <div><b>Enviado:</b> ${new Date(l.criado_em).toLocaleString('pt-BR')}</div></div></td></tr>`:'';
     return main+det;
   }).join('');

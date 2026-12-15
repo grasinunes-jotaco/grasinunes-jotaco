@@ -10,7 +10,7 @@ export default async (req) => {
   const st = getStore({ name: "trinca-status", consistency: "strong" });
   const { blobs: sb } = await st.list();
   const status = Object.fromEntries(await Promise.all(sb.map(async (b) => [b.key, await st.get(b.key, { type: "json" })])));
-  leads.forEach((l) => { const x = status[l.id]; l.status = x?.status || "Novo"; l.status_em = x?.atualizado_em || ""; });
+  leads.forEach((l) => { const x = status[l.id]; l.status = x?.status || "Novo"; l.status_em = x?.atualizado_em || ""; l.status_por = x?.por || ""; });
   leads.sort((a, b) => (a.criado_em < b.criado_em ? 1 : -1));
   return new Response(JSON.stringify({ leads, atualizado_em: new Date().toISOString() }), {
     headers: { "content-type": "application/json", "cache-control": "no-store" },
