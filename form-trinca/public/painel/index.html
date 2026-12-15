@@ -119,7 +119,6 @@ tr.det b{color:var(--text);font-weight:600;}
   <div class="grid">
     <div class="card"><h3>Experiência de interesse</h3><div class="hb" id="c-exp"></div></div>
     <div class="card"><h3>Faturamento anual</h3><div class="hb" id="c-fat"></div></div>
-    <div class="card"><h3>Principal objetivo</h3><div class="hb" id="c-obj"></div></div>
     <div class="card"><h3>O que mais trava</h3><div class="hb" id="c-trv"></div></div>
     <div class="card"><h3>Número de funcionários</h3><div class="hb" id="c-fun"></div></div>
     <div class="card"><h3>Origem <small>utm_source</small></h3><div class="hb" id="c-utm"></div></div>
@@ -200,7 +199,7 @@ function render(){
   const mx=Math.max(1,...ds.map(d=>byDay[dayKey(d)]||0));
   $('days').innerHTML=ds.map(d=>{const v=byDay[dayKey(d)]||0;return `<div class="d${v?'':' z'}" data-tip="${d.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'})}: ${v} perfil${v===1?'':'s'}"><i style="height:${v/mx*100}%"></i></div>`;}).join('');
   $('ax0').textContent=ds[0].toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}); $('ax1').textContent='hoje';
-  bars('c-exp',count('experiencia',EXP)); bars('c-fat',count('faturamento',FAT)); bars('c-obj',count('objetivo',OBJ));
+  bars('c-exp',count('experiencia',EXP)); bars('c-fat',count('faturamento',FAT));
   bars('c-trv',count('trava',TRV)); bars('c-fun',count('funcionarios',FUN));
   const utm=count('utm_source',[]).map(([k,v])=>[k==='—'?'Direto / sem UTM':k,v]); bars('c-utm',utm.length?utm:[['Sem dados',0]],true);
   // filtros
@@ -232,7 +231,6 @@ function table(){
       <td>${wa?`<a class="wa" href="${wa}?text=${msg}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(l.whatsapp)}</a>`:''}</td>
       <td class="hide-m">${l.instagram?`<a class="ig" href="${igLink(l.instagram)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(l.instagram)}</a>`:''}</td></tr>`;
     const det=open===l.id?`<tr class="det"><td colspan="8"><div class="det-g">
-      <div><b>Objetivo:</b> ${esc(l.objetivo)}</div>
       <div><b>O que trava:</b> ${esc(l.trava)}${l.trava_outro?' — '+esc(l.trava_outro):''}</div>
       <div><b>Faturamento:</b> ${esc(l.faturamento)} · <b>Funcionários:</b> ${esc(l.funcionarios)}</div>
       <div><b>Instagram:</b> ${esc(l.instagram)}</div>
@@ -244,7 +242,7 @@ function table(){
 $('rows').addEventListener('click',e=>{const tr=e.target.closest('tr.main'); if(!tr) return; open=open===tr.dataset.id?null:tr.dataset.id; table();});
 ['q','f-exp','f-fat'].forEach(id=>$(id).addEventListener('input',table));
 $('csv').onclick=()=>{
-  const cols=['criado_em','nome','empresa','segmento','experiencia','objetivo','trava','trava_outro','faturamento','funcionarios','instagram','whatsapp','email','utm_source','utm_medium','utm_campaign','utm_content','utm_term'];
+  const cols=['criado_em','nome','empresa','segmento','experiencia','trava','trava_outro','faturamento','funcionarios','instagram','whatsapp','email','utm_source','utm_medium','utm_campaign','utm_content','utm_term'];
   const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
   const csv='﻿'+cols.join(';')+'\n'+filtered().map(l=>cols.map(c=>q(c==='criado_em'?new Date(l[c]).toLocaleString('pt-BR'):l[c])).join(';')).join('\n');
   const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
