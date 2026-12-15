@@ -71,8 +71,8 @@ input:focus{border-bottom-color:var(--gold);}
 .done .check{width:72px;height:72px;border-radius:50%;background:var(--goldbg);border:1px solid var(--goldb);display:grid;place-items:center;margin:0 auto 24px;font-size:32px;color:var(--gold);}
 .hidden{display:none!important;}
 /* Imagem de fundo */
-.bgimg{position:fixed;inset:0;z-index:0;pointer-events:none;background:url(trinca-palco.jpg) 75% center/cover no-repeat;opacity:.09;transition:opacity .6s ease;}
-.bgimg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,12,16,.92) 0%,rgba(11,12,16,.55) 45%,rgba(11,12,16,.05) 75%);}
+.bgimg{position:fixed;top:0;bottom:0;right:0;left:36%;z-index:0;pointer-events:none;background:url(trinca-palco.jpg) 52% 30%/cover no-repeat;opacity:.09;transition:opacity .6s ease;}
+.bgimg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(11,12,16,.6) 14%,rgba(11,12,16,0) 34%),linear-gradient(0deg,rgba(11,12,16,.55) 0%,rgba(11,12,16,0) 30%);}
 body.hero .bgimg{opacity:1;}
 main{position:relative;z-index:1;}
 .nav{z-index:11;}
@@ -86,10 +86,10 @@ body.hero .done .lead{margin:0!important;}
   main{align-items:flex-start;padding-top:40px;}
   input[type=text],input[type=email],input[type=tel]{font-size:19px;}
   .enter{display:none;}
-  .bgimg{background-position:68% top;background-size:auto 62vh;background-color:var(--bg);}
-  .bgimg::after{background:linear-gradient(180deg,rgba(11,12,16,.15) 0%,rgba(11,12,16,.25) 35%,rgba(11,12,16,.95) 58%,var(--bg) 66%);}
+  .bgimg{left:0;background-position:52% 0;background-size:auto 50vh;background-color:var(--bg);}
+  .bgimg::after{background:linear-gradient(180deg,rgba(11,12,16,.15) 0%,rgba(11,12,16,.25) 35%,rgba(11,12,16,.95) 46%,var(--bg) 52%);}
   body.hero main{align-items:flex-end;padding-bottom:48px;}
-  body.hero .step[data-intro],body.hero .step[data-final]{padding-top:52vh;}
+  body.hero .step[data-intro],body.hero .step[data-final]{padding-top:40vh;}
 }
 </style>
 </head>
