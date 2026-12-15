@@ -111,7 +111,7 @@ footer{font-size:13px;color:var(--mute)}
 {
 const B={
   nf:{n:'Newfit',r:'Patrocinador oficial',sp:1,st:1,f:'Stand no evento'},
-  s1:{n:'Grupo S1',r:'Patrocinador oficial',sp:1,st:1,f:'Stand no evento'},
+  s1:{n:'Grupo S1',r:'Patrocinador oficial',sp:1,f:'Cenografia de todo o evento · sem stand'},
   pv:{n:'Pullman Vital',r:'Apoio · Grupo Bimbo',st:1,f:'Stand no evento · alimentação'},
   r10:{n:'Rap10',r:'Apoio · Grupo Bimbo',st:1,f:'Stand no evento · alimentação'},
   lq:{n:'Liquidz',r:'Apoio',st:1,f:'Stand e fornecimento de produtos'},
@@ -127,9 +127,10 @@ const I=[];
 for(const b of ['nf','s1']){
   I.push({id:b+'-vespera',b,ph:'v',t:`Stories anunciando ${B[b].n} como patrocinador oficial`,ch:'Stories'});
   I.push({id:b+'-treino',b,ph:'d',t:`Joel menciona ${B[b].n} durante o treino`,ch:'Treino',who:'Joel'});
-  I.push({id:b+'-noite-feed',b,ph:'d',t:'Evento à noite: mostrar o stand e informar patrocínio oficial',ch:'Feed'});
-  I.push({id:b+'-noite-stories',b,ph:'d',t:'Evento à noite: mostrar o stand e informar patrocínio oficial',ch:'Stories'});
-  I.push({id:b+'-pos-stand',b,ph:'p',t:'Mostrar o stand nos stories',ch:'Stories'});
+  const o=b==='s1'?'a cenografia feita pelo Grupo S1':'o stand';
+  I.push({id:b+'-noite-feed',b,ph:'d',t:`Evento à noite: mostrar ${o} e informar patrocínio oficial`,ch:'Feed'});
+  I.push({id:b+'-noite-stories',b,ph:'d',t:`Evento à noite: mostrar ${o} e informar patrocínio oficial`,ch:'Stories'});
+  I.push({id:b+'-pos-stand',b,ph:'p',t:`Mostrar ${o} nos stories`,ch:'Stories'});
 }
 for(const b of ['pv','r10','lq']) I.push({id:b+'-pos-stand',b,ph:'p',t:'Mostrar o stand nos stories',ch:'Stories'});
 I.push({id:'lq-credito',b:'lq',ph:'p',t:'Crédito pelo fornecimento de produtos',ch:'Stories'});
@@ -160,10 +161,10 @@ const DEF={
 Quem é / o que vende: a completar.
 Fala do Joel: "A Newfit é patrocinadora oficial do 75 Hard! Passa no stand deles hoje. Obrigado, Newfit, por acreditar nesse desafio com a gente!"
 Confirmar: produto para citar e se tem cupom ou condição no stand.`,
-  s1:`Patrocinador oficial, com stand.
-Quem é / o que faz: a completar.
-Fala do Joel: "O Grupo S1 também é patrocinador oficial do 75 Hard! Visita o stand. Valeu, Grupo S1, por estar junto com a gente!"
-Confirmar: o que o grupo faz e o que vai ter no stand.`,
+  s1:`Patrocinador oficial, sem stand. É a empresa que fez toda a cenografia do evento.
+Tom: tudo o que o público está vendo foi feito pelo Grupo S1.
+Fala do Joel: "Olha em volta: toda essa cenografia foi feita pelo Grupo S1, patrocinador oficial do 75 Hard! Valeu, Grupo S1, por transformar esse espaço e estar junto com a gente!"
+Confirmar: como o Grupo S1 quer ser apresentado (ex.: cenografia, eventos, estruturas) e se tem @ ou contato para citar.`,
   pv:`Marca de pães do Grupo Bimbo. A linha Vital tem pães com mais proteína, sem adição de açúcar.
 Tom: alimentação faz parte do treino.
 Fala do Joel: "Quem cuida da alimentação também é atleta. A Pullman está aqui com a linha Vital, pães com mais proteína e sem adição de açúcar. Passa no stand!"
