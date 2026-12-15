@@ -61,7 +61,7 @@ h1{font-size:26px;font-weight:700;margin:4px 0 2px;}
 <body>
 <div class="wrap">
   <div class="top">
-    <div><div class="brand">A Trinca 2027</div><h1>Atendimentos · Ana Fialho</h1><div class="sub">Perfis que escolheram CLAX Club · <span id="upd"></span></div></div>
+    <div><div class="brand">A Trinca 2027</div><h1>Atendimentos · Ana Fialho</h1><div class="sub">Perfis do CLAX Club com faturamento até R$ 20 mi · <span id="upd"></span></div></div>
     <button class="btn" id="refresh">↻ Atualizar</button>
   </div>
   <div class="tabs" id="tabs"></div>
@@ -85,7 +85,7 @@ async function load(){
   try{
     const r=await fetch('/api/leads',{cache:'no-store'}); if(!r.ok) throw 0;
     const j=await r.json();
-    LEADS=(j.leads||[]).filter(l=>l.experiencia==='CLAX Club');
+    LEADS=(j.leads||[]).filter(l=>l.experiencia==='CLAX Club'&&!['R$ 20 a 50 mi','Acima de R$ 50 mi'].includes(l.faturamento));
     $('upd').textContent='atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
     render();
   }catch(e){ $('upd').textContent='não foi possível atualizar agora'; }

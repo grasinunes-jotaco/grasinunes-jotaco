@@ -91,7 +91,7 @@ const ACIMA10=new Set(["R$ 10 a 20 mi","R$ 20 a 50 mi","Acima de R$ 50 mi"]);
 const GRUPOS=[
   {n:"Kathleen",d:"Até R$ 10 mi",f:l=>ABAIXO10.has(l.faturamento),p:"/kathleen/"},
   {n:"Grasi e Emily",d:"Acima de R$ 10 mi",f:l=>ACIMA10.has(l.faturamento),p:"/grasi-emily/"},
-  {n:"Ana e Larissa",d:"CLAX Club",f:l=>l.experiencia==='CLAX Club',p:"/ana/"},
+  {n:"Ana e Larissa",d:"CLAX Club até R$ 20 mi",f:l=>l.experiencia==='CLAX Club'&&!['R$ 20 a 50 mi','Acima de R$ 50 mi'].includes(l.faturamento),p:"/ana/"},
 ];
 let LEADS=[],fs="",fr="";
 const $=id=>document.getElementById(id);

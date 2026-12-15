@@ -186,8 +186,8 @@ const ABAIXO10=new Set(["Até R$ 1 mi","R$ 1 a 5 mi","R$ 5 a 10 mi"]);
 const RESP_ABAIXO10="Kathleen", RESP_ACIMA10="Grasi e Emily";
 const RESP_CLAX="Ana ou Lari";
 const respFat=l=>ABAIXO10.has(l.faturamento)?RESP_ABAIXO10:(isTop(l)?RESP_ACIMA10:"A definir");
-// Lista de quem atende: faixa de faturamento + Ana ou Lari para CLAX Club
-const resps=l=>{const r=[respFat(l)]; if(l.experiencia==="CLAX Club") r.push(RESP_CLAX); return r;};
+// Lista de quem atende: faixa de faturamento + Ana ou Lari para CLAX Club até R$ 20 mi (acima de 20 mi: só Grasi e Emily)
+const resps=l=>{const r=[respFat(l)]; if(l.experiencia==="CLAX Club"&&!["R$ 20 a 50 mi","Acima de R$ 50 mi"].includes(l.faturamento)) r.push(RESP_CLAX); return r;};
 const resp=l=>resps(l).join(" · ");
 let LEADS=[], open=null;
 const $=id=>document.getElementById(id);
