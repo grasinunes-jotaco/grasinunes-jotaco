@@ -88,7 +88,7 @@ tr.main.top:hover td{background:rgba(212,175,55,.12);}
 .chk:has(input:checked){border-color:var(--gold);color:var(--gold2);background:var(--goldbg);}
 .chk input{accent-color:#d4af37;}
 .now{display:inline-block;padding:2px 9px;border-radius:999px;background:rgba(52,211,153,.14);color:var(--green);font-size:12px;font-weight:700;white-space:nowrap;}
-.resp{display:inline-block;padding:2px 9px;border-radius:999px;border:1px solid var(--line2);font-size:12px;white-space:nowrap;}
+.resp{margin:0 4px 4px 0;display:inline-block;padding:2px 9px;border-radius:999px;border:1px solid var(--line2);font-size:12px;white-space:nowrap;}
 @media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr);}.grid{grid-template-columns:1fr;}.det-g{grid-template-columns:1fr;}.hide-m{display:none;}}
 </style>
 </head>
@@ -159,7 +159,11 @@ const isTop=l=>QUAL.has(l.faturamento);
 // Quem atende cada faixa de faturamento
 const ABAIXO10=new Set(["Até R$ 1 mi","R$ 1 a 5 mi","R$ 5 a 10 mi"]);
 const RESP_ABAIXO10="Kathleen", RESP_ACIMA10="Grasi e Emily";
-const resp=l=>ABAIXO10.has(l.faturamento)?RESP_ABAIXO10:(isTop(l)?RESP_ACIMA10:"A definir");
+const RESP_CLAX="Ana ou Lari";
+const respFat=l=>ABAIXO10.has(l.faturamento)?RESP_ABAIXO10:(isTop(l)?RESP_ACIMA10:"A definir");
+// Lista de quem atende: faixa de faturamento + Ana ou Lari para CLAX Club
+const resps=l=>{const r=[respFat(l)]; if(l.experiencia==="CLAX Club") r.push(RESP_CLAX); return r;};
+const resp=l=>resps(l).join(" · ");
 let LEADS=[], open=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -209,14 +213,14 @@ function render(){
   { const m=new Map(CONT.map(k=>[k,0])); LEADS.forEach(l=>{const q=quando(l); if(q) m.set(q,(m.get(q)||0)+1);}); bars('c-cont',[...m.entries()]); }
   const utm=count('utm_source',[]).map(([k,v])=>[k==='—'?'Direto / sem UTM':k,v]); bars('c-utm',utm.length?utm:[['Sem dados',0]],true);
   // filtros
-  fillSel('f-exp',EXP); fillSel('f-fat',FAT); fillSel('f-resp',[...new Set([RESP_ABAIXO10,RESP_ACIMA10,'A definir'])]);
+  fillSel('f-exp',EXP); fillSel('f-fat',FAT); fillSel('f-resp',[...new Set([RESP_ABAIXO10,RESP_ACIMA10,RESP_CLAX,'A definir'])]);
   table();
 }
 function fillSel(id,opts){const s=$(id); if(s.options.length>1) return; opts.forEach(o=>s.add(new Option(o,o)));}
 function filtered(){
   const t=$('q').value.trim().toLowerCase(), e=$('f-exp').value, f=$('f-fat').value;
   const top=$('f-top').checked, rp=$('f-resp').value;
-  return LEADS.filter(l=>(!top||isTop(l))&&(!rp||resp(l)===rp)&&(!e||l.experiencia===e)&&(!f||l.faturamento===f)&&(!t||[l.nome,l.empresa,l.segmento,l.email,l.instagram,l.whatsapp].join(' ').toLowerCase().includes(t)));
+  return LEADS.filter(l=>(!top||isTop(l))&&(!rp||resps(l).includes(rp))&&(!e||l.experiencia===e)&&(!f||l.faturamento===f)&&(!t||[l.nome,l.empresa,l.segmento,l.email,l.instagram,l.whatsapp].join(' ').toLowerCase().includes(t)));
 }
 function waLink(w){let d=String(w||'').replace(/\D/g,''); if(!d) return ''; if(d.length<=11) d='55'+d; return 'https://wa.me/'+d;}
 function igLink(h){h=String(h||'').replace(/^@/,''); return h?'https://instagram.com/'+encodeURIComponent(h):'';}
@@ -237,7 +241,7 @@ function table(){
       <td><span class="tag">${esc(l.experiencia)}</span></td>
       <td class="hide-m${top?' fat-top':''}">${esc(l.faturamento)}</td>
       <td class="hide-m">${esc(l.funcionarios)}</td>
-      <td>${resp(l)==='A definir'?'<span class="sub">A definir</span>':'<span class="resp">'+esc(resp(l))+'</span>'}</td>
+      <td>${resps(l).map(r=>r==='A definir'?'<span class="sub">A definir</span>':'<span class="resp">'+esc(r)+'</span>').join(' ')}</td>
       <td>${quando(l)==='Agora'?'<span class="now">Agora</span>':esc(quando(l)||'—')}</td>
       <td>${wa?`<a class="wa" href="${wa}?text=${msg}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(l.whatsapp)}</a>`:''}</td>
       <td class="hide-m">${l.instagram?`<a class="ig" href="${igLink(l.instagram)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(l.instagram)}</a>`:''}</td></tr>`;
