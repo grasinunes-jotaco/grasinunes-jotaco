@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0c10">
+<title>Painel — A Trinca 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0c10;--card:#14161c;--card2:#1b1e26;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.18);
+--text:#f4f4f5;--text2:#a1a1aa;--text3:#71717a;--gold:#d4af37;--gold2:#f0d27a;--goldbg:rgba(212,175,55,.12);--green:#34d399;--red:#f87171;}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;font-size:15px;line-height:1.45;}
+a{color:inherit;}
+.mono{font-family:'Space Mono',monospace;}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 20px 60px;}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px;}
+.brand{font-family:'Space Mono',monospace;letter-spacing:.16em;color:var(--gold);font-size:13px;text-transform:uppercase;}
+h1{font-size:26px;font-weight:700;letter-spacing:-.01em;margin-top:4px;}
+.hdr-r{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.upd{color:var(--text3);font-size:12px;font-family:'Space Mono',monospace;}
+.btn{appearance:none;border:1px solid var(--line2);background:var(--card);color:var(--text);font:inherit;font-size:13px;font-weight:600;padding:8px 14px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;}
+.btn:hover{background:var(--card2);}
+.btn.gold{background:var(--gold);color:#0b0c10;border-color:var(--gold);}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;}
+.kpi .l{color:var(--text2);font-size:13px;}
+.kpi .v{font-size:36px;font-weight:700;letter-spacing:-.02em;margin-top:4px;font-variant-numeric:tabular-nums;}
+.kpi .s{color:var(--text3);font-size:12px;margin-top:2px;}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:12px;}
+.card h3{font-size:14px;font-weight:600;margin-bottom:14px;color:var(--text);}
+.card h3 small{color:var(--text3);font-weight:400;margin-left:6px;}
+.hb{display:flex;flex-direction:column;gap:9px;}
+.hb-row{display:grid;grid-template-columns:minmax(110px,40%) 1fr 64px;align-items:center;gap:10px;font-size:13px;cursor:default;}
+.hb-row .n{color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.hb-row .t{height:10px;background:rgba(255,255,255,.04);border-radius:4px;overflow:hidden;}
+.hb-row .t i{display:block;height:100%;background:var(--gold);border-radius:0 4px 4px 0;min-width:2px;transition:width .4s;}
+.hb-row .c{text-align:right;font-variant-numeric:tabular-nums;color:var(--text);}
+.hb-row .c span{color:var(--text3);margin-left:4px;font-size:11px;}
+.hb-row:hover .n{color:var(--text);}
+.hb-row:hover .t i{background:var(--gold2);}
+.days{position:relative;height:170px;display:flex;align-items:flex-end;gap:3px;padding-top:18px;border-bottom:1px solid var(--line2);}
+.days .d{flex:1;height:100%;display:flex;align-items:flex-end;position:relative;cursor:default;}
+.days .d i{display:block;width:100%;background:var(--gold);border-radius:4px 4px 0 0;min-height:0;}
+.days .d:hover i{background:var(--gold2);}
+.days .d.z i{background:transparent;}
+.axis{display:flex;justify-content:space-between;color:var(--text3);font-size:11px;margin-top:6px;font-family:'Space Mono',monospace;}
+.tip{position:fixed;pointer-events:none;background:#000;border:1px solid var(--line2);color:var(--text);font-size:12px;padding:6px 9px;border-radius:6px;z-index:50;display:none;white-space:nowrap;}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center;}
+.tools input,.tools select{background:var(--card2);border:1px solid var(--line2);color:var(--text);font:inherit;font-size:13px;padding:8px 12px;border-radius:8px;outline:none;}
+.tools input{flex:1;min-width:200px;}
+.tools input:focus,.tools select:focus{border-color:var(--gold);}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;}
+.tbl th{text-align:left;color:var(--text3);font-weight:500;font-size:12px;padding:8px 10px;border-bottom:1px solid var(--line2);white-space:nowrap;}
+.tbl td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top;}
+.tbl tr.main{cursor:pointer;}
+.tbl tr.main:hover td{background:rgba(255,255,255,.02);}
+.tbl .sub{color:var(--text3);font-size:12px;}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--goldbg);color:var(--gold2);font-size:12px;white-space:nowrap;}
+.wa{color:var(--green);text-decoration:none;white-space:nowrap;font-weight:600;}
+.wa:hover{text-decoration:underline;}
+.ig{color:var(--text2);text-decoration:none;}
+.ig:hover{color:var(--text);text-decoration:underline;}
+tr.det td{background:var(--card2);color:var(--text2);font-size:13px;}
+tr.det b{color:var(--text);font-weight:600;}
+.det-g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 24px;}
+.scroll{overflow-x:auto;}
+.empty{color:var(--text3);text-align:center;padding:40px 10px;}
+/* login */
+.login{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(900px 500px at 70% -10%,rgba(212,175,55,.12),transparent 60%);}
+.login .card{width:100%;max-width:380px;padding:28px;}
+.login h1{margin:6px 0 18px;}
+.login input{width:100%;background:var(--card2);border:1px solid var(--line2);color:var(--text);font:inherit;font-size:16px;padding:12px 14px;border-radius:10px;outline:none;margin-bottom:12px;}
+.login input:focus{border-color:var(--gold);}
+.login .btn{width:100%;justify-content:center;padding:12px;font-size:15px;}
+.err{color:var(--red);font-size:13px;min-height:18px;margin-top:8px;}
+.hidden{display:none!important;}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr);}.grid{grid-template-columns:1fr;}.det-g{grid-template-columns:1fr;}.hide-m{display:none;}}
+</style>
+</head>
+<body>
+
+<div class="login" id="login">
+  <form class="card" id="lf">
+    <div class="brand">A Trinca 2027</div>
+    <h1>Painel de perfis</h1>
+    <input type="password" id="pw" placeholder="Senha do painel" autocomplete="current-password" autofocus>
+    <button class="btn gold" type="submit">Entrar</button>
+    <div class="err" id="lerr"></div>
+  </form>
+</div>
+
+<div class="wrap hidden" id="app">
+  <header>
+    <div><div class="brand">A Trinca 2027</div><h1>Painel de perfis</h1></div>
+    <div class="hdr-r">
+      <span class="upd" id="upd"></span>
+      <button class="btn" id="refresh">↻ Atualizar</button>
+      <button class="btn" id="csv">⬇ Baixar planilha</button>
+      <a class="btn" href="/" target="_blank">Ver formulário</a>
+      <button class="btn" id="out">Sair</button>
+    </div>
+  </header>
+
+  <div class="kpis">
+    <div class="card kpi"><div class="l">Perfis recebidos</div><div class="v" id="k-total">–</div><div class="s">desde o início</div></div>
+    <div class="card kpi"><div class="l">Hoje</div><div class="v" id="k-hoje">–</div><div class="s" id="k-ontem"></div></div>
+    <div class="card kpi"><div class="l">Últimos 7 dias</div><div class="v" id="k-7">–</div><div class="s" id="k-7p"></div></div>
+    <div class="card kpi"><div class="l">Faturamento acima de R$ 5 mi</div><div class="v" id="k-q">–</div><div class="s" id="k-qp"></div></div>
+  </div>
+
+  <div class="card" style="margin-bottom:12px">
+    <h3>Perfis por dia <small>últimos 30 dias</small></h3>
+    <div class="days" id="days"></div>
+    <div class="axis"><span id="ax0"></span><span id="ax1"></span></div>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h3>Experiência de interesse</h3><div class="hb" id="c-exp"></div></div>
+    <div class="card"><h3>Faturamento anual</h3><div class="hb" id="c-fat"></div></div>
+    <div class="card"><h3>Principal objetivo</h3><div class="hb" id="c-obj"></div></div>
+    <div class="card"><h3>O que mais trava</h3><div class="hb" id="c-trv"></div></div>
+    <div class="card"><h3>Número de funcionários</h3><div class="hb" id="c-fun"></div></div>
+    <div class="card"><h3>Origem <small>utm_source</small></h3><div class="hb" id="c-utm"></div></div>
+  </div>
+
+  <div class="card">
+    <h3>Contatos <small id="cnt"></small></h3>
+    <div class="tools">
+      <input type="search" id="q" placeholder="Buscar por nome, empresa, segmento, e-mail, @…">
+      <select id="f-exp"><option value="">Todas as experiências</option></select>
+      <select id="f-fat"><option value="">Todo faturamento</option></select>
+    </div>
+    <div class="scroll">
+      <table class="tbl">
+        <thead><tr><th>Data</th><th>Nome</th><th>Empresa</th><th>Experiência</th><th class="hide-m">Faturamento</th><th class="hide-m">Funcion.</th><th>WhatsApp</th><th class="hide-m">Instagram</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<div class="tip" id="tip"></div>
+
+<script>
+const EXP=["A Trinca Experience","CLAX Club","No Palco com a Trinca","Podcast Triplo com Plateia","Quero conhecer todas"];
+const FAT=["Até R$ 1 mi","R$ 1 a 5 mi","R$ 5 a 20 mi","R$ 20 a 50 mi","Acima de R$ 50 mi"];
+const FUN=["Até 10","11 a 50","51 a 200","Acima de 200"];
+const OBJ=["Crescer o faturamento","Fazer networking e negócios","Desenvolver liderança e gestão","Ganhar visibilidade para a marca","Viver uma experiência com Joel, Caio e Flávio"];
+const TRV=["A operação depende muito de mim","Time sem autonomia","Vendas abaixo do potencial","Pouca visibilidade da marca","Falta de pessoas do mesmo nível para trocar ideias","Outro"];
+const QUAL=new Set(["R$ 5 a 20 mi","R$ 20 a 50 mi","Acima de R$ 50 mi"]);
+let LEADS=[], open=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dayKey=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');};
+const fmtDT=d=>new Date(d).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+
+async function load(){
+  const pw=localStorage.getItem('trinca_pw');
+  if(!pw){showLogin();return;}
+  try{
+    const r=await fetch('/api/leads',{headers:{'x-painel-senha':pw},cache:'no-store'});
+    if(r.status===401){localStorage.removeItem('trinca_pw');showLogin('Senha incorreta.');return;}
+    if(!r.ok) throw new Error(r.status);
+    const j=await r.json(); LEADS=j.leads||[];
+    $('login').classList.add('hidden'); $('app').classList.remove('hidden');
+    $('upd').textContent='Atualizado às '+new Date(j.atualizado_em).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+    render();
+  }catch(e){ $('upd').textContent='Não foi possível atualizar agora.'; }
+}
+function showLogin(msg){ $('app').classList.add('hidden'); $('login').classList.remove('hidden'); $('lerr').textContent=msg||''; $('pw').focus(); }
+$('lf').onsubmit=e=>{e.preventDefault(); const v=$('pw').value.trim(); if(!v) return; localStorage.setItem('trinca_pw',v); load();};
+$('out').onclick=()=>{localStorage.removeItem('trinca_pw'); $('pw').value=''; showLogin();};
+$('refresh').onclick=load;
+
+function count(field,order){
+  const m=new Map(order.map(k=>[k,0]));
+  LEADS.forEach(l=>{const v=l[field]||'—'; m.set(v,(m.get(v)||0)+1);});
+  return [...m.entries()];
+}
+function bars(el,entries,sort){
+  const total=LEADS.length, max=Math.max(1,...entries.map(e=>e[1]));
+  if(sort) entries=entries.sort((a,b)=>b[1]-a[1]);
+  $(el).innerHTML=entries.map(([k,v])=>`<div class="hb-row" data-tip="${esc(k)}: ${v} (${pct(v,total)}%)"><span class="n" title="${esc(k)}">${esc(k)}</span><span class="t"><i style="width:${v/max*100}%"></i></span><span class="c">${v}<span>${pct(v,total)}%</span></span></div>`).join('');
+}
+function render(){
+  const total=LEADS.length, now=new Date(), today=dayKey(now);
+  const y=new Date(now); y.setDate(y.getDate()-1);
+  const byDay={}; LEADS.forEach(l=>{const k=dayKey(l.criado_em); byDay[k]=(byDay[k]||0)+1;});
+  const last=n=>{let s=0;for(let i=0;i<n;i++){const d=new Date(now);d.setDate(d.getDate()-i);s+=byDay[dayKey(d)]||0;}return s;};
+  const prev7=(()=>{let s=0;for(let i=7;i<14;i++){const d=new Date(now);d.setDate(d.getDate()-i);s+=byDay[dayKey(d)]||0;}return s;})();
+  const q=LEADS.filter(l=>QUAL.has(l.faturamento)).length;
+  $('k-total').textContent=total; $('k-hoje').textContent=byDay[today]||0;
+  $('k-ontem').textContent=`ontem: ${byDay[dayKey(y)]||0}`;
+  $('k-7').textContent=last(7); $('k-7p').textContent=`7 dias anteriores: ${prev7}`;
+  $('k-q').textContent=q; $('k-qp').textContent=`${pct(q,total)}% dos perfis`;
+  // por dia
+  const ds=[]; for(let i=29;i>=0;i--){const d=new Date(now);d.setDate(d.getDate()-i);ds.push(d);}
+  const mx=Math.max(1,...ds.map(d=>byDay[dayKey(d)]||0));
+  $('days').innerHTML=ds.map(d=>{const v=byDay[dayKey(d)]||0;return `<div class="d${v?'':' z'}" data-tip="${d.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'})}: ${v} perfil${v===1?'':'s'}"><i style="height:${v/mx*100}%"></i></div>`;}).join('');
+  $('ax0').textContent=ds[0].toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}); $('ax1').textContent='hoje';
+  bars('c-exp',count('experiencia',EXP)); bars('c-fat',count('faturamento',FAT)); bars('c-obj',count('objetivo',OBJ));
+  bars('c-trv',count('trava',TRV)); bars('c-fun',count('funcionarios',FUN));
+  const utm=count('utm_source',[]).map(([k,v])=>[k==='—'?'Direto / sem UTM':k,v]); bars('c-utm',utm.length?utm:[['Sem dados',0]],true);
+  // filtros
+  fillSel('f-exp',EXP); fillSel('f-fat',FAT);
+  table();
+}
+function fillSel(id,opts){const s=$(id); if(s.options.length>1) return; opts.forEach(o=>s.add(new Option(o,o)));}
+function filtered(){
+  const t=$('q').value.trim().toLowerCase(), e=$('f-exp').value, f=$('f-fat').value;
+  return LEADS.filter(l=>(!e||l.experiencia===e)&&(!f||l.faturamento===f)&&(!t||[l.nome,l.empresa,l.segmento,l.email,l.instagram,l.whatsapp].join(' ').toLowerCase().includes(t)));
+}
+function waLink(w){let d=String(w||'').replace(/\D/g,''); if(!d) return ''; if(d.length<=11) d='55'+d; return 'https://wa.me/'+d;}
+function igLink(h){h=String(h||'').replace(/^@/,''); return h?'https://instagram.com/'+encodeURIComponent(h):'';}
+function table(){
+  const rows=filtered();
+  $('cnt').textContent=`${rows.length} de ${LEADS.length}`;
+  if(!rows.length){$('rows').innerHTML=`<tr><td colspan="8" class="empty">${LEADS.length?'Nenhum contato com esses filtros.':'Ainda não chegou nenhum perfil. Assim que alguém responder o formulário, aparece aqui.'}</td></tr>`;return;}
+  $('rows').innerHTML=rows.map(l=>{
+    const first=(l.nome||'').split(' ')[0];
+    const msg=encodeURIComponent(`Olá, ${first}! Aqui é do time da Trinca. Recebemos o seu perfil e queria conversar com você sobre a experiência ${l.experiencia||''}.`);
+    const wa=waLink(l.whatsapp);
+    const main=`<tr class="main" data-id="${esc(l.id)}">
+      <td class="mono sub">${fmtDT(l.criado_em)}</td>
+      <td><b>${esc(l.nome)}</b><div class="sub">${esc(l.email)}</div></td>
+      <td>${esc(l.empresa)}<div class="sub">${esc(l.segmento)}</div></td>
+      <td><span class="tag">${esc(l.experiencia)}</span></td>
+      <td class="hide-m">${esc(l.faturamento)}</td>
+      <td class="hide-m">${esc(l.funcionarios)}</td>
+      <td>${wa?`<a class="wa" href="${wa}?text=${msg}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(l.whatsapp)}</a>`:''}</td>
+      <td class="hide-m">${l.instagram?`<a class="ig" href="${igLink(l.instagram)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(l.instagram)}</a>`:''}</td></tr>`;
+    const det=open===l.id?`<tr class="det"><td colspan="8"><div class="det-g">
+      <div><b>Objetivo:</b> ${esc(l.objetivo)}</div>
+      <div><b>O que trava:</b> ${esc(l.trava)}${l.trava_outro?' — '+esc(l.trava_outro):''}</div>
+      <div><b>Faturamento:</b> ${esc(l.faturamento)} · <b>Funcionários:</b> ${esc(l.funcionarios)}</div>
+      <div><b>Instagram:</b> ${esc(l.instagram)}</div>
+      <div><b>Origem:</b> ${esc([l.utm_source,l.utm_medium,l.utm_campaign,l.utm_content].filter(Boolean).join(' / ')||'direto')}</div>
+      <div><b>Enviado:</b> ${new Date(l.criado_em).toLocaleString('pt-BR')}</div></div></td></tr>`:'';
+    return main+det;
+  }).join('');
+}
+$('rows').addEventListener('click',e=>{const tr=e.target.closest('tr.main'); if(!tr) return; open=open===tr.dataset.id?null:tr.dataset.id; table();});
+['q','f-exp','f-fat'].forEach(id=>$(id).addEventListener('input',table));
+$('csv').onclick=()=>{
+  const cols=['criado_em','nome','empresa','segmento','experiencia','objetivo','trava','trava_outro','faturamento','funcionarios','instagram','whatsapp','email','utm_source','utm_medium','utm_campaign','utm_content','utm_term'];
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const csv='﻿'+cols.join(';')+'\n'+filtered().map(l=>cols.map(c=>q(c==='criado_em'?new Date(l[c]).toLocaleString('pt-BR'):l[c])).join(';')).join('\n');
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  a.download=`trinca-2027-perfis-${dayKey(new Date())}.csv`; a.click();
+};
+// tooltip
+const tip=$('tip');
+document.addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]'); if(!t){tip.style.display='none';return;}
+  tip.textContent=t.dataset.tip; tip.style.display='block';
+  const x=Math.min(e.clientX+12,innerWidth-tip.offsetWidth-8); tip.style.left=x+'px'; tip.style.top=(e.clientY-34)+'px';});
+load(); setInterval(()=>{ if(!document.hidden && localStorage.getItem('trinca_pw')) load(); },60000);
+</script>
+</body>
+</html>

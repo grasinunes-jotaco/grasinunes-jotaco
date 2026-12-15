@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0b0c10">
 <title>A Trinca 2027 — Descubra sua experiência</title>
+<link rel="preload" as="image" href="trinca-palco.jpg">
+<meta property="og:image" content="trinca-palco.jpg">
 <meta name="description" content="Descubra qual experiência da Trinca é para você. Leva 2 minutos.">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -65,24 +67,32 @@ input:focus{border-bottom-color:var(--gold);}
 .done{text-align:center;}
 .done .check{width:72px;height:72px;border-radius:50%;background:var(--goldbg);border:1px solid var(--goldb);display:grid;place-items:center;margin:0 auto 24px;font-size:32px;color:var(--gold);}
 .hidden{display:none!important;}
+/* Imagem de fundo */
+.bgimg{position:fixed;inset:0;z-index:0;pointer-events:none;background:url(trinca-palco.jpg) 75% center/cover no-repeat;opacity:.09;transition:opacity .6s ease;}
+.bgimg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,12,16,.92) 0%,rgba(11,12,16,.55) 45%,rgba(11,12,16,.05) 75%);}
+body.hero .bgimg{opacity:1;}
+main{position:relative;z-index:1;}
+.nav{z-index:11;}
+body.hero main{justify-content:flex-start;}
+body.hero form{max-width:1100px;}
+body.hero .step[data-intro],body.hero .step[data-final]{max-width:560px;text-align:left;}
+body.hero .done .check{margin:0 0 24px;}
+body.hero .done .lead{margin:0!important;}
 @media (max-width:560px){
   body{font-size:16px;}
   main{align-items:flex-start;padding-top:40px;}
   input[type=text],input[type=email],input[type=tel]{font-size:19px;}
   .enter{display:none;}
+  .bgimg{background-position:68% top;background-size:auto 62vh;background-color:var(--bg);}
+  .bgimg::after{background:linear-gradient(180deg,rgba(11,12,16,.15) 0%,rgba(11,12,16,.25) 35%,rgba(11,12,16,.95) 58%,var(--bg) 66%);}
+  body.hero main{align-items:flex-end;padding-bottom:48px;}
+  body.hero .step[data-intro],body.hero .step[data-final]{padding-top:52vh;}
 }
 </style>
 </head>
-<body>
+<body class="hero">
+<div class="bgimg" aria-hidden="true"></div>
 
-<!-- Formulário estático para o Netlify Forms detectar os campos no deploy -->
-<form name="trinca-captacao" netlify netlify-honeypot="bot-field" hidden>
-  <input name="nome"><input name="objetivo"><input name="trava"><input name="trava_outro">
-  <input name="experiencia"><input name="empresa"><input name="segmento"><input name="faturamento">
-  <input name="funcionarios"><input name="instagram"><input name="whatsapp"><input name="email">
-  <input name="utm_source"><input name="utm_medium"><input name="utm_campaign"><input name="utm_content"><input name="utm_term">
-  <input name="pagina"><input name="enviado_em">
-</form>
 
 <div class="top">
   <div class="brand"><span>A Trinca 2027</span><small id="count"></small></div>
@@ -266,6 +276,7 @@ input:focus{border-bottom-color:var(--gold);}
     i = Math.max(0, Math.min(n, steps.length-1));
     const s = steps[i];
     s.classList.add('on');
+    document.body.classList.toggle('hero', i===0 || s.hasAttribute('data-final'));
     const q = (i>0 && i<=total) ? i : (i>total ? total : 0);
     document.getElementById('bar').style.width = (q/total*100)+'%';
     document.getElementById('count').textContent = (i>0 && i<=total) ? `${i} / ${total}` : '';
