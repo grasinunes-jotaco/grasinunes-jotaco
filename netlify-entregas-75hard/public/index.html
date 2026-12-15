@@ -155,13 +155,39 @@ function draw(){
     </article>`).join('')}</div></section>`).join('');
 }
 
+const DEF={
+  nf:`Patrocinador oficial, com stand.
+Quem é / o que vende: a completar.
+Fala do Joel: "A Newfit é patrocinadora oficial do 75 Hard! Passa no stand deles hoje. Obrigado, Newfit, por acreditar nesse desafio com a gente!"
+Confirmar: produto para citar e se tem cupom ou condição no stand.`,
+  s1:`Patrocinador oficial, com stand.
+Quem é / o que faz: a completar.
+Fala do Joel: "O Grupo S1 também é patrocinador oficial do 75 Hard! Visita o stand. Valeu, Grupo S1, por estar junto com a gente!"
+Confirmar: o que o grupo faz e o que vai ter no stand.`,
+  pv:`Marca de pães do Grupo Bimbo. A linha Vital tem pães com mais proteína, sem adição de açúcar.
+Tom: alimentação faz parte do treino.
+Fala do Joel: "Quem cuida da alimentação também é atleta. A Pullman está aqui com a linha Vital, pães com mais proteína e sem adição de açúcar. Passa no stand!"
+Confirmar: qual produto da linha Vital está no evento.`,
+  r10:`Pão folha (wrap) do Grupo Bimbo, prático para lanches e refeições rápidas.
+Tom: praticidade na rotina.
+Fala do Joel: "E o Rap10, o pão folha que cabe em qualquer rotina, do pré-treino ao lanche rápido. Tem stand deles aqui também, vai lá provar!"`,
+  lq:`Marca brasileira de hidratação: eletrólitos zero açúcar, em sachês, para o treino e para o dia a dia. Forneceu produtos e tem stand.
+Tom: hidratação é regra do desafio.
+Fala do Joel: "Hidratação é a regra número um do 75 Hard, e quem cuida disso hoje é a Liquidz, com eletrólitos zero açúcar para repor o que a gente perde no treino. Passa no stand!"
+Confirmar: sabor ou produto que querem destacar.`,
+  mi:`Água mineral. Forneceu a água do evento; sem stand.
+Fala do Joel: "A água de hoje é Minalba! Obrigado, Minalba, por manter todo mundo hidratado."`,
+  tb:`Energético lançado em dezembro pela The Best (rede de açaí): cafeína natural, sem taurina e sem adição de açúcar. Forneceu os energéticos; sem stand.
+Fala do Joel: "E a energia extra vem do energético da The Best, com cafeína natural, sem taurina e sem adição de açúcar. Obrigado, The Best!"
+Confirmar: sabores no evento (as matérias citam Pitaya e Mate com Limão).`
+};
 let BR={};
 async function send(kind,id,value){const r=await fetch('/api/state',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({kind,id,value})});if(!r.ok)throw 0}
 function drawBriefs(){
   document.getElementById('briefs').innerHTML=Object.entries(B).map(([k,b])=>`<div${b.sp?' class="sp"':''}><b>${b.n}</b><span class="tag${b.st?'':' no'}">${b.st?'Com stand':'Sem stand'}</span><p>${b.r} · ${b.f}</p>
     <label for="b-${k}">Briefing</label><textarea id="b-${k}" data-b="${k}" placeholder="Quem é a empresa, o que vende, tom de voz, o que falar e o que evitar"></textarea></div>`).join('');
 }
-function paintBriefs(){for(const k in B){const t=document.getElementById('b-'+k);if(document.activeElement!==t)t.value=(BR[k]&&BR[k].t)||''}}
+function paintBriefs(){for(const k in B){const t=document.getElementById('b-'+k);if(document.activeElement!==t)t.value=(BR[k]&&BR[k].t)||DEF[k]||''}}
 async function putBrief(k,t){
   BR[k]={t,at:Date.now()};
   if(db){try{await send('briefings',k,BR[k]);sync('Salvo para toda a equipe')}catch(e){sync('Não foi possível salvar — tente de novo')}}
