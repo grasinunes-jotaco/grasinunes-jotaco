@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Entregas patrocinadores 75 Hard</title>
-<meta name="claude:search" content="Checklist de entregas para patrocinadores e apoiadores de um evento 75 Hard: posts de véspera, menções no treino, stand no evento à noite em feed e stories, e stories de stands e créditos de fornecimento no pós-evento. Cada marca tem um briefing editável. A equipe marca cada entrega como feita ou não se aplica e cola o link do post. Visual preto, aço e vermelho, com placar de progresso por marca. Também chamado de controle de contrapartidas ou checklist de patrocínio.">
+<meta name="claude:search" content="Checklist de entregas para patrocinadores e apoiadores de um evento 75 Hard: posts de véspera, menções no treino, stand no evento à noite em feed e stories, e stories de stands e créditos de fornecimento no pós-evento. Cada marca tem um briefing editável. A equipe marca cada entrega como feita ou não se aplica e cola o link do post. Visual preto, aço e vermelho, com placar de progresso que separa os patrocinadores em destaque das marcas de apoio. Também chamado de controle de contrapartidas ou checklist de patrocínio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -28,7 +28,16 @@ h1{font-size:clamp(32px,5vw,52px)}
 .strip b{font-family:"Inter Tight",sans-serif;font-weight:600;font-size:15px}
 .strip i{font-style:normal;color:#aeb6bd;font-size:13px;display:block;line-height:1.2}
 .bar{height:12px;background:#2f353b}.bar span{display:block;height:100%;background:#fff;transition:width .3s}
+.strip.sp{padding:16px 14px;border-left:6px solid var(--red)}
+.strip.sp b{font-size:20px}
+.strip.sp .bar{height:16px}
 .strip.sp .bar span{background:var(--red)}
+.gh{font:600 13px Inter,sans-serif;color:#aeb6bd;margin:6px 0 -2px}
+.gh:first-child{margin-top:0}
+.row.sp .brand{color:var(--red)}
+.row.sp .brand{font-size:17px}
+.apoio .sp{border-top:6px solid var(--red)}
+.apoio .sp b{font-size:28px}
 .strip em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
 .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:20px}
 .tools button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
@@ -101,13 +110,13 @@ footer{font-size:13px;color:var(--mute)}
 <script>
 {
 const B={
-  nf:{n:'Newfit',r:'Patrocinador principal',sp:1,st:1,f:'Stand no evento'},
-  s1:{n:'Grupo S1',r:'Patrocinador principal',sp:1,st:1,f:'Stand no evento'},
-  pv:{n:'Pullman Vital',r:'Grupo Bimbo',st:1,f:'Stand no evento · alimentação'},
-  r10:{n:'Rap10',r:'Grupo Bimbo',st:1,f:'Stand no evento · alimentação'},
-  lq:{n:'Liquidz',r:'Apoiador',st:1,f:'Stand e fornecimento de produtos'},
-  mi:{n:'Minalba',r:'Apoiador',f:'Fornecimento de água · sem stand'},
-  tb:{n:'The Best',r:'Apoiador',f:'Fornecimento de energéticos · sem stand'}
+  nf:{n:'Newfit',r:'Patrocinador oficial',sp:1,st:1,f:'Stand no evento'},
+  s1:{n:'Grupo S1',r:'Patrocinador oficial',sp:1,st:1,f:'Stand no evento'},
+  pv:{n:'Pullman Vital',r:'Apoio · Grupo Bimbo',st:1,f:'Stand no evento · alimentação'},
+  r10:{n:'Rap10',r:'Apoio · Grupo Bimbo',st:1,f:'Stand no evento · alimentação'},
+  lq:{n:'Liquidz',r:'Apoio',st:1,f:'Stand e fornecimento de produtos'},
+  mi:{n:'Minalba',r:'Apoio',f:'Fornecimento de água · sem stand'},
+  tb:{n:'The Best',r:'Apoio',f:'Fornecimento de energéticos · sem stand'}
 };
 const P=[
   {k:'v',t:'Véspera',d:'Terça 15/12',due:'2026-12-15'},
@@ -148,7 +157,7 @@ function draw(){
 
 let BR={};
 function drawBriefs(){
-  document.getElementById('briefs').innerHTML=Object.entries(B).map(([k,b])=>`<div><b>${b.n}</b><span class="tag${b.st?'':' no'}">${b.st?'Com stand':'Sem stand'}</span><p>${b.r} · ${b.f}</p>
+  document.getElementById('briefs').innerHTML=Object.entries(B).map(([k,b])=>`<div${b.sp?' class="sp"':''}><b>${b.n}</b><span class="tag${b.st?'':' no'}">${b.st?'Com stand':'Sem stand'}</span><p>${b.r} · ${b.f}</p>
     <label for="b-${k}">Briefing</label><textarea id="b-${k}" data-b="${k}" placeholder="Quem é a empresa, o que vende, tom de voz, o que falar e o que evitar"></textarea></div>`).join('');
 }
 function paintBriefs(){for(const k in B){const t=document.getElementById('b-'+k);if(document.activeElement!==t)t.value=(BR[k]&&BR[k].t)||''}}
@@ -164,7 +173,7 @@ function paint(){
     const s=S[i.id]||{};const st=s.s||'';
     const row=document.getElementById('r-'+i.id);
     const due=P.find(p=>p.k===i.ph).due;
-    row.className='row'+(st==='feito'?' done':st==='na'?' na':(today>due?' late':''));
+    row.className='row'+(B[i.b].sp?' sp':'')+(st==='feito'?' done':st==='na'?' na':(today>due?' late':''));
     row.hidden=filt==='open'&&st!=='';
     row.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===st)));
     const inp=row.querySelector('input');
@@ -178,8 +187,10 @@ function paint(){
   const pc=tot?Math.round(done/tot*100):0;
   document.getElementById('pct').textContent=pc+'%';
   document.getElementById('cnt').textContent=`${done} de ${tot} entregas feitas`;
-  document.getElementById('strips').innerHTML=Object.entries(B).map(([k,b])=>{const p=per[k];const w=p.t?p.d/p.t*100:0;
-    return `<div class="strip${b.sp?' sp':''}"><div><b>${b.n}</b><i>${b.r}</i></div><div class="bar"><span style="width:${w}%"></span></div><em>${p.d}/${p.t}</em></div>`}).join('');
+  const st=([k,b])=>{const p=per[k];const w=p.t?p.d/p.t*100:0;
+    return `<div class="strip${b.sp?' sp':''}"><div><b>${b.n}</b><i>${b.r}</i></div><div class="bar"><span style="width:${w}%"></span></div><em>${p.d}/${p.t}</em></div>`};
+  const E=Object.entries(B);
+  document.getElementById('strips').innerHTML='<h3 class="gh">Patrocinadores em destaque</h3>'+E.filter(e=>e[1].sp).map(st).join('')+'<h3 class="gh">Apoio</h3>'+E.filter(e=>!e[1].sp).map(st).join('');
 }
 
 function local(){try{S=JSON.parse(localStorage.getItem(LK))||{}}catch(e){S={}}}
