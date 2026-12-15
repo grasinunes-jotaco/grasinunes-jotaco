@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entregas patrocinadores 75 Hard</title>
+<meta name="claude:search" content="Checklist de entregas para patrocinadores e apoiadores de um evento 75 Hard: posts de véspera, menções no treino, stand no evento à noite em feed e stories, e stories de stands e créditos de fornecimento no pós-evento. Cada marca tem um briefing editável. A equipe marca cada entrega como feita ou não se aplica e cola o link do post. Visual preto, aço e vermelho, com placar de progresso por marca. Também chamado de controle de contrapartidas ou checklist de patrocínio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#fff,#1f2327);--ink:light-dark(#0b0c0d,#eef1f3);--mute:light-dark(#4d565e,#9aa4ad);--line:light-dark(#b9c1c8,#2f353b);--red:#e8251a;--ok:light-dark(#0b0c0d,#eef1f3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:800;line-height:1.05;margin:0}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:#0b0c0d;color:#fff;padding-bottom:clamp(28px,4vw,48px)}
+header p{margin:6px 0 0;color:#aeb6bd}
+h1{font-size:clamp(32px,5vw,52px)}
+.top{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);margin-top:28px;align-items:stretch}
+.read{background:var(--red);color:#fff;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.read .big{font-size:clamp(72px,12vw,140px);letter-spacing:-.03em}
+.read small{font-size:16px;display:block}
+.strips{display:grid;gap:10px;align-content:start}
+.strip{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.5em;gap:12px;align-items:center;background:#1a1d20;padding:10px 14px}
+.strip b{font-family:"Inter Tight",sans-serif;font-weight:600;font-size:15px}
+.strip i{font-style:normal;color:#aeb6bd;font-size:13px;display:block;line-height:1.2}
+.bar{height:12px;background:#2f353b}.bar span{display:block;height:100%;background:#fff;transition:width .3s}
+.strip.sp .bar span{background:var(--red)}
+.strip em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:20px}
+.tools button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.tools button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#sync{margin-left:auto;font-size:13px;color:var(--mute)}
+.phase{margin-top:28px}
+.phase h2{font-size:clamp(24px,3vw,32px);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.phase h2 span{font:500 15px Inter,sans-serif;color:var(--mute)}
+.list{margin-top:12px;display:grid;gap:8px}
+.row{background:var(--panel);display:grid;grid-template-columns:9.5em minmax(0,1fr) auto;gap:8px 18px;padding:14px 16px;align-items:center;border-left:6px solid var(--line)}
+.row.done{border-left-color:var(--ink)}
+.row.na{opacity:.55}
+.row.late{border-left-color:var(--red)}
+.brand{font:600 15px "Inter Tight",sans-serif}
+.brand i{display:block;font:400 13px Inter,sans-serif;color:var(--mute);font-style:normal}
+.what{font-weight:500}
+.meta{font-size:13px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:2px}
+.meta .ch{color:var(--ink);font-weight:600}
+.link{grid-column:2/4;display:flex;gap:8px;align-items:center}
+.link input{flex:1;font:16px Inter,sans-serif;min-height:40px;padding:6px 10px;border:1px solid var(--line);background:transparent;color:var(--ink)}
+.link a{font-size:14px;color:var(--ink);white-space:nowrap}
+.seg{display:flex}
+.seg button{font:600 14px Inter,sans-serif;min-height:44px;padding:0 12px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;margin-left:-1px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg button.ok[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.apoio{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px;margin-top:12px}
+.apoio div{background:var(--panel);padding:16px}
+.apoio b{font:800 22px "Inter Tight",sans-serif;display:block}
+.apoio p{margin:4px 0 10px;color:var(--mute);font-size:15px}
+.apoio label{font-size:13px;color:var(--mute);display:block;margin-bottom:4px}
+.apoio textarea{width:100%;min-height:120px;font:16px/1.45 Inter,sans-serif;padding:8px 10px;border:1px solid var(--line);background:transparent;color:var(--ink);resize:vertical}
+.apoio textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.tag{display:inline-block;font:600 13px Inter,sans-serif;padding:2px 8px;background:var(--ink);color:var(--bg);margin-top:6px}
+.tag.no{background:transparent;color:var(--mute);border:1px solid var(--line)}
+footer{font-size:13px;color:var(--mute)}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}.link{grid-column:auto}.strip{grid-template-columns:7em minmax(0,1fr) 3em}#sync{margin-left:0;width:100%}}
+@media(prefers-reduced-motion:reduce){.bar span{transition:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1>Entregas aos patrocinadores — 75 Hard</h1>
+  <p>Véspera ter 15/12 · evento qua 16/12 · pós-evento a partir de qui 17/12</p>
+  <div class="top">
+    <div class="read">
+      <div><span class="big" id="pct">0%</span></div>
+      <small id="cnt">0 de 0 entregas feitas</small>
+    </div>
+    <div class="strips" id="strips"></div>
+  </div>
+</div></header>
+
+<main class="band"><div class="wrap">
+  <div class="tools" id="tools">
+    <button type="button" data-f="all" aria-pressed="true">Todas</button>
+    <button type="button" data-f="open" aria-pressed="false">Só pendentes</button>
+    <span id="sync">Carregando…</span>
+  </div>
+  <div id="phases"></div>
+
+  <section class="phase" id="marcas">
+    <h2>Briefing das marcas <span>quem é a empresa, o que vende, tom e pontos de atenção</span></h2>
+    <div class="apoio" id="briefs"></div>
+  </section>
+</div></main>
+
+<footer class="band"><div class="wrap">Toque em <b>Feito</b> quando a entrega for publicada e cole o link do post. Use <b>Não se aplica</b> quando a entrega não for acontecer. Itens vencidos e pendentes ficam com a borda vermelha.</div></footer>
+
+<script>
+{
+const B={
+  nf:{n:'Newfit',r:'Patrocinador principal',sp:1,st:1,f:'Stand no evento'},
+  s1:{n:'Grupo S1',r:'Patrocinador principal',sp:1,st:1,f:'Stand no evento'},
+  pv:{n:'Pullman Vital',r:'Grupo Bimbo',st:1,f:'Stand no evento · alimentação'},
+  r10:{n:'Rap10',r:'Grupo Bimbo',st:1,f:'Stand no evento · alimentação'},
+  lq:{n:'Liquidz',r:'Apoiador',st:1,f:'Stand e fornecimento de produtos'},
+  mi:{n:'Minalba',r:'Apoiador',f:'Fornecimento de água · sem stand'},
+  tb:{n:'The Best',r:'Apoiador',f:'Fornecimento de energéticos · sem stand'}
+};
+const P=[
+  {k:'v',t:'Véspera',d:'Terça 15/12',due:'2026-12-15'},
+  {k:'d',t:'Dia do evento',d:'Quarta 16/12 · Instagram 75 Hard',due:'2026-12-16'},
+  {k:'p',t:'Pós-evento',d:'A partir de quinta 17/12',due:'2026-12-18'}
+];
+const I=[];
+for(const b of ['nf','s1']){
+  I.push({id:b+'-vespera',b,ph:'v',t:`Post anunciando ${B[b].n} como patrocinador oficial`,ch:'Feed'});
+  I.push({id:b+'-treino',b,ph:'d',t:`Joel menciona ${B[b].n} durante o treino`,ch:'Treino',who:'Joel'});
+  I.push({id:b+'-noite-feed',b,ph:'d',t:'Evento à noite: mostrar o stand e informar patrocínio oficial',ch:'Feed'});
+  I.push({id:b+'-noite-stories',b,ph:'d',t:'Evento à noite: mostrar o stand e informar patrocínio oficial',ch:'Stories'});
+  I.push({id:b+'-pos-stand',b,ph:'p',t:'Mostrar o stand nos stories',ch:'Stories'});
+}
+for(const b of ['pv','r10','lq']) I.push({id:b+'-pos-stand',b,ph:'p',t:'Mostrar o stand nos stories',ch:'Stories'});
+I.push({id:'lq-credito',b:'lq',ph:'p',t:'Crédito pelo fornecimento de produtos',ch:'Stories'});
+I.push({id:'mi-credito',b:'mi',ph:'p',t:'Crédito pelo fornecimento de água',ch:'Stories'});
+I.push({id:'tb-credito',b:'tb',ph:'p',t:'Crédito pelo fornecimento de energéticos',ch:'Stories'});
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
+let S={};let db=null;let filt='all';
+const LK='entregas75hard';
+
+function draw(){
+  document.getElementById('phases').innerHTML=P.map(p=>`<section class="phase" data-p="${p.k}"><h2>${p.t} <span>${p.d}</span></h2><div class="list">${
+    I.filter(i=>i.ph===p.k).map(i=>`<article class="row" id="r-${i.id}">
+      <div class="brand">${B[i.b].n}<i>${B[i.b].r}</i></div>
+      <div><div class="what">${i.t}</div><div class="meta"><span class="ch">${i.ch}</span>${i.who?`<span>Responsável: ${i.who}</span>`:''}<span class="when"></span></div></div>
+      <div class="seg" role="group" aria-label="Status">
+        <button type="button" class="ok" data-id="${i.id}" data-s="feito">Feito</button>
+        <button type="button" data-id="${i.id}" data-s="">Pendente</button>
+        <button type="button" data-id="${i.id}" data-s="na">Não se aplica</button>
+      </div>
+      <div class="link"><input id="l-${i.id}" data-id="${i.id}" type="url" placeholder="Cole o link do post" aria-label="Link do post"><a target="_blank" rel="noopener" hidden>Abrir</a></div>
+    </article>`).join('')}</div></section>`).join('');
+}
+
+let BR={};
+function drawBriefs(){
+  document.getElementById('briefs').innerHTML=Object.entries(B).map(([k,b])=>`<div><b>${b.n}</b><span class="tag${b.st?'':' no'}">${b.st?'Com stand':'Sem stand'}</span><p>${b.r} · ${b.f}</p>
+    <label for="b-${k}">Briefing</label><textarea id="b-${k}" data-b="${k}" placeholder="Quem é a empresa, o que vende, tom de voz, o que falar e o que evitar"></textarea></div>`).join('');
+}
+function paintBriefs(){for(const k in B){const t=document.getElementById('b-'+k);if(document.activeElement!==t)t.value=(BR[k]&&BR[k].t)||''}}
+async function putBrief(k,t){
+  BR[k]={t,at:Date.now()};
+  if(db){try{await db.doc('briefings/'+k).set(BR[k]);sync('Salvo para toda a equipe')}catch(e){sync('Não foi possível salvar: '+(e&&e.message||'sem permissão'))}}
+  else{try{localStorage.setItem(LK+'-br',JSON.stringify(BR))}catch(e){}sync('Salvo só neste navegador')}
+}
+function paint(){
+  let done=0,tot=0;const per={};
+  for(const k in B) per[k]={d:0,t:0};
+  for(const i of I){
+    const s=S[i.id]||{};const st=s.s||'';
+    const row=document.getElementById('r-'+i.id);
+    const due=P.find(p=>p.k===i.ph).due;
+    row.className='row'+(st==='feito'?' done':st==='na'?' na':(today>due?' late':''));
+    row.hidden=filt==='open'&&st!=='';
+    row.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===st)));
+    const inp=row.querySelector('input');
+    if(document.activeElement!==inp) inp.value=s.l||'';
+    const a=row.querySelector('.link a');const ok=/^https:\/\//.test(s.l||'');
+    a.hidden=!ok;if(ok)a.href=s.l;
+    row.querySelector('.when').textContent=s.at&&st==='feito'?'Marcado em '+new Date(s.at).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
+    if(st!=='na'){tot++;per[i.b].t++;if(st==='feito'){done++;per[i.b].d++}}
+  }
+  document.querySelectorAll('.phase[data-p]').forEach(s=>s.hidden=![...s.querySelectorAll('.row')].some(r=>!r.hidden));
+  const pc=tot?Math.round(done/tot*100):0;
+  document.getElementById('pct').textContent=pc+'%';
+  document.getElementById('cnt').textContent=`${done} de ${tot} entregas feitas`;
+  document.getElementById('strips').innerHTML=Object.entries(B).map(([k,b])=>{const p=per[k];const w=p.t?p.d/p.t*100:0;
+    return `<div class="strip${b.sp?' sp':''}"><div><b>${b.n}</b><i>${b.r}</i></div><div class="bar"><span style="width:${w}%"></span></div><em>${p.d}/${p.t}</em></div>`}).join('');
+}
+
+function local(){try{S=JSON.parse(localStorage.getItem(LK))||{}}catch(e){S={}}}
+function saveLocal(){try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}}
+function sync(t){document.getElementById('sync').textContent=t}
+
+async function put(id,patch){
+  const v={...(S[id]||{}),...patch};
+  if(patch.s!==undefined) v.at=patch.s==='feito'?Date.now():null;
+  S[id]=v;paint();
+  if(db){try{await db.doc('entregas/'+id).set(v);sync('Salvo para toda a equipe')}catch(e){sync('Não foi possível salvar: '+(e&&e.message||'sem permissão'))}}
+  else{saveLocal();sync('Salvo só neste navegador')}
+}
+
+draw();drawBriefs();local();try{BR=JSON.parse(localStorage.getItem(LK+'-br'))||{}}catch(e){}paint();paintBriefs();
+document.getElementById('briefs').addEventListener('change',e=>{const t=e.target.closest('textarea[data-b]');if(t)putBrief(t.dataset.b,t.value)});sync('Salvo só neste navegador');
+
+document.getElementById('phases').addEventListener('click',e=>{const b=e.target.closest('.seg button');if(b)put(b.dataset.id,{s:b.dataset.s})});
+document.getElementById('phases').addEventListener('change',e=>{const i=e.target.closest('input[data-id]');if(i)put(i.dataset.id,{l:i.value.trim()})});
+document.getElementById('tools').addEventListener('click',e=>{const b=e.target.closest('button[data-f]');if(!b)return;filt=b.dataset.f;
+  document.querySelectorAll('#tools button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));paint()});
+
+if(window.claude&&window.claude.use){
+  sync('Conectando…');
+  const tm=setTimeout(()=>sync('Sem conexão — salvo só neste navegador'),10000);
+  window.claude.use('db').then(d=>{
+    if(!d){clearTimeout(tm);sync('Salvo só neste navegador');return}
+    d.collection('entregas').onSnapshot(snap=>{
+      clearTimeout(tm);db=d;S={};
+      for(const doc of snap.docs) S[doc.id]=doc.data();
+      paint();sync('Sincronizado com a equipe');
+    },err=>{clearTimeout(tm);sync('Erro ao carregar: '+(err&&err.message||''))});
+    d.collection('briefings').onSnapshot(snap=>{
+      BR={};for(const doc of snap.docs) BR[doc.id]=doc.data();paintBriefs();
+    },err=>{clearTimeout(tm);sync('Erro ao carregar: '+(err&&err.message||''))});
+  }).catch(()=>{clearTimeout(tm);sync('Salvo só neste navegador')});
+}
+}
+</script>
+</body>
+</html>
