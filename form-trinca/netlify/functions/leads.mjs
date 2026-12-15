@@ -35,6 +35,9 @@ export default async (req) => {
     if (!ACIMA10.has(l.faturamento)) return;
     l.grasi_emily = GRASI_EMILY[l.id] || (g++ % 2 === 0 ? "Grasi" : "Emily");
   });
+  // Trocas pedidas uma a uma (vale por cima das regras acima)
+  const TROCAS = { "6b21af8071e6207beca8da3b": "Ana Fialho" }; // Henrique (Arboreal) -> Ana
+  leads.forEach((l) => { const t = TROCAS[l.id]; if (!t) return; delete l.grasi_emily; l.ana_lari = t; l.movido = true; });
   leads.sort((a, b) => (a.criado_em < b.criado_em ? 1 : -1));
   return new Response(JSON.stringify({ leads, atualizado_em: new Date().toISOString() }), {
     headers: { "content-type": "application/json", "cache-control": "no-store" },
