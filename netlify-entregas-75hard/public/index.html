@@ -69,6 +69,12 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-of
 .apoio b{font:800 22px "Inter Tight",sans-serif;display:block}
 .apoio p{margin:4px 0 10px;color:var(--mute);font-size:15px}
 .apoio label{font-size:13px;color:var(--mute);display:block;margin-bottom:4px}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin:0 0 14px}
+.nums div{border-top:2px solid var(--ink);padding-top:6px}
+.nums dt{font:800 clamp(24px,3vw,30px)/1.05 "Inter Tight",sans-serif}
+.nums div:first-child dt{color:var(--red)}
+.nums dd{margin:2px 0 0;font-size:13px;color:var(--mute);line-height:1.3}
+.src{font-size:13px;color:var(--mute);margin-top:12px}
 .apoio textarea{width:100%;min-height:120px;font:16px/1.45 Inter,sans-serif;padding:8px 10px;border:1px solid var(--line);background:transparent;color:var(--ink);resize:vertical}
 .apoio textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .tag{display:inline-block;font:600 13px Inter,sans-serif;padding:2px 8px;background:var(--ink);color:var(--bg);margin-top:6px}
@@ -102,6 +108,7 @@ footer{font-size:13px;color:var(--mute)}
   <section class="phase" id="marcas">
     <h2>Briefing das marcas <span>quem é a empresa, o que vende e o que forneceu</span></h2>
     <div class="apoio" id="briefs"></div>
+    <p id="src" class="src"></p>
   </section>
 </div></main>
 
@@ -112,8 +119,8 @@ footer{font-size:13px;color:var(--mute)}
 const B={
   nf:{n:'Newfit',r:'Patrocinador oficial',sp:1,st:1,f:'Stand no evento'},
   s1:{n:'Grupo S1',r:'Patrocinador oficial',sp:1,f:'Cenografia de todo o evento · sem stand'},
-  pv:{n:'Pullman Vital',r:'Apoio · Grupo Bimbo',st:1,f:'Stand no evento · alimentação'},
-  r10:{n:'Rap10',r:'Apoio · Grupo Bimbo',st:1,f:'Stand no evento · alimentação'},
+  pv:{n:'Pullman Vital',r:'Apoio · Grupo Bimbo',st:1,f:'Stand no evento · alimentação · com o Joel em 2027'},
+  r10:{n:'Rap10',r:'Apoio · Grupo Bimbo',st:1,f:'Stand no evento · alimentação · com o Joel em 2027'},
   lq:{n:'Liquidz',r:'Apoio',st:1,f:'Stand e fornecimento de produtos'},
   mi:{n:'Minalba',r:'Apoio',f:'Fornecimento de água · sem stand'},
   tb:{n:'The Best',r:'Apoio',f:'Fornecimento de energéticos · sem stand'}
@@ -156,6 +163,14 @@ function draw(){
     </article>`).join('')}</div></section>`).join('');
 }
 
+const N={
+  pv:[['2027','parceiro do Joel o ano todo'],['~100','países (Grupo Bimbo)'],['250+','fábricas no mundo'],['153 mil','colaboradores']],
+  r10:[['2027','parceiro do Joel o ano todo'],['nº 1','em tortilhas no Brasil'],['~100','países (Grupo Bimbo)'],['US$ 23,8 bi','vendas do grupo em 12 meses']],
+  lq:[['5 mil','pontos de venda'],['0','açúcar nos eletrólitos']],
+  mi:[['1974','fonte e fábrica em Campos do Jordão (SP)']],
+  tb:[['800+','lojas The Best no Brasil'],['0','taurina e açúcar adicionado']]
+};
+const SRC='Números de matérias de imprensa (Expansión, Merca2.0, ABC da Comunicação, Times Brasil, A Gazeta) e da própria empresa; valores aproximados. Newfit e Grupo S1: sem números públicos encontrados.';
 const DEF={
   nf:`• Patrocinador oficial
 • Stand no evento
@@ -165,21 +180,25 @@ const DEF={
 • Responsável por toda a cenografia do evento
 • Sem stand
 • Confirmar: área de atuação e @ ou contato para marcar`,
-  pv:`• Marca de pães do Grupo Bimbo
+  pv:`• Grupo Bimbo estará com o Joel durante todo o ano de 2027
+• Marca de pães do Grupo Bimbo, maior panificadora do mundo
 • Linha Vital: pães com mais proteína, sem adição de açúcar
 • Stand no evento, com alimentação
 • Confirmar: qual produto da linha Vital está no evento`,
-  r10:`• Pão folha (wrap) do Grupo Bimbo
-• Para lanches e refeições rápidas
+  r10:`• Grupo Bimbo estará com o Joel durante todo o ano de 2027
+• Marca de tortilhas (wraps) do Grupo Bimbo, líder da categoria
+• Para lanches e refeições rápidas; tem quiosque no Parque Ibirapuera (SP)
 • Stand no evento, com alimentação`,
-  lq:`• Marca brasileira de hidratação
+  lq:`• Marca brasileira de hidratação, lançada entre o fim de 2023 e 2024
+• Presente em cerca de 5 mil pontos de venda, incluindo Drogasil
 • Eletrólitos zero açúcar, em sachês, para treino e dia a dia
 • Stand e fornecimento de produtos no evento
 • Confirmar: sabor ou produto que querem destacar`,
-  mi:`• Marca de água mineral
+  mi:`• Água mineral do Grupo Edson Queiroz
+• Fonte e fábrica em Campos do Jordão (SP), desde 1974
 • Forneceu a água do evento
 • Sem stand`,
-  tb:`• Energético da The Best (rede de açaí), lançado em dezembro
+  tb:`• Energético da The Best, rede de açaí com mais de 800 lojas, lançado em dezembro
 • Cafeína natural, sem taurina e sem adição de açúcar
 • Forneceu os energéticos do evento
 • Sem stand
@@ -188,10 +207,13 @@ const DEF={
 let BR={};
 async function send(kind,id,value){const r=await fetch('/api/state',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({kind,id,value})});if(!r.ok)throw 0}
 function drawBriefs(){
-  document.getElementById('briefs').innerHTML=Object.entries(B).map(([k,b])=>`<div${b.sp?' class="sp"':''}><b>${b.n}</b><span class="tag${b.st?'':' no'}">${b.st?'Com stand':'Sem stand'}</span><p>${b.r} · ${b.f}</p>
+  document.getElementById('src').textContent=SRC;
+  document.getElementById('briefs').innerHTML=Object.entries(B).map(([k,b])=>`<div${b.sp?' class="sp"':''}><b>${b.n}</b><span class="tag${b.st?'':' no'}">${b.st?'Com stand':'Sem stand'}</span><p>${b.r} · ${b.f}</p>${(N[k]||[]).length?`<dl class="nums">${N[k].map(([v,l])=>`<div><dt>${v}</dt><dd>${l}</dd></div>`).join('')}</dl>`:''}
     <label for="b-${k}">Briefing</label><textarea id="b-${k}" data-b="${k}" placeholder="• Quem é a empresa\n• O que vende\n• O que forneceu ao evento"></textarea></div>`).join('');
 }
-function paintBriefs(){for(const k in B){const t=document.getElementById('b-'+k);if(document.activeElement!==t)t.value=(BR[k]&&BR[k].t)||DEF[k]||''}}
+function paintBriefs(){for(const k in B){const t=document.getElementById('b-'+k);if(document.activeElement!==t)t.value=(BR[k]&&BR[k].t)||DEF[k]||'';fit(t)}}
+function fit(t){t.style.height='auto';t.style.height=(t.scrollHeight+t.offsetHeight-t.clientHeight+2)+'px'}
+document.fonts&&document.fonts.ready.then(()=>document.querySelectorAll('#briefs textarea').forEach(fit));
 async function putBrief(k,t){
   BR[k]={t,at:Date.now()};
   if(db){try{await send('briefings',k,BR[k]);sync('Salvo para toda a equipe')}catch(e){sync('Não foi possível salvar — tente de novo')}}
@@ -237,6 +259,7 @@ async function put(id,patch){
 }
 
 draw();drawBriefs();local();try{BR=JSON.parse(localStorage.getItem(LK+'-br'))||{}}catch(e){}paint();paintBriefs();
+document.getElementById('briefs').addEventListener('input',e=>{if(e.target.matches('textarea'))fit(e.target)});
 document.getElementById('briefs').addEventListener('change',e=>{const t=e.target.closest('textarea[data-b]');if(t)putBrief(t.dataset.b,t.value)});sync('Salvo só neste navegador');
 
 document.getElementById('phases').addEventListener('click',e=>{const b=e.target.closest('.seg button');if(b)put(b.dataset.id,{s:b.dataset.s})});
