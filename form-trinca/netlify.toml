@@ -7,3 +7,10 @@
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
     Cache-Control = "no-store"
+
+# Página antiga de Grasi e Emily: agora cada uma tem a sua (/grasi/ e /emily/)
+[[redirects]]
+  from = "/grasi-emily/*"
+  to = "/atendimento/"
+  status = 302
+  force = true

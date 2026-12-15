@@ -70,7 +70,7 @@ h2{font-size:15px;font-weight:600;margin:22px 0 10px;}
 
 <h2>Por responsável</h2>
 <div class="card scroll"><table class="tbl res" id="res"></table></div>
-<div class="sub" style="margin-top:6px">Clique numa linha para ver só os contatos daquele responsável. Ana e Larissa têm contatos diferentes. Quem é do CLAX também aparece na faixa de faturamento (Kathleen ou Grasi e Emily).</div>
+<div class="sub" style="margin-top:6px">Clique numa linha para ver só os contatos daquele responsável. Ana e Larissa têm contatos diferentes. Quem é do CLAX também aparece na faixa de faturamento (Kathleen, Grasi ou Emily).</div>
 
 <h2>Quem marcou status</h2>
 <div class="card scroll"><table class="tbl" id="por"></table></div>
@@ -90,7 +90,8 @@ const ABAIXO10=new Set(["Até R$ 1 mi","R$ 1 a 5 mi","R$ 5 a 10 mi"]);
 const ACIMA10=new Set(["R$ 10 a 20 mi","R$ 20 a 50 mi","Acima de R$ 50 mi"]);
 const GRUPOS=[
   {n:"Kathleen",d:"Até R$ 10 mi",f:l=>ABAIXO10.has(l.faturamento)&&!l.movido,p:"/kathleen/"},
-  {n:"Grasi e Emily",d:"Acima de R$ 10 mi",f:l=>ACIMA10.has(l.faturamento),p:"/grasi-emily/"},
+  {n:"Grasi",d:"Acima de R$ 10 mi",f:l=>l.grasi_emily==='Grasi',p:"/grasi/"},
+  {n:"Emily",d:"Acima de R$ 10 mi",f:l=>l.grasi_emily==='Emily',p:"/emily/"},
   {n:"Ana Fialho",d:"CLAX até R$ 20 mi + seus contatos",f:l=>l.ana_lari==='Ana Fialho',p:"/ana/"},
   {n:"Larissa",d:"CLAX até R$ 20 mi + seus contatos",f:l=>l.ana_lari==='Larissa',p:"/larissa/"},
 ];
