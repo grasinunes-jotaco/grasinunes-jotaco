@@ -40,7 +40,6 @@ h1{font-size:26px;font-weight:700;letter-spacing:-.01em;margin-top:4px;}
 .hb-row .c span{color:var(--text3);margin-left:4px;font-size:11px;}
 .hb-row:hover .n{color:var(--text);}
 .hb-row:hover .t i{background:var(--gold2);}
-.days{position:relative;height:170px;display:flex;align-items:flex-end;gap:3px;padding-top:18px;border-bottom:1px solid var(--line2);}
 .days .d{flex:1;height:100%;display:flex;align-items:flex-end;position:relative;cursor:default;}
 .days .d i{display:block;width:100%;background:var(--gold);border-radius:4px 4px 0 0;min-height:0;}
 .days .d:hover i{background:var(--gold2);}
@@ -76,6 +75,13 @@ tr.det b{color:var(--text);font-weight:600;}
 .login .btn{width:100%;justify-content:center;padding:12px;font-size:15px;}
 .err{color:var(--red);font-size:13px;min-height:18px;margin-top:8px;}
 .hidden{display:none!important;}
+.feat{border-color:rgba(212,175,55,.45);background:linear-gradient(180deg,rgba(212,175,55,.08),var(--card) 45%);padding:22px;}
+.feat h3{font-size:18px;font-weight:700;color:var(--gold2);margin-bottom:18px;}
+.feat .hb{gap:13px;}
+.feat .hb-row{font-size:15px;grid-template-columns:minmax(130px,42%) 1fr 76px;}
+.feat .hb-row .n{color:var(--text);}
+.feat .hb-row .t{height:16px;}
+.feat .hb-row .c{font-size:17px;font-weight:700;}
 .top-kpi{border-color:rgba(212,175,55,.55);background:linear-gradient(180deg,rgba(212,175,55,.14),var(--card));cursor:pointer;}
 .top-kpi .v{color:var(--gold2);}
 .top-kpi:hover{border-color:var(--gold);}
@@ -112,15 +118,13 @@ tr.main.top:hover td{background:rgba(212,175,55,.12);}
     <div class="card kpi top-kpi" id="k-qcard" title="Clique para ver só esses contatos"><div class="l">★ Faturam acima de R$ 10 mi</div><div class="v" id="k-q">–</div><div class="s" id="k-qp"></div></div>
   </div>
 
-  <div class="card" style="margin-bottom:12px">
-    <h3>Perfis por dia <small>últimos 30 dias</small></h3>
-    <div class="days" id="days"></div>
-    <div class="axis"><span id="ax0"></span><span id="ax1"></span></div>
+
+  <div class="grid feat-grid">
+    <div class="card feat"><h3>Por programa</h3><div class="hb" id="c-exp"></div></div>
+    <div class="card feat"><h3>Por faturamento</h3><div class="hb" id="c-fat"></div></div>
   </div>
 
   <div class="grid">
-    <div class="card"><h3>Programa de interesse</h3><div class="hb" id="c-exp"></div></div>
-    <div class="card"><h3>Faturamento anual</h3><div class="hb" id="c-fat"></div></div>
     <div class="card"><h3>O que mais trava</h3><div class="hb" id="c-trv"></div></div>
     <div class="card"><h3>Número de funcionários</h3><div class="hb" id="c-fun"></div></div>
     <div class="card"><h3>Melhor momento para chamar</h3><div class="hb" id="c-cont"></div></div>
@@ -203,11 +207,6 @@ function render(){
   $('k-ontem').textContent=`ontem: ${byDay[dayKey(y)]||0}`;
   $('k-7').textContent=last(7); $('k-7p').textContent=`7 dias anteriores: ${prev7}`;
   $('k-q').textContent=q; $('k-qp').textContent=`${pct(q,total)}% dos perfis`;
-  // por dia
-  const ds=[]; for(let i=29;i>=0;i--){const d=new Date(now);d.setDate(d.getDate()-i);ds.push(d);}
-  const mx=Math.max(1,...ds.map(d=>byDay[dayKey(d)]||0));
-  $('days').innerHTML=ds.map(d=>{const v=byDay[dayKey(d)]||0;return `<div class="d${v?'':' z'}" data-tip="${d.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'})}: ${v} perfil${v===1?'':'s'}"><i style="height:${v/mx*100}%"></i></div>`;}).join('');
-  $('ax0').textContent=ds[0].toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}); $('ax1').textContent='hoje';
   bars('c-exp',count('experiencia',EXP)); bars('c-fat',count('faturamento',FAT));
   bars('c-trv',count('trava',TRV)); bars('c-fun',count('funcionarios',FUN));
   { const m=new Map(CONT.map(k=>[k,0])); LEADS.forEach(l=>{const q=quando(l); if(q) m.set(q,(m.get(q)||0)+1);}); bars('c-cont',[...m.entries()]); }
