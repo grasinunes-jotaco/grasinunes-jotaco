@@ -100,7 +100,7 @@ footer{font-size:13px;color:var(--mute)}
   <div id="phases"></div>
 
   <section class="phase" id="marcas">
-    <h2>Briefing das marcas <span>quem é a empresa, o que vende, tom e pontos de atenção</span></h2>
+    <h2>Briefing das marcas <span>quem é a empresa, o que vende e o que forneceu</span></h2>
     <div class="apoio" id="briefs"></div>
   </section>
 </div></main>
@@ -157,31 +157,39 @@ function draw(){
 }
 
 const DEF={
-  nf:`Patrocinador oficial, com stand no evento.
-Quem é / o que vende: a completar.
-Confirmar: produto principal e se terá cupom ou condição especial no stand.`,
-  s1:`Patrocinador oficial, sem stand.
-Empresa responsável por toda a cenografia do evento.
-Confirmar: como o Grupo S1 se apresenta (área de atuação) e @ ou contato para marcar.`,
-  pv:`Marca de pães do Grupo Bimbo. Linha Vital: pães com mais proteína, sem adição de açúcar.
-No evento: stand com alimentação.
-Confirmar: qual produto da linha Vital está no evento.`,
-  r10:`Pão folha (wrap) do Grupo Bimbo, para lanches e refeições rápidas.
-No evento: stand com alimentação.`,
-  lq:`Marca brasileira de hidratação: eletrólitos zero açúcar, em sachês, para treino e dia a dia.
-No evento: stand e fornecimento de produtos.
-Confirmar: sabor ou produto que querem destacar.`,
-  mi:`Marca de água mineral.
-No evento: fornecimento da água. Sem stand.`,
-  tb:`Energético da The Best (rede de açaí), lançado em dezembro: cafeína natural, sem taurina e sem adição de açúcar.
-No evento: fornecimento dos energéticos. Sem stand.
-Confirmar: sabores no evento (as matérias citam Pitaya e Mate com Limão).`
+  nf:`• Patrocinador oficial
+• Stand no evento
+• Quem é / o que vende: a completar
+• Confirmar: produto principal e se terá cupom ou condição especial no stand`,
+  s1:`• Patrocinador oficial
+• Responsável por toda a cenografia do evento
+• Sem stand
+• Confirmar: área de atuação e @ ou contato para marcar`,
+  pv:`• Marca de pães do Grupo Bimbo
+• Linha Vital: pães com mais proteína, sem adição de açúcar
+• Stand no evento, com alimentação
+• Confirmar: qual produto da linha Vital está no evento`,
+  r10:`• Pão folha (wrap) do Grupo Bimbo
+• Para lanches e refeições rápidas
+• Stand no evento, com alimentação`,
+  lq:`• Marca brasileira de hidratação
+• Eletrólitos zero açúcar, em sachês, para treino e dia a dia
+• Stand e fornecimento de produtos no evento
+• Confirmar: sabor ou produto que querem destacar`,
+  mi:`• Marca de água mineral
+• Forneceu a água do evento
+• Sem stand`,
+  tb:`• Energético da The Best (rede de açaí), lançado em dezembro
+• Cafeína natural, sem taurina e sem adição de açúcar
+• Forneceu os energéticos do evento
+• Sem stand
+• Confirmar: sabores no evento (as matérias citam Pitaya e Mate com Limão)`
 };
 let BR={};
 async function send(kind,id,value){const r=await fetch('/api/state',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({kind,id,value})});if(!r.ok)throw 0}
 function drawBriefs(){
   document.getElementById('briefs').innerHTML=Object.entries(B).map(([k,b])=>`<div${b.sp?' class="sp"':''}><b>${b.n}</b><span class="tag${b.st?'':' no'}">${b.st?'Com stand':'Sem stand'}</span><p>${b.r} · ${b.f}</p>
-    <label for="b-${k}">Briefing</label><textarea id="b-${k}" data-b="${k}" placeholder="Quem é a empresa, o que vende, tom de voz, o que falar e o que evitar"></textarea></div>`).join('');
+    <label for="b-${k}">Briefing</label><textarea id="b-${k}" data-b="${k}" placeholder="• Quem é a empresa\n• O que vende\n• O que forneceu ao evento"></textarea></div>`).join('');
 }
 function paintBriefs(){for(const k in B){const t=document.getElementById('b-'+k);if(document.activeElement!==t)t.value=(BR[k]&&BR[k].t)||DEF[k]||''}}
 async function putBrief(k,t){
