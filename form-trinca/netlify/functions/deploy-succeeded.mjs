@@ -6,6 +6,7 @@ const TESTES = [
   "6b216db381b4050180f37037",
   "6b216fa63e2a46c3b27ab00d",
   "6b21743be554580ecde08e97",
+  "6b217b81980f5a0b8355c049", // Leandro Nunes (teste)
 ];
 
 export const handler = async (event) => {

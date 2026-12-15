@@ -187,7 +187,7 @@ const RESP_ABAIXO10="Kathleen", RESP_ACIMA10="Grasi e Emily";
 const RESP_CLAX="Ana ou Lari";
 const respFat=l=>ABAIXO10.has(l.faturamento)?RESP_ABAIXO10:(isTop(l)?RESP_ACIMA10:"A definir");
 // Lista de quem atende: faixa de faturamento + Ana ou Lari para CLAX Club até R$ 20 mi (acima de 20 mi: só Grasi e Emily)
-const resps=l=>{const r=[respFat(l)]; if(l.experiencia==="CLAX Club"&&!["R$ 20 a 50 mi","Acima de R$ 50 mi"].includes(l.faturamento)) r.push(RESP_CLAX); return r;};
+const resps=l=>{if(l.movido) return [l.ana_lari]; const r=[respFat(l)]; if(l.ana_lari) r.push(l.ana_lari); return r;};
 const resp=l=>resps(l).join(" · ");
 let LEADS=[], open=null;
 const $=id=>document.getElementById(id);
@@ -238,7 +238,7 @@ function render(){
   { const m=new Map(CONT.map(k=>[k,0])); LEADS.forEach(l=>{const q=quando(l); if(q) m.set(q,(m.get(q)||0)+1);}); bars('c-cont',[...m.entries()]); }
   const utm=count('utm_source',[]).map(([k,v])=>[k==='—'?'Direto / sem UTM':k,v]); bars('c-utm',utm.length?utm:[['Sem dados',0]],true);
   // filtros
-  fillSel('f-exp',EXP); fillSel('f-fat',FAT); fillSel('f-resp',[...new Set([RESP_ABAIXO10,RESP_ACIMA10,RESP_CLAX,'A definir'])]);
+  fillSel('f-exp',EXP); fillSel('f-fat',FAT); fillSel('f-resp',[RESP_ABAIXO10,RESP_ACIMA10,'Ana Fialho','Larissa','A definir']);
   table();
 }
 function fillSel(id,opts){const s=$(id); if(s.options.length>1) return; opts.forEach(o=>s.add(new Option(o,o)));}
