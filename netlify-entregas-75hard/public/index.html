@@ -117,7 +117,7 @@ footer{font-size:13px;color:var(--mute)}
 <script>
 {
 const B={
-  nf:{n:'New Fitness',r:'Patrocinador oficial',sp:1,st:1,f:'Stand no evento'},
+  nf:{n:'NewFitness',r:'Patrocinador oficial',sp:1,st:1,f:'Stand no evento'},
   s1:{n:'Grupo S1',r:'Patrocinador oficial',sp:1,f:'Cenografia de todo o evento · sem stand'},
   pv:{n:'Pullman Vital',r:'Apoio · Grupo Bimbo',st:1,f:'Stand no evento · alimentação · com o Joel em 2027'},
   r10:{n:'Rap10',r:'Apoio · Grupo Bimbo',st:1,f:'Stand no evento · alimentação · com o Joel em 2027'},
@@ -164,19 +164,21 @@ function draw(){
 }
 
 const N={
+  nf:[['22+','anos de mercado'],['8.000 m²','de estoque para remanufatura']],
   pv:[['2027','parceiro do Joel o ano todo'],['~100','países (Grupo Bimbo)'],['250+','fábricas no mundo'],['153 mil','colaboradores']],
   r10:[['2027','parceiro do Joel o ano todo'],['nº 1','em tortilhas no Brasil'],['~100','países (Grupo Bimbo)'],['US$ 23,8 bi','vendas do grupo em 12 meses']],
   lq:[['5 mil','pontos de venda'],['0','açúcar nos eletrólitos']],
   mi:[['1974','fonte e fábrica em Campos do Jordão (SP)']],
   tb:[['800+','lojas The Best no Brasil'],['0','taurina e açúcar adicionado']]
 };
-const SRC='Números de matérias de imprensa (Expansión, Merca2.0, ABC da Comunicação, Times Brasil, A Gazeta) e da própria empresa; valores aproximados. New Fitness e Grupo S1: sem números públicos encontrados.';
+const SRC='Números de matérias de imprensa (Expansión, Merca2.0, ABC da Comunicação, Times Brasil, A Gazeta) e da própria empresa; valores aproximados. Grupo S1: sem números públicos encontrados.';
 const DEF={
-  nf:`• Patrocinador oficial
-• Stand no evento
-• Instagram: @newfitnessbr
-• Quem é / o que vende: a completar
-• Confirmar: produto principal e se terá cupom ou condição especial no stand`,
+  nf:`• Patrocinador oficial, com stand no evento
+• Mais de 22 anos de mercado, com sede em Diadema (SP)
+• 8.000 m² de estoque de equipamentos para remanufatura, segundo a empresa
+• Portfólio: máquinas de musculação, pesos livres, acessórios e projetos completos para academias
+• Pós-venda com atendimento nacional: assistência técnica, reformas e venda de peças
+• Instagram: @newfitnessbr`,
   s1:`• Patrocinador oficial
 • Responsável por toda a cenografia do evento
 • Sem stand
