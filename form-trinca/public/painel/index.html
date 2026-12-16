@@ -78,6 +78,20 @@ tr.det b{color:var(--text);font-weight:600;}
 .feat{border-color:rgba(212,175,55,.45);background:linear-gradient(180deg,rgba(212,175,55,.08),var(--card) 45%);padding:22px;}
 .feat h3{font-size:18px;font-weight:700;color:var(--gold2);margin-bottom:18px;}
 .feat .hb{gap:16px;}
+.mx-card{margin-bottom:12px;}
+.mx-wrap{overflow-x:auto;}
+.mx{width:100%;border-collapse:collapse;font-size:14px;}
+.mx th{color:var(--text3);font-weight:500;font-size:12px;text-align:right;padding:8px 10px;border-bottom:1px solid var(--line2);white-space:nowrap;}
+.mx th:first-child,.mx td:first-child{text-align:left;}
+.mx td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.mx td b{font-size:18px;}
+.mx td.z{color:var(--text3);}
+.mx td.hl,.mx th.hl{background:rgba(212,175,55,.07);}
+.mx tr.tot td{border-top:1px solid var(--line2);border-bottom:none;color:var(--gold2);}
+.mx .sub{color:var(--text3);font-size:12px;}
+.mx a{color:var(--text3);font-size:12px;margin-left:6px;}
+.mx .pctbar{display:inline-block;width:60px;height:6px;border-radius:3px;background:rgba(255,255,255,.06);vertical-align:middle;margin-left:8px;overflow:hidden;}
+.mx .pctbar i{display:block;height:100%;background:var(--green);}
 .fr-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px;}
 .fr-n{font-size:15px;color:var(--text);}
 .fr-q{white-space:nowrap;font-size:14px;color:var(--text2);}
@@ -140,6 +154,9 @@ tr.main.top:hover td{background:rgba(212,175,55,.12);}
   </div>
 
 
+  <div class="card feat mx-card"><h3>Atendimento por vendedora</h3><div class="mx-wrap"><table class="mx" id="t-vend"></table></div></div>
+  <div class="card feat mx-card"><h3>Faturamento em cada programa <small>quantidade de perfis · ★ acima de R$ 10 mi</small></h3><div class="mx-wrap"><table class="mx" id="t-prog"></table></div></div>
+
   <div class="grid feat-grid">
     <div class="card feat"><h3>Por programa</h3><div class="hb" id="c-exp"></div></div>
     <div class="card feat"><h3>Por faturamento</h3><div class="hb" id="c-fat"></div></div>
@@ -188,7 +205,33 @@ const RESP_ABAIXO10="Kathleen", RESP_ACIMA10="Grasi e Emily";
 const RESP_CLAX="Ana ou Lari";
 const respFat=l=>ABAIXO10.has(l.faturamento)?RESP_ABAIXO10:(isTop(l)?RESP_ACIMA10:"A definir");
 // Lista de quem atende: faixa de faturamento + Ana ou Lari para CLAX Club até R$ 20 mi (acima de 20 mi: só Grasi e Emily)
-const resps=l=>{if(l.movido) return [l.ana_lari]; const r=[l.grasi_emily||respFat(l)]; if(l.ana_lari) r.push(l.ana_lari); return r;};
+// Cada contato tem uma vendedora só (a divisão é feita em /api/leads)
+const dona=l=>l.grasi_emily||l.ana_lari||(ABAIXO10.has(l.faturamento)&&!l.movido?RESP_ABAIXO10:'A definir');
+const resps=l=>[dona(l)];
+const VEND=[["Kathleen","/kathleen/"],["Grasi","/grasi/"],["Emily","/emily/"],["Ana Fialho","/ana/"],["Larissa","/larissa/"]];
+const STS=["Novo","Em contato","Agendado","Fechado","Sem interesse"];
+function tabelas(){
+  const cell=(n,b)=>`<td class="${n?'':'z'}">${b?'<b>'+n+'</b>':n}</td>`;
+  // Atendimento por vendedora
+  let h=`<tr><th>Vendedora</th>${STS.map(s=>`<th>${s}</th>`).join('')}<th>Total</th><th>Atendidos</th></tr>`;
+  const tot=Object.fromEntries(STS.map(s=>[s,0])); let T=0;
+  const linhas=[...VEND]; if(LEADS.some(l=>dona(l)==='A definir')) linhas.push(['A definir','']);
+  linhas.forEach(([v,u])=>{const a=LEADS.filter(l=>dona(l)===v); const c=Object.fromEntries(STS.map(s=>[s,0])); a.forEach(l=>{c[l.status||'Novo']++;tot[l.status||'Novo']++;}); T+=a.length;
+    const at=a.length?Math.round((a.length-c['Novo'])/a.length*100):0;
+    h+=`<tr><td><b>${v}</b>${u?`<a href="${u}" target="_blank">abrir ↗</a>`:''}</td>${STS.map(s=>cell(c[s],1)).join('')}<td><b>${a.length}</b></td><td>${at}%<span class="pctbar"><i style="width:${at}%"></i></span></td></tr>`;});
+  const atT=T?Math.round((T-tot['Novo'])/T*100):0;
+  h+=`<tr class="tot"><td><b>Total</b></td>${STS.map(s=>`<td><b>${tot[s]}</b></td>`).join('')}<td><b>${T}</b></td><td>${atT}%</td></tr>`;
+  $('t-vend').innerHTML=h;
+  // Faturamento em cada programa
+  const hl=f=>QUAL.has(f)?' hl':'';
+  let g=`<tr><th>Programa</th>${FAT.map(f=>`<th class="${hl(f)}">${QUAL.has(f)?'★ ':''}${f}</th>`).join('')}<th>Acima de R$ 10 mi</th><th>Total</th></tr>`;
+  const ct=Object.fromEntries(FAT.map(f=>[f,0]));
+  EXP.forEach(e=>{const a=LEADS.filter(l=>l.experiencia===e); const top=a.filter(isTop).length;
+    g+=`<tr><td><b>${e}</b></td>${FAT.map(f=>{const n=a.filter(l=>l.faturamento===f).length; ct[f]+=n; return `<td class="${n?'':'z'}${hl(f)}"><b>${n}</b></td>`;}).join('')}<td><b>${top}</b> <span class="sub">${pct(top,a.length)}%</span></td><td><b>${a.length}</b></td></tr>`;});
+  const allTop=LEADS.filter(isTop).length;
+  g+=`<tr class="tot"><td><b>Total</b></td>${FAT.map(f=>`<td class="${hl(f)}"><b>${ct[f]}</b></td>`).join('')}<td><b>${allTop}</b></td><td><b>${LEADS.length}</b></td></tr>`;
+  $('t-prog').innerHTML=g;
+}
 const resp=l=>resps(l).join(" · ");
 let LEADS=[], open=null;
 const $=id=>document.getElementById(id);
@@ -234,12 +277,12 @@ function render(){
   $('k-ontem').textContent=`ontem: ${byDay[dayKey(y)]||0}`;
   $('k-7').textContent=last(7); $('k-7p').textContent=`7 dias anteriores: ${prev7}`;
   $('k-q').textContent=q; $('k-qp').textContent=`${pct(q,total)}% dos perfis`;
-  featBars('c-exp',count('experiencia',EXP)); featBars('c-fat',count('faturamento',FAT));
+  tabelas(); featBars('c-exp',count('experiencia',EXP)); featBars('c-fat',count('faturamento',FAT));
   bars('c-trv',count('trava',TRV)); bars('c-fun',count('funcionarios',FUN));
   { const m=new Map(CONT.map(k=>[k,0])); LEADS.forEach(l=>{const q=quando(l); if(q) m.set(q,(m.get(q)||0)+1);}); bars('c-cont',[...m.entries()]); }
   const utm=count('utm_source',[]).map(([k,v])=>[k==='—'?'Direto / sem UTM':k,v]); bars('c-utm',utm.length?utm:[['Sem dados',0]],true);
   // filtros
-  fillSel('f-exp',EXP); fillSel('f-fat',FAT); fillSel('f-resp',[RESP_ABAIXO10,'Grasi','Emily','Ana Fialho','Larissa','A definir']);
+  fillSel('f-exp',EXP); fillSel('f-fat',FAT); fillSel('f-resp',['Kathleen','Grasi','Emily','Ana Fialho','Larissa','A definir']);
   table();
 }
 function fillSel(id,opts){const s=$(id); if(s.options.length>1) return; opts.forEach(o=>s.add(new Option(o,o)));}
