@@ -38,6 +38,12 @@ h1{font-size:26px;font-weight:700;margin:4px 0 2px;}
 .info{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;}
 .pill{font-size:12px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.05);color:var(--text2);}
 .pill.prog{background:var(--goldbg);color:var(--gold2);}
+.resp-h{display:flex;justify-content:space-between;align-items:center;margin:4px 0 8px;font-size:12px;color:var(--text3);font-family:'Space Mono',monospace;letter-spacing:.04em;text-transform:uppercase;}
+.copy{border:1px solid var(--line2);background:transparent;color:var(--text2);font:inherit;font-size:11px;padding:4px 9px;border-radius:6px;cursor:pointer;text-transform:none;letter-spacing:0;font-family:'Space Grotesk',sans-serif;}
+.resp{display:grid;grid-template-columns:max-content 1fr;gap:7px 14px;font-size:13.5px;margin:0 0 14px;padding:12px 14px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:10px;}
+.resp dt{color:var(--text3);}
+.resp dd{color:var(--text);margin:0;word-break:break-word;}
+@media(max-width:420px){.resp{grid-template-columns:1fr;gap:2px;}.resp dd{margin-bottom:8px;}}
 .trava{font-size:13px;color:var(--text2);margin-bottom:12px;}
 .trava b{color:var(--text);font-weight:600;}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
@@ -78,6 +84,26 @@ const STATUS=["Novo","Em contato","Agendado","Em negociação","Fechado","Sem in
 let LEADS=[], tab='Novo';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dataBR=s=>s?new Date(s).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+function respostas(l){
+  const r=[
+    ['Nome',l.nome],
+    ['O que mais trava',(l.trava||'')+(l.trava_outro?' — '+l.trava_outro:'')],
+    ['Programa de interesse',l.experiencia],
+    ['Empresa',l.empresa],
+    ['Segmento',l.segmento],
+    ['Faturamento anual',l.faturamento],
+    ['Funcionários',l.funcionarios],
+    ['Instagram',l.instagram],
+    ['WhatsApp',l.whatsapp],
+    ['E-mail',l.email],
+    ['Quando chamar',l.contato==='Pode me chamar agora'?'Pode chamar agora':(l.contato?'Prefere outro momento'+(l.periodo?' · '+l.periodo:''):'')],
+    ['Enviado em',dataBR(l.criado_em)],
+    ['Origem',l.utm_source==='telao'?'QR code do telão':(l.utm_source||'Link direto')],
+  ];
+  if(l.status_por) r.push(['Status marcado por',l.status_por+(l.status_em?' · '+dataBR(l.status_em):'')]);
+  return r.filter(([,v])=>v);
+}
 const quando=l=>l.contato==='Pode me chamar agora'?'Agora':(l.periodo||'');
 function waLink(w){let d=String(w||'').replace(/\D/g,''); if(!d) return ''; if(d.length<=11) d='55'+d; return 'https://wa.me/'+d;}
 function igLink(h){h=String(h||'').replace(/^@/,''); return h?'https://instagram.com/'+encodeURIComponent(h):'';}
@@ -106,8 +132,9 @@ function render(){
     return `<div class="c${q==='Agora'?' agora':''}" data-id="${esc(l.id)}">
       <div class="c-h"><div><div class="c-n">${esc(l.nome)}</div><div class="c-e">${esc(l.empresa)}${l.segmento?' · '+esc(l.segmento):''}</div></div>
         <span class="when${q==='Agora'?' now':''}">${q==='Agora'?'Chamar agora':q?'Prefere: '+esc(q):'Sem preferência'}</span></div>
-      <div class="info"><span class="pill prog">${esc(l.experiencia)}</span><span class="pill">${esc(l.faturamento)}</span><span class="pill">${esc(l.funcionarios)} func.</span><span class="pill">${new Date(l.criado_em).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</span></div>
-      <div class="trava"><b>O que trava:</b> ${esc(l.trava)}${l.trava_outro?' — '+esc(l.trava_outro):''}</div>
+      <div class="info"><span class="pill prog">${esc(l.experiencia)}</span><span class="pill">${esc(l.faturamento)}</span></div>
+      <div class="resp-h"><span>Respostas do formulário</span><button class="copy" data-copy>Copiar respostas</button></div>
+      <dl class="resp">${respostas(l).map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
       <div class="acts">
         ${wa?`<a class="wa" data-wa href="${wa}?text=${msg}" target="_blank" rel="noopener">WhatsApp · ${esc(l.whatsapp)}</a>`:''}
         ${l.instagram?`<a class="lk" href="${igLink(l.instagram)}" target="_blank" rel="noopener">${esc(l.instagram)}</a>`:''}
@@ -132,6 +159,9 @@ $('q').addEventListener('input',render);
 $('list').addEventListener('click',e=>{
   const c=e.target.closest('.c'); if(!c) return;
   const b=e.target.closest('.st button'); if(b){ setStatus(c.dataset.id,b.dataset.s); return; }
+  if(e.target.closest('[data-copy]')){ const l=LEADS.find(x=>x.id===c.dataset.id); if(!l) return;
+    const txt=respostas(l).map(([k,v])=>k+': '+v).join('\n');
+    (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Respostas copiadas'),()=>{prompt('Copie as respostas:',txt);}); return; }
   if(e.target.closest('[data-wa]')){ const l=LEADS.find(x=>x.id===c.dataset.id); if(l && (l.status||'Novo')==='Novo') setStatus(l.id,'Em contato'); }
 });
 $('refresh').onclick=load;
