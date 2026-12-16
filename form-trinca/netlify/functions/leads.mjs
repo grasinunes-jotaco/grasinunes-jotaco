@@ -8,7 +8,7 @@ export default async (req) => {
   const DUPLICADOS = new Set(["6b21af3a8ed610cdad233a8b", "6b21af23447777d5f83e6679", "6b21afab7ddbafea6cd49d36"]);
   // Prováveis testes (escondidos, não apagados): Henrique Nascimento, Rafael Sassanovicz, Ana Fialho, "Teste"
   const OCULTOS = new Set(["6b21afcda08ea286743f71e3", "6b21af2f92f1a0d1b9de93ed", "6b21af1c9ba78ad4b38a337f", "6b21af0f0fe1af4c4637ce66"]);
-  const TESTES = new Set(["6b2163bf123f617b48e56f21", "6b216db381b4050180f37037", "6b216fa63e2a46c3b27ab00d", "6b21743be554580ecde08e97", "6b217b81980f5a0b8355c049"]);
+  const TESTES = new Set(["6b2163bf123f617b48e56f21", "6b216db381b4050180f37037", "6b216fa63e2a46c3b27ab00d", "6b21743be554580ecde08e97", "6b217b81980f5a0b8355c049", "6b21b0e3249c251039477385", "6b228cafa66a5780a9c43d6b"]);
   const leads = (await Promise.all(blobs.map((b) => store.get(b.key, { type: "json" })))).filter((l) => l && !TESTES.has(l.id) && !DUPLICADOS.has(l.id) && !OCULTOS.has(l.id));
   // Junta o status de atendimento de cada contato
   const st = getStore({ name: "trinca-status", consistency: "strong" });
