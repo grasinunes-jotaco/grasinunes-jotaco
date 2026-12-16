@@ -45,6 +45,9 @@ export default async (req) => {
   const TROCAS = { "6b21af8071e6207beca8da3b": "Ana Fialho", "6b21af565c1970fda35c0967": "Ana Fialho",
     "6b21afa2020f51e361a63bb7": "Larissa", "6b21af903e3189f8e08befc8": "Larissa", "6b21af70a393fa1445ae11c9": "Larissa" }; // CLAX da Grasi (Wagner, Adrieni, Valeria) -> Larissa; // Henrique (Arboreal) e Luiza Miotto (Engenharia mental) -> Ana
   leads.forEach((l) => { const t = TROCAS[l.id]; if (!t) return; delete l.grasi_emily; l.ana_lari = t; l.movido = true; });
+  // Trocas entre Grasi e Emily: CLAX acima de R$ 20 mi da Grasi -> Emily (Maria Emília, Luís Carvalho, Paullo Rycardo, Rodolfo Figueiredo)
+  const TROCAS_GE = { "6b21afee41c041fe29477387": "Emily", "6b21af93b48a146a843a3e3f": "Emily", "6b21af7311eb628a73612ea0": "Emily", "6b21af64cc6b698718687eaf": "Emily" };
+  leads.forEach((l) => { if (TROCAS_GE[l.id] && l.grasi_emily) l.grasi_emily = TROCAS_GE[l.id]; });
   // Nenhum contato em duas páginas de vendedor:
   // CLAX até R$ 20 mi fica só com Ana ou Larissa, exceto quem já estava sendo atendido pela Emily/Grasi (lista abaixo).
   const FICA_GRASI_EMILY = new Set(["6b21af596bec0cf4b89202a7"]); // Thiago Duarte -> Emily
