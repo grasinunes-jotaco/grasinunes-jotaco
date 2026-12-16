@@ -6,3 +6,8 @@
   from = "/painel"
   to = "/painel.html"
   status = 200
+
+[[redirects]]
+  from = "/entregas"
+  to = "/entregas.html"
+  status = 200

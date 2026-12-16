@@ -8,7 +8,7 @@ export default async (req: Request) => {
   const checkins = getStore({ name: "checkins", consistency: "strong" })
   // Marcações da equipe visíveis a todos: confirmado (ligação) e onboarding
   const marcas = getStore({ name: "marcas", consistency: "strong" })
-  const TIPOS = ["confirmado", "onboarding"]
+  const TIPOS = ["confirmado", "onboarding", "welcome", "livro", "coautor"]
 
   if (req.method === "POST") {
     const body = await req.json()

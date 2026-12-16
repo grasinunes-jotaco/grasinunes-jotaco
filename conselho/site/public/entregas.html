@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Entregas · Conselho Flávio Augusto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: balcão de entregas do evento, direto
+   IDEA: a lista de retirada com dois carimbos por pessoa
+   PICTURE: totais de kits e livros entregues, lista com botões grandes
+   COLOUR and TYPE: mesmo do painel de presença
+   LAYOUT: faixa preta com abas e totais, lista abaixo */
+:root{color-scheme:light dark;--stage:#0b0b0c;--ivory:#efe9df;--leather:#a8643a;--leather2:#c27c4c;
+  --bg:light-dark(#f6f3ee,#0f0f10);--card:light-dark(#fff,#18181a);--ink:light-dark(#141414,#efe9df);
+  --muted:light-dark(#62605c,#a7a29a);--line:light-dark(#e3ddd3,#2e2d2b);--ok:light-dark(#2f7a4a,#6fcf97);--err:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+.top{background:var(--stage);color:var(--ivory);padding:28px max(5vw,16px) 30px}
+.top .in,.main{max-width:1240px;margin:0 auto}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
+.head p{margin:0;color:#bdb5a8;font-size:15px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:2px 0 0;font-weight:800;letter-spacing:-.02em}
+.upd{font-size:13px;color:#a39b8f}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{border:1px solid #2c2b29;border-radius:14px;padding:14px 16px}
+.kpi span{font-size:14px;color:#bdb5a8}
+.kpi b{display:block;font-size:clamp(34px,5vw,52px);line-height:1;margin-top:6px;font-variant-numeric:tabular-nums}
+.kpi.hl b{color:var(--leather2)}
+.kpi small{color:#a39b8f;font-size:13px}
+.tabs{display:flex;gap:8px;margin-top:20px;overflow-x:auto}
+.tabs a{flex:none;color:#cfc6b8;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:999px;border:1px solid #34322f;min-height:44px;display:inline-flex;align-items:center;gap:8px}
+.tabs a small{font-weight:500;color:#a39b8f}
+@media(max-width:600px){.tabs a small{display:none}.tabs a{padding:10px 16px}}
+.tabs a[aria-current=true]{background:var(--ivory);color:#111;border-color:var(--ivory)}
+.tabs a[aria-current=true] small{color:#555}
+.dias{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+@media(max-width:860px){.dias{grid-template-columns:minmax(0,1fr)}}
+.dia h2{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.dia h2 a{font-size:14px;color:var(--leather);font-weight:700}
+.dia .big{font-size:56px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.dia .sub{color:var(--muted);font-size:14px;margin:4px 0 14px}
+.prog{height:10px;border-radius:99px;background:color-mix(in srgb,var(--line) 70%,transparent);overflow:hidden;margin:6px 0 4px}
+.prog i{display:block;height:100%;background:var(--ok)}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.mini div{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.mini span{display:block;font-size:12px;color:var(--muted)}.mini b{font-size:20px;font-variant-numeric:tabular-nums}
+.top3{margin:14px 0 0;padding:0;list-style:none;font-size:14px}
+.top3 li{display:flex;justify-content:space-between;padding:5px 0;border-top:1px solid var(--line)}
+.d1 .track i{background:var(--leather)}
+.main{padding:24px max(5vw,16px) 60px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+h2{font-size:19px;margin:0 0 14px}
+.bars .r{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:9px 0;font-size:15px}
+.track{display:flex;height:22px;border-radius:6px;background:color-mix(in srgb,var(--line) 60%,transparent);overflow:hidden}
+.track i{display:block;height:100%}.d16{background:var(--ink)}.d17{background:var(--leather)}
+.bars .n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.tools input,.tools select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+.tools input{flex:1 1 220px}
+button,.btn{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:light-dark(var(--stage),var(--leather));color:light-dark(var(--ivory),#fff);border:0}
+button:focus-visible,input:focus,select:focus{outline:3px solid color-mix(in srgb,var(--leather) 45%,transparent)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--muted);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+td small{display:block;color:var(--muted);font-size:13px}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
+.t16{background:var(--ink);color:var(--bg)}.t17{background:var(--leather);color:#fff}
+.ck{min-height:36px;padding:0 12px;font-size:14px;white-space:nowrap}
+.ck.on{background:var(--ok);color:#fff;border-color:var(--ok)}
+.mk{min-height:36px;padding:0 12px;font-size:14px;white-space:nowrap}
+.mk.on.cf{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mk.on.ob{background:var(--leather);color:#fff;border-color:var(--leather)}
+.mk small{display:block;font-size:11px;font-weight:500;opacity:.85}
+.quem{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px;font-size:14px;color:var(--muted)}
+.quem button{min-height:36px;font-size:14px;padding:0 12px}.quem button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.det{display:none}.open+.det{display:table-row}
+.det td{background:color-mix(in srgb,var(--line) 30%,transparent)}
+.det dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px 20px;margin:0}
+.det dt{font-size:12px;color:var(--muted)}.det dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+tr.row{cursor:pointer}tr.row:hover td{background:color-mix(in srgb,var(--leather) 6%,transparent)}
+.empty{padding:36px 10px;text-align:center;color:var(--muted)}
+.count{color:var(--muted);font-size:14px;margin:0 0 8px}
+.login{max-width:400px;margin:12vh auto;padding:0 16px}
+.login .card{padding:28px}
+.login label{display:block;font-weight:600;margin:16px 0 6px}
+.login input{width:100%;font:inherit;font-size:16px;padding:12px 14px;min-height:48px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.login button{width:100%;margin-top:14px;min-height:50px}
+.msg{color:var(--err);font-size:14px;min-height:20px;margin-top:8px}
+.hide{display:none!important}
+dialog{border:0;border-radius:16px;padding:0;width:min(520px,94vw);background:var(--card);color:var(--ink);box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog form{padding:24px}
+dialog h2{margin:0 0 4px}dialog p{margin:0 0 14px;color:var(--muted);font-size:14px}
+.fg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:520px){.fg{grid-template-columns:minmax(0,1fr)}}
+.fg label{display:block;font-weight:600;font-size:14px}.fg .w{grid-column:1/-1}
+.fg input,.fg select{display:block;width:100%;margin-top:4px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+.acts{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+.cpf{display:block;width:max-content;max-width:100%;margin:4px 0 2px;padding:2px 8px;border-radius:6px;background:color-mix(in srgb,var(--leather) 14%,transparent);color:var(--ink);font-weight:700;font-size:14px;font-variant-numeric:tabular-nums;letter-spacing:.02em;white-space:nowrap}
+.man{display:inline-block;font-size:12px;font-weight:700;color:var(--leather);margin-left:6px}
+.mv{margin-top:10px;min-height:36px;font-size:14px}
+.rm{margin-top:10px;color:var(--err);border-color:currentColor;min-height:36px;font-size:14px}
+@media(max-width:600px){.tools>*{flex:1 1 100%}table{font-size:14px}.stack thead{display:none}.stack tr.row{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.stack tr.row td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack tr.row td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--muted);font-size:13px}.stack tr.det td{display:block}.bars .r{grid-template-columns:6.5em minmax(0,1fr) 2.5em}}
+
+.top a.back{color:#cfc6b8;font-size:14px}
+.ent{min-height:44px;padding:0 14px;font-size:14px;white-space:nowrap}
+.ent.on{background:var(--ok);color:#fff;border-color:var(--ok)}
+.ent small,td .ent small{display:block;font-size:11px;font-weight:500;color:inherit;opacity:.9}
+.perf{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.perf button{border:0;border-radius:0;min-height:36px;padding:0 12px;font-size:13px}
+.perf button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.perf button.co[aria-pressed=true]{background:var(--leather);color:#fff}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="head">
+    <div><p>Conselho Flávio Augusto · <a class="back" href="/painel">voltar ao painel de presença</a></p><h1>Entregas: welcome kit e livros</h1></div>
+    <div class="upd" id="upd">Carregando…</div>
+  </div>
+  <nav class="tabs" aria-label="Perfil">
+    <a href="#todos" data-v="">Todos</a>
+    <a href="#membros" data-v="membro">Membros</a>
+    <a href="#coautores" data-v="coautor">Coautores</a>
+  </nav>
+  <div class="kpis" id="kpis"></div>
+</div></header>
+
+<main class="main">
+  <section class="card">
+    <h2 id="tLista">Lista de entregas</h2>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Buscar nome, CPF, empresa…" aria-label="Buscar">
+      <select id="fDia" aria-label="Dia"><option value="">Todos os dias</option><option value="16">Dia 16</option><option value="17">Dia 17</option></select>
+      <select id="fSit" aria-label="Situação"><option value="">Todas as situações</option><option value="wk-nao">Falta welcome kit</option><option value="wk-sim">Welcome kit entregue</option><option value="lv-nao">Falta livro</option><option value="lv-sim">Livro entregue</option></select>
+      <button id="csv">Baixar planilha (CSV)</button>
+    </div>
+    <div class="quem" id="quem"></div>
+    <p class="count" id="count"></p>
+    <table class="stack">
+      <thead><tr><th>Nome</th><th>Empresa</th><th>Dia</th><th>Perfil</th><th>Welcome kit</th><th>Livro</th></tr></thead>
+      <tbody id="tb"></tbody>
+    </table>
+  </section>
+</main>
+
+<script>
+{
+  const $=id=>document.getElementById(id);
+  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  const fmt=iso=>{const d=new Date(iso);return isNaN(d)?'':d.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})};
+  const EQUIPE=['Grasi','Ana','Lari','Emily','Fátima'];
+  let dados=[],vista='',eu='';try{eu=localStorage.getItem('painel-eu')||''}catch(e){}
+
+  const api=async(opts={})=>{const r=await fetch('/api/painel',{...opts,headers:{'content-type':'application/json'}});if(!r.ok)throw new Error(r.status);return r.json()};
+  const perfil=r=>r.coautor?'coautor':'membro';
+  const base=()=>vista?dados.filter(r=>perfil(r)===vista):dados;
+  const kpi=(t,n,sub,hl)=>`<div class="kpi${hl?' hl':''}"><span>${t}</span><b>${n}</b><small>${sub}</small></div>`;
+
+  function pintaQuem(){$('quem').innerHTML='Quem está entregando: '+EQUIPE.map(n=>`<button data-eu="${esc(n)}" aria-pressed="${eu===n}">${esc(n)}</button>`).join('')}
+
+  function filtrados(){
+    const q=norm($('q').value),d=$('fDia').value,s=$('fSit').value;
+    return base().filter(r=>(!d||r.dia===d)&&
+      (!s||(s.startsWith('wk')?(s==='wk-sim')===!!r.welcome:(s==='lv-sim')===!!r.livro))&&
+      (!q||norm([r.nome,r.cpf,r.empresa,r.cidade].join(' ')).includes(q)))
+      .sort((a,b)=>norm(a.nome).localeCompare(norm(b.nome)));
+  }
+  const ent=(r,t,rot)=>{const on=!!r[t];return `<button class="ent${on?' on':''}" data-t="${t}" data-id="${esc(r.id)}" aria-pressed="${on}">${on?'✓ Entregue':'Marcar entregue'}${on?`<small>${esc([r[t+'_por'],fmt(r[t])].filter(Boolean).join(' · '))}</small>`:''}</button>`};
+
+  function render(){
+    document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===vista));
+    const B=base(),wk=B.filter(r=>r.welcome).length,lv=B.filter(r=>r.livro).length;
+    const mem=dados.filter(r=>!r.coautor).length,co=dados.filter(r=>r.coautor).length;
+    $('kpis').innerHTML=kpi(vista==='coautor'?'Coautores':vista==='membro'?'Membros':'Pessoas',B.length,vista?'na lista':`${mem} membros · ${co} coautores`,1)
+      +kpi('Welcome kits entregues',wk,`faltam ${B.length-wk}`)
+      +kpi('Livros entregues',lv,`faltam ${B.length-lv}`)
+      +kpi('Tudo entregue',B.filter(r=>r.welcome&&r.livro).length,'kit e livro');
+    $('tLista').textContent=vista==='coautor'?'Coautores':vista==='membro'?'Membros':'Lista de entregas';
+    const f=filtrados();
+    $('count').textContent=`${f.length} de ${B.length} pessoas`;
+    $('tb').innerHTML=f.length?f.map(r=>`<tr class="row">
+      <td data-l="Nome"><strong>${esc(r.nome)}</strong><span class="cpf">${r.cpf?'CPF '+esc(r.cpf):'CPF não informado'}</span></td>
+      <td data-l="Empresa">${esc(r.empresa)}</td>
+      <td data-l="Dia"><span class="tag t${esc(r.dia)}">Dia ${esc(r.dia)}</span></td>
+      <td data-l="Perfil"><span class="perf"><button data-pf="membro" data-id="${esc(r.id)}" aria-pressed="${!r.coautor}">Membro</button><button class="co" data-pf="coautor" data-id="${esc(r.id)}" aria-pressed="${!!r.coautor}">Coautor</button></span></td>
+      <td data-l="Welcome kit">${ent(r,'welcome')}</td>
+      <td data-l="Livro">${ent(r,'livro')}</td></tr>`).join(''):`<tr><td colspan="6" class="empty">${dados.length?'Ninguém com esses filtros.':'Carregando a lista…'}</td></tr>`;
+  }
+
+  async function carregar(){
+    try{const j=await api();dados=(j.confirmacoes||[]).map(r=>({...r,dia:String(r.dia||''),cpf:String(r.cpf||'')}));
+      $('upd').textContent='Atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});render()}
+    catch(e){$('upd').textContent='Sem conexão. Tentando de novo…'}
+  }
+  async function marcar(r,t,valor){
+    const antes=[r[t],r[t+'_por']];r[t]=valor?new Date().toISOString():'';r[t+'_por']=valor?eu:'';render();
+    try{await api({method:'POST',body:JSON.stringify({acao:'marcar',id:r.id,tipo:t,valor,quem:eu})})}
+    catch(e){[r[t],r[t+'_por']]=antes;render();alert('Não foi possível salvar. Tente de novo.')}
+  }
+
+  $('tb').addEventListener('click',e=>{
+    const b=e.target.closest('[data-t]');
+    if(b){const r=dados.find(x=>x.id===b.dataset.id);if(!r)return;
+      if(r[b.dataset.t]&&!confirm('Desmarcar esta entrega?'))return;marcar(r,b.dataset.t,!r[b.dataset.t]);return}
+    const p=e.target.closest('[data-pf]');
+    if(p){const r=dados.find(x=>x.id===p.dataset.id);if(!r)return;const quer=p.dataset.pf==='coautor';if(!!r.coautor!==quer)marcar(r,'coautor',quer)}
+  });
+  $('quem').addEventListener('click',e=>{const b=e.target.closest('[data-eu]');if(!b)return;eu=eu===b.dataset.eu?'':b.dataset.eu;try{localStorage.setItem('painel-eu',eu)}catch(x){}pintaQuem()});
+  ['q','fDia','fSit'].forEach(id=>$(id).addEventListener('input',render));
+  $('csv').addEventListener('click',()=>{
+    const cel=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+    const cab=['Nome','CPF','Empresa','Dia','Perfil','Welcome kit','Welcome kit por','Livro','Livro por'];
+    const ls=filtrados().map(r=>[r.nome,r.cpf,r.empresa,r.dia,r.coautor?'Coautor':'Membro',fmt(r.welcome),r.welcome_por,fmt(r.livro),r.livro_por].map(cel).join(';'));
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+[cab.map(cel).join(';'),...ls].join('\r\n')],{type:'text/csv;charset=utf-8'}));
+    a.download='entregas-conselho.csv';document.body.appendChild(a);a.click();a.remove();
+  });
+  const lerVista=()=>{vista=location.hash==='#membros'?'membro':location.hash==='#coautores'?'coautor':'';render()};
+  addEventListener('hashchange',lerVista);
+  pintaQuem();lerVista();carregar();
+  setInterval(()=>{if(!document.hidden)carregar()},10000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)carregar()});
+}
+</script>
+</body>
+</html>
