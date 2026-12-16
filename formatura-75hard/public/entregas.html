@@ -115,7 +115,7 @@ tr.completo td.nome{color:var(--ok)}
 <main class="wrap" id="app" hidden>
   <div class="top">
     <div>
-      <div class="eyebrow">Membros e coautores · Welcome kit e livro</div>
+      <div class="eyebrow">Welcome kit: membros e coautores · Livro: coautores</div>
       <h1>Painel de <span>entregas</span></h1>
     </div>
     <div class="meta">
@@ -129,7 +129,7 @@ tr.completo td.nome{color:var(--ok)}
     <div class="k main"><dt>Membros + coautores</dt><dd id="k-total">0</dd><small id="k-total-sub"></small></div>
     <div class="k"><dt>Kits entregues</dt><dd id="k-kit">0</dd><small id="k-kit-sub"></small><div class="bar2"><i id="b-kit"></i></div></div>
     <div class="k"><dt>Kits pendentes</dt><dd id="k-kit-p">0</dd></div>
-    <div class="k"><dt>Livros entregues</dt><dd id="k-livro">0</dd><small id="k-livro-sub"></small><div class="bar2"><i id="b-livro"></i></div></div>
+    <div class="k"><dt>Livros entregues (coautores)</dt><dd id="k-livro">0</dd><small id="k-livro-sub"></small><div class="bar2"><i id="b-livro"></i></div></div>
     <div class="k"><dt>Livros pendentes</dt><dd id="k-livro-p">0</dd></div>
   </dl>
 
@@ -145,7 +145,7 @@ tr.completo td.nome{color:var(--ok)}
       <select id="filtro" aria-label="Filtrar por entrega">
         <option value="">Todas as entregas</option>
         <option value="kit-p">Falta o kit</option>
-        <option value="livro-p">Falta o livro</option>
+        <option value="livro-p">Falta o livro (coautores)</option>
         <option value="kit-ok">Kit entregue</option>
         <option value="livro-ok">Livro entregue</option>
         <option value="tudo">Tudo entregue</option>
@@ -189,12 +189,15 @@ tr.completo td.nome{color:var(--ok)}
 
   function render(){
     var t=dados.length,k=0,l=0,co=0;
-    dados.forEach(function(d){if(d.kit_em)k++;if(d.livro_em)l++;if(d.voce_e==='Coautor')co++;});
+    dados.forEach(function(d){if(d.kit_em)k++;if(d.voce_e==='Coautor'){co++;if(d.livro_em)l++;}});
     $('k-total').textContent=t;$('k-total-sub').textContent=co+' coautores · '+(t-co)+' membros';
     $('k-kit').textContent=k;$('k-kit-p').textContent=t-k;$('k-kit-sub').textContent=pct(k,t)+'% entregue';$('b-kit').style.width=pct(k,t)+'%';
-    $('k-livro').textContent=l;$('k-livro-p').textContent=t-l;$('k-livro-sub').textContent=pct(l,t)+'% entregue';$('b-livro').style.width=pct(l,t)+'%';
+    $('k-livro').textContent=l;$('k-livro-p').textContent=co-l;$('k-livro-sub').textContent=pct(l,co)+'% dos coautores';$('b-livro').style.width=pct(l,co)+'%';
     renderLista();
   }
+
+  // Members only receive the welcome kit; co-authors receive the kit and the book.
+  function completo(d){return !!d.kit_em&&(d.voce_e!=='Coautor'||!!d.livro_em);}
 
   function botao(d,campo,rotulo){
     var on=!!d[campo+'_em'], b=el('button','entrega'+(on?' on':''),on?'✓ '+rotulo+' entregue':'Entregar '+rotulo.toLowerCase());
@@ -214,19 +217,19 @@ tr.completo td.nome{color:var(--ok)}
     var rows=dados.filter(function(d){
       if(tp&&d.voce_e!==tp)return false;
       if(f==='kit-p'&&d.kit_em)return false;
-      if(f==='livro-p'&&d.livro_em)return false;
+      if(f==='livro-p'&&(d.voce_e!=='Coautor'||d.livro_em))return false;
       if(f==='kit-ok'&&!d.kit_em)return false;
       if(f==='livro-ok'&&!d.livro_em)return false;
-      if(f==='tudo'&&!(d.kit_em&&d.livro_em))return false;
+      if(f==='tudo'&&!completo(d))return false;
       if(!q)return true;
       return norm([d.nome,d.email,d.telefone].join(' ')).indexOf(q)>=0||String(d.telefone).replace(/\D/g,'').indexOf(q.replace(/\D/g,'')||'#')>=0;
     }).sort(function(a,b){return norm(a.nome).localeCompare(norm(b.nome));});
     rows.forEach(function(d){
-      var tr=el('tr',d.kit_em&&d.livro_em?'completo':'');
+      var tr=el('tr',completo(d)?'completo':'');
       tr.appendChild(el('td','nome',titulo(d.nome)));
       var tt=el('td','tipo');tt.appendChild(el('span','pill '+d.voce_e,d.voce_e));tr.appendChild(tt);
       var tc=el('td','contato',d.telefone||'');tc.appendChild(el('span','sub',d.email||''));tr.appendChild(tc);
-      var ta=el('td','acao'),bx=el('div','btns');bx.appendChild(botao(d,'kit','Kit'));bx.appendChild(botao(d,'livro','Livro'));ta.appendChild(bx);tr.appendChild(ta);
+      var ta=el('td','acao'),bx=el('div','btns');bx.appendChild(botao(d,'kit','Kit'));if(d.voce_e==='Coautor')bx.appendChild(botao(d,'livro','Livro'));ta.appendChild(bx);tr.appendChild(ta);
       tb.appendChild(tr);
     });
     $('lista-empty').hidden=rows.length>0;
@@ -237,7 +240,7 @@ tr.completo td.nome{color:var(--ok)}
     var esc=function(v){v=String(v==null?'':v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"';};
     var lines=[cols.map(function(c){return esc(c[1]);}).join(';')];
     dados.slice().sort(function(a,b){return norm(a.nome).localeCompare(norm(b.nome));}).forEach(function(d){
-      lines.push(cols.map(function(c){var v=d[c[0]];if(c[0]==='kit_em'||c[0]==='livro_em')v=v?dataBR(v)||'sim':'';return esc(v);}).join(';'));
+      lines.push(cols.map(function(c){var v=d[c[0]];if(c[0]==='livro_em'&&d.voce_e!=='Coautor')v='não se aplica';else if(c[0]==='kit_em'||c[0]==='livro_em')v=v?dataBR(v)||'sim':'';return esc(v);}).join(';'));
     });
     var blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
     var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='entregas-formatura-75hard.csv';
