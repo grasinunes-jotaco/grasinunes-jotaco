@@ -25,8 +25,14 @@ export default async (req: Request) => {
   const store = getStore({ name: "inscricoes", consistency: "strong" })
 
   if (req.method === "POST") {
-    const { id, presente, voce_e, excluir } = await req.json().catch(() => ({}))
+    const { id, presente, voce_e, excluir, kit, livro } = await req.json().catch(() => ({}))
     if (typeof id !== "string" || !/^[0-9a-z-]{6,60}$/.test(id)) return json({ erro: "id" }, 400)
+    for (const [campo, valor] of [["kit", kit], ["livro", livro]] as const) {
+      if (valor === undefined) continue
+      if (valor) await store.setJSON(`${campo}/${id}`, { em: new Date().toISOString() })
+      else await store.delete(`${campo}/${id}`)
+      return json({ ok: true })
+    }
     if (excluir !== undefined) {
       if (excluir) await store.setJSON(`excluido/${id}`, { em: new Date().toISOString() })
       else await store.delete(`excluido/${id}`)
@@ -42,12 +48,16 @@ export default async (req: Request) => {
     return json({ ok: true })
   }
 
-  const [novos, tipos, checkins, excluidos] = await Promise.all([
+  const [novos, tipos, checkins, excluidos, kits, livros] = await Promise.all([
     lerPrefixo(store, "inscritos/"),
     lerPrefixo(store, "tipo/"),
     lerPrefixo(store, "checkin/"),
     lerPrefixo(store, "excluido/"),
+    lerPrefixo(store, "kit/"),
+    lerPrefixo(store, "livro/"),
   ])
+  const kitMap = Object.fromEntries(kits.map(([id, v]) => [id, (v as any)?.em || true]))
+  const livroMap = Object.fromEntries(livros.map(([id, v]) => [id, (v as any)?.em || true]))
   const excl = new Set(excluidos.map(([id]) => id))
   const tipoMap = Object.fromEntries(tipos.map(([id, v]) => [id, (v as any)?.voce_e]))
   const chkMap = Object.fromEntries(checkins.map(([id, v]) => [id, (v as any)?.em || true]))
@@ -67,7 +77,7 @@ export default async (req: Request) => {
     vistos.add(r.id)
     vistos.add(chave)
     if (excl.has(r.id)) continue
-    lista.push({ ...r, voce_e: tipoMap[r.id] || r.voce_e, checkin_em: chkMap[r.id] || null })
+    lista.push({ ...r, voce_e: tipoMap[r.id] || r.voce_e, checkin_em: chkMap[r.id] || null, kit_em: kitMap[r.id] || null, livro_em: livroMap[r.id] || null })
   }
   lista.sort((a, b) => String(b.criado_em).localeCompare(String(a.criado_em)))
   return json({ inscritos: lista, atualizado_em: new Date().toISOString() })

@@ -6,3 +6,8 @@
   for = "/painel"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/entregas"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
