@@ -79,6 +79,15 @@ tr.det b{color:var(--text);font-weight:600;}
 .feat h3{font-size:18px;font-weight:700;color:var(--gold2);margin-bottom:18px;}
 .feat .hb{gap:16px;}
 .mx-card{margin-bottom:12px;}
+.top50{border-color:var(--gold);background:linear-gradient(180deg,rgba(212,175,55,.16),var(--card) 55%);}
+.t50-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:8px;}
+.t50-head h3{font-size:20px;margin-bottom:4px;}
+.t50-sub{color:var(--text2);font-size:13px;}
+.t50-num{font-size:56px;font-weight:700;line-height:1;color:var(--gold2);font-variant-numeric:tabular-nums;}
+.t50-more{margin-top:12px;}
+.mx td.l{text-align:left;}
+.t50 th{text-align:left !important;}
+.t50 a.wa{color:var(--green);text-decoration:none;font-weight:600;}
 .mx-wrap{overflow-x:auto;}
 .mx{width:100%;border-collapse:collapse;font-size:14px;}
 .mx th{color:var(--text3);font-weight:500;font-size:12px;text-align:right;padding:8px 10px;border-bottom:1px solid var(--line2);white-space:nowrap;}
@@ -154,6 +163,7 @@ tr.main.top:hover td{background:rgba(212,175,55,.12);}
   </div>
 
 
+  <div class="card feat mx-card top50"><div class="t50-head"><div><h3>★★ Faturam acima de R$ 50 mi</h3><div class="t50-sub" id="t50-sub"></div></div><div class="t50-num" id="t50-n">–</div></div><div class="mx-wrap"><table class="mx t50" id="t-50"></table></div><div class="t50-more"><button class="btn" id="t50-ver">Ver todos na lista ↓</button></div></div>
   <div class="card feat mx-card"><h3>Atendimento por vendedora</h3><div class="mx-wrap"><table class="mx" id="t-vend"></table></div></div>
   <div class="card feat mx-card"><h3>Faturamento em cada programa <small>quantidade de perfis · ★ acima de R$ 10 mi</small></h3><div class="mx-wrap"><table class="mx" id="t-prog"></table></div></div>
 
@@ -210,7 +220,21 @@ const dona=l=>l.grasi_emily||l.ana_lari||(ABAIXO10.has(l.faturamento)&&!l.movido
 const resps=l=>[dona(l)];
 const VEND=[["Kathleen","/kathleen/"],["Grasi","/grasi/"],["Emily","/emily/"],["Ana Fialho","/ana/"],["Larissa","/larissa/"]];
 const STS=["Novo","Em contato","Agendado","Fechado","Sem interesse"];
+function top50(){
+  const a=LEADS.filter(l=>l.faturamento==='Acima de R$ 50 mi');
+  const at=a.filter(l=>(l.status||'Novo')!=='Novo').length;
+  $('t50-n').textContent=a.length;
+  const porProg=EXP.map(e=>[e,a.filter(l=>l.experiencia===e).length]).filter(x=>x[1]).map(([e,n])=>`${e}: ${n}`).join(' · ');
+  $('t50-sub').innerHTML=`${pct(a.length,LEADS.length)}% dos perfis · ${at} já atendidos, ${a.length-at} ainda novos<br>${porProg}`;
+  const ord=[...a].sort((x,y)=>((x.status||'Novo')==='Novo'?0:1)-((y.status||'Novo')==='Novo'?0:1)||(y.criado_em||'').localeCompare(x.criado_em||''));
+  $('t-50').innerHTML=`<tr><th>Nome</th><th>Empresa</th><th>Programa</th><th>Vendedora</th><th>Status</th><th>Chamar</th><th>WhatsApp</th></tr>`+
+    ord.map(l=>`<tr><td class="l"><b style="font-size:14px">${esc(l.nome)}</b></td><td class="l">${esc(l.empresa)}</td><td class="l">${esc(l.experiencia)}</td><td class="l">${esc(dona(l))}</td>
+      <td class="l"><span class="st st-${stKey(l.status)}">${esc(l.status||'Novo')}</span></td>
+      <td class="l">${l.contato==='Pode me chamar agora'?'<span style="color:var(--green);font-weight:600">Agora</span>':esc((l.periodo||'').split(' (')[0]||'—')}</td>
+      <td class="l">${waLink(l.whatsapp)?`<a class="wa" style="font-size:13px;margin:0" target="_blank" href="${waLink(l.whatsapp)}">${esc(l.whatsapp)}</a>`:'—'}</td></tr>`).join('');
+}
 function tabelas(){
+  top50();
   const cell=(n,b)=>`<td class="${n?'':'z'}">${b?'<b>'+n+'</b>':n}</td>`;
   // Atendimento por vendedora
   let h=`<tr><th>Vendedora</th>${STS.map(s=>`<th>${s}</th>`).join('')}<th>Total</th><th>Atendidos</th></tr>`;
@@ -330,6 +354,7 @@ function table(){
 $('rows').addEventListener('click',e=>{const tr=e.target.closest('tr.main'); if(!tr) return; open=open===tr.dataset.id?null:tr.dataset.id; table();});
 ['q','f-exp','f-fat','f-resp'].forEach(id=>$(id).addEventListener('input',table));
 $('f-top').addEventListener('change',table);
+$('t50-ver').onclick=()=>{$('f-top').checked=false;$('f-fat').value='Acima de R$ 50 mi';table();$('q').closest('.card').scrollIntoView({behavior:'smooth'});};
 $('k-qcard').onclick=()=>{$('f-top').checked=true;table();$('q').closest('.card').scrollIntoView({behavior:'smooth'});};
 $('csv').onclick=()=>{
   const cols=['criado_em','responsavel','nome','empresa','segmento','experiencia','trava','trava_outro','faturamento','funcionarios','instagram','whatsapp','email','contato','periodo','status','utm_source','utm_medium','utm_campaign','utm_content','utm_term'];
