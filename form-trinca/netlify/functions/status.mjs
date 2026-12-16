@@ -1,7 +1,7 @@
 // Salva o status de atendimento de um contato.
 import { getStore } from "@netlify/blobs";
 
-const STATUS = ["Novo", "Em contato", "Agendado", "Fechado", "Sem interesse"];
+const STATUS = ["Novo", "Em contato", "Agendado", "Em negociação", "Fechado", "Sem interesse"];
 
 export default async (req) => {
   if (req.method !== "POST") return new Response("Método não permitido", { status: 405 });

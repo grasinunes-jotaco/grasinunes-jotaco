@@ -22,7 +22,7 @@ h1{font-size:26px;font-weight:700;margin-top:4px;}
 .btn{appearance:none;border:1px solid var(--line2);background:var(--card);color:var(--text);font:inherit;font-size:13px;font-weight:600;padding:8px 14px;border-radius:8px;cursor:pointer;text-decoration:none;}
 .btn:hover{background:var(--card2);}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;}
-.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:12px;}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:12px;}
 .kpi{cursor:pointer;}
 .kpi.on{border-color:var(--gold);}
 .kpi .l{color:var(--text2);font-size:13px;}
@@ -39,10 +39,11 @@ h2{font-size:15px;font-weight:600;margin:22px 0 10px;}
 .res tr.on td{background:var(--goldbg);}
 .bar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:rgba(255,255,255,.04);min-width:120px;margin-top:6px;}
 .bar i{display:block;height:100%;}
-.c-novo{background:#52525b}.c-contato{background:var(--blue)}.c-agendado{background:var(--gold)}.c-fechado{background:var(--green)}.c-sem{background:#3f3f46}
+.c-novo{background:#52525b}.c-contato{background:var(--blue)}.c-agendado{background:var(--gold)}.c-negociacao{background:#fb923c}.c-fechado{background:var(--green)}.c-sem{background:#3f3f46}
 .st{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;border:1px solid var(--line2);color:var(--text2);white-space:nowrap;}
 .st-contato{color:var(--blue);border-color:rgba(147,197,253,.4);}
 .st-agendado{color:var(--gold2);border-color:rgba(212,175,55,.45);}
+.st-negociacao{color:#fdba74;border-color:rgba(251,146,60,.5);background:rgba(251,146,60,.1);}
 .st-fechado{color:var(--green);border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.1);}
 .st-sem{color:var(--text3);}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
@@ -84,8 +85,8 @@ h2{font-size:15px;font-weight:600;margin:22px 0 10px;}
 <div class="card scroll"><table class="tbl" id="list"></table></div>
 </div>
 <script>
-const ST=["Novo","Em contato","Agendado","Fechado","Sem interesse"];
-const KEY={"Novo":"novo","Em contato":"contato","Agendado":"agendado","Fechado":"fechado","Sem interesse":"sem"};
+const ST=["Novo","Em contato","Agendado","Em negociação","Fechado","Sem interesse"];
+const KEY={"Novo":"novo","Em contato":"contato","Agendado":"agendado","Em negociação":"negociacao","Fechado":"fechado","Sem interesse":"sem"};
 const ABAIXO10=new Set(["Até R$ 1 mi","R$ 1 a 5 mi","R$ 5 a 10 mi"]);
 const ACIMA10=new Set(["R$ 10 a 20 mi","R$ 20 a 50 mi","Acima de R$ 50 mi"]);
 const GRUPOS=[

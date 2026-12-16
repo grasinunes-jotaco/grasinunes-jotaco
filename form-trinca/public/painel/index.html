@@ -130,6 +130,7 @@ tr.main.top:hover td{background:rgba(212,175,55,.12);}
 .st{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;border:1px solid var(--line2);color:var(--text2);}
 .st-contato{color:#93c5fd;border-color:rgba(147,197,253,.4);}
 .st-agendado{color:var(--gold2);border-color:var(--goldb,rgba(212,175,55,.45));}
+.st-negociacao{color:#fdba74;border-color:rgba(251,146,60,.5);background:rgba(251,146,60,.1);}
 .st-fechado{color:var(--green);border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.1);}
 .st-sem{color:var(--text3);}
 .resp{margin:0 4px 4px 0;display:inline-block;padding:2px 9px;border-radius:999px;border:1px solid var(--line2);font-size:12px;white-space:nowrap;}
@@ -208,7 +209,7 @@ const OBJ=["Crescer o faturamento","Fazer networking e negócios","Ganhar visibi
 const TRV=["Vendas abaixo do potencial","Pouca visibilidade da marca","Falta de pessoas do mesmo nível para trocar ideias","Outro"];
 const QUAL=new Set(["R$ 10 a 20 mi","R$ 20 a 50 mi","Acima de R$ 50 mi"]);
 const isTop=l=>QUAL.has(l.faturamento);
-const stKey=s=>({'Novo':'novo','Em contato':'contato','Agendado':'agendado','Fechado':'fechado','Sem interesse':'sem'}[s||'Novo']||'novo');
+const stKey=s=>({'Novo':'novo','Em contato':'contato','Agendado':'agendado','Em negociação':'negociacao','Fechado':'fechado','Sem interesse':'sem'}[s||'Novo']||'novo');
 // Quem atende cada faixa de faturamento
 const ABAIXO10=new Set(["Até R$ 1 mi","R$ 1 a 5 mi","R$ 5 a 10 mi"]);
 const RESP_ABAIXO10="Kathleen", RESP_ACIMA10="Grasi e Emily";
@@ -219,7 +220,7 @@ const respFat=l=>ABAIXO10.has(l.faturamento)?RESP_ABAIXO10:(isTop(l)?RESP_ACIMA1
 const dona=l=>l.grasi_emily||l.ana_lari||(ABAIXO10.has(l.faturamento)&&!l.movido?RESP_ABAIXO10:'A definir');
 const resps=l=>[dona(l)];
 const VEND=[["Kathleen","/kathleen/"],["Grasi","/grasi/"],["Emily","/emily/"],["Ana Fialho","/ana/"],["Larissa","/larissa/"]];
-const STS=["Novo","Em contato","Agendado","Fechado","Sem interesse"];
+const STS=["Novo","Em contato","Agendado","Em negociação","Fechado","Sem interesse"];
 function top50(){
   const a=LEADS.filter(l=>l.faturamento==='Acima de R$ 50 mi');
   const at=a.filter(l=>(l.status||'Novo')!=='Novo').length;
