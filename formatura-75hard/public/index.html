@@ -54,7 +54,7 @@ input[aria-invalid="true"]{border-color:var(--err)}
 .hint{font-size:.8rem;color:var(--muted)}
 fieldset{border:0;margin:0;padding:0;min-width:0}
 legend{font-weight:600;font-size:.92rem;padding:0;margin-bottom:6px}
-.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 @media (max-width:480px){.opts{grid-template-columns:1fr}}
 .opt{display:flex;align-items:center;gap:10px;font-weight:500;background:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer}
 .opt input{width:auto;accent-color:var(--gold);margin:0}
@@ -103,8 +103,7 @@ button[disabled]{opacity:.6;cursor:progress}
     <fieldset class="field" id="tipo">
       <legend>Você é</legend>
       <div class="opts">
-        <label class="opt"><input type="radio" name="voce_e" value="Coautor" required> Sou coautor</label>
-        <label class="opt"><input type="radio" name="voce_e" value="Membro"> Sou membro</label>
+        <label class="opt"><input type="radio" name="voce_e" value="Membro" required> Sou membro</label>
         <label class="opt"><input type="radio" name="voce_e" value="Convidado"> Sou convidado</label>
       </div>
       <span class="error" id="tipo-err" hidden>Escolha uma opção.</span>
