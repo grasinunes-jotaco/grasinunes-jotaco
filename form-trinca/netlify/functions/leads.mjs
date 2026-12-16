@@ -58,7 +58,11 @@ export default async (req) => {
     else { delete l.grasi_emily; l.movido = true; }
   });
   // Mudanças de vendedora pedidas uma a uma (valem por cima de tudo)
-  const PARA = { "6b21afcf7d8d5cc17cbde7b6": "Emily" }; // Kimberlím (Fort Liberty Club): Kathleen -> Emily
+  const PARA = {
+    "6b21afcf7d8d5cc17cbde7b6": "Emily", // Kimberlím (Fort Liberty Club): Kathleen -> Emily
+    "6b21afaa1c9c54176b612e9c": "Emily", // Tatiana Quevedo (WOW! Têxtil): Kathleen -> Emily
+    "6b21af97be416ef416ca2c25": "Emily", // Ueslei Rocha de Brito (Sevilha): Kathleen -> Emily
+  };
   leads.forEach((l) => {
     const v = PARA[l.id]; if (!v) return;
     l.movido = true;
