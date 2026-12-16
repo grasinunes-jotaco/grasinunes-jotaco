@@ -57,6 +57,15 @@ export default async (req) => {
     if (FICA_GRASI_EMILY.has(l.id)) { l.ana_lari = ""; l.movido = false; }
     else { delete l.grasi_emily; l.movido = true; }
   });
+  // Mudanças de vendedora pedidas uma a uma (valem por cima de tudo)
+  const PARA = { "6b21afcf7d8d5cc17cbde7b6": "Emily" }; // Kimberlím (Fort Liberty Club): Kathleen -> Emily
+  leads.forEach((l) => {
+    const v = PARA[l.id]; if (!v) return;
+    l.movido = true;
+    if (v === "Grasi" || v === "Emily") { l.grasi_emily = v; l.ana_lari = ""; }
+    else if (v === "Ana Fialho" || v === "Larissa") { delete l.grasi_emily; l.ana_lari = v; }
+    else if (v === "Kathleen") { delete l.grasi_emily; l.ana_lari = ""; l.movido = false; }
+  });
   leads.sort((a, b) => (a.criado_em < b.criado_em ? 1 : -1));
   return new Response(JSON.stringify({ leads, atualizado_em: new Date().toISOString() }), {
     headers: { "content-type": "application/json", "cache-control": "no-store" },
