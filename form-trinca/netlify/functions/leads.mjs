@@ -42,7 +42,8 @@ export default async (req) => {
     l.grasi_emily = GRASI_EMILY[l.id] || (g++ % 2 === 0 ? "Grasi" : "Emily");
   });
   // Trocas pedidas uma a uma (vale por cima das regras acima)
-  const TROCAS = { "6b21af8071e6207beca8da3b": "Ana Fialho", "6b21af565c1970fda35c0967": "Ana Fialho" }; // Henrique (Arboreal) e Luiza Miotto (Engenharia mental) -> Ana
+  const TROCAS = { "6b21af8071e6207beca8da3b": "Ana Fialho", "6b21af565c1970fda35c0967": "Ana Fialho",
+    "6b21afa2020f51e361a63bb7": "Larissa", "6b21af903e3189f8e08befc8": "Larissa", "6b21af70a393fa1445ae11c9": "Larissa" }; // CLAX da Grasi (Wagner, Adrieni, Valeria) -> Larissa; // Henrique (Arboreal) e Luiza Miotto (Engenharia mental) -> Ana
   leads.forEach((l) => { const t = TROCAS[l.id]; if (!t) return; delete l.grasi_emily; l.ana_lari = t; l.movido = true; });
   leads.sort((a, b) => (a.criado_em < b.criado_em ? 1 : -1));
   return new Response(JSON.stringify({ leads, atualizado_em: new Date().toISOString() }), {
