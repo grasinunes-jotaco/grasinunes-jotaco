@@ -58,6 +58,10 @@ h1{font-size:26px;font-weight:700;margin:4px 0 2px;}
 .st button.on[data-s="Em negociação"]{background:rgba(251,146,60,.16);border-color:#fb923c;color:#fdba74;}
 .st button.on[data-s="Fechado"]{background:rgba(52,211,153,.16);border-color:var(--green);color:var(--green);}
 .st button.on[data-s="Declínio"]{background:rgba(248,113,113,.16);border-color:#f87171;color:#fca5a5;}
+.st button.on[data-s="Indicado para outro clube"]{background:rgba(192,132,252,.16);border-color:#c084fc;color:#d8b4fe;}
+.st button[data-s="Indicado para outro clube"]{grid-column:span 2;}
+.motivo.ind{color:#d8b4fe;background:rgba(192,132,252,.08);border-color:rgba(192,132,252,.3);}
+.motivo.ind b{color:#e9d5ff;}
 .motivo{font-size:13px;color:#fca5a5;background:rgba(248,113,113,.08);border:1px solid rgba(248,113,113,.3);border-radius:8px;padding:8px 10px;margin-top:8px;}
 .motivo b{color:#fecaca;}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:flex-end;justify-content:center;z-index:60;padding:16px;}
@@ -90,14 +94,14 @@ h1{font-size:26px;font-weight:700;margin:4px 0 2px;}
   <input class="search" id="q" type="search" placeholder="Buscar por nome, empresa, @, WhatsApp…">
   <div class="list" id="list"></div>
 </div>
-<div class="modal" id="mdl" hidden><div class="mbox"><div class="mt">Motivo do declínio</div><div class="ms" id="mdl-n"></div>
+<div class="modal" id="mdl" hidden><div class="mbox"><div class="mt" id="mdl-h">Motivo do declínio</div><div class="ms" id="mdl-n"></div>
 <textarea id="mdl-t" rows="4" maxlength="500" placeholder="Escreva por que o contato declinou (ex.: sem orçamento agora, já faz outra mentoria, não é o momento…)"></textarea>
-<div class="merr" id="mdl-e"></div><div class="mbtns"><button class="mb" id="mdl-c">Cancelar</button><button class="mb pri" id="mdl-ok">Salvar declínio</button></div></div></div>
+<div class="merr" id="mdl-e"></div><div class="mbtns"><button class="mb" id="mdl-c">Cancelar</button><button class="mb pri" id="mdl-ok">Salvar</button></div></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
 const ABAIXO10=new Set(["Até R$ 1 mi","R$ 1 a 5 mi","R$ 5 a 10 mi"]);
-const STATUS=["Novo","Em contato","Agendado","Em negociação","Fechado","Declínio","Sem interesse"];
+const STATUS=["Novo","Em contato","Agendado","Em negociação","Fechado","Declínio","Indicado para outro clube","Sem interesse"];
 let LEADS=[], tab='Novo';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -118,7 +122,7 @@ function respostas(l){
     ['Enviado em',dataBR(l.criado_em)],
     ['Origem',l.utm_source==='telao'?'QR code do telão':(l.utm_source||'Link direto')],
   ];
-  if(l.status==='Declínio'&&l.status_motivo) r.push(['Motivo do declínio',l.status_motivo]);
+  if(PEDE[l.status]&&l.status_motivo) r.push([rotulo(l.status),l.status_motivo]);
   if(l.status_por) r.push(['Status marcado por',l.status_por+(l.status_em?' · '+dataBR(l.status_em):'')]);
   return r.filter(([,v])=>v);
 }
@@ -160,34 +164,40 @@ function render(){
       </div>
       <div class="st-lbl">Status do atendimento</div>
       <div class="st">${STATUS.map(s=>`<button data-s="${s}" class="${s===cur?'on':''}">${s}</button>`).join('')}</div>
-      ${l.status==='Declínio'&&l.status_motivo?`<div class="motivo"><b>Motivo do declínio:</b> ${esc(l.status_motivo)} <button class="copy" data-motivo style="margin-left:6px">editar</button></div>`:''}
+      ${PEDE[l.status]&&l.status_motivo?`<div class="motivo${l.status==='Declínio'?'':' ind'}"><b>${rotulo(l.status)}:</b> ${esc(l.status_motivo)} <button class="copy" data-motivo style="margin-left:6px">editar</button></div>`:''}
       <div class="saved">${l.status_em?'Atualizado em '+new Date(l.status_em).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):''}</div>
     </div>`;
   }).join('');
 }
 async function setStatus(id,status,motivo){
   const l=LEADS.find(x=>x.id===id); if(!l) return;
-  const prev=[l.status,l.status_motivo,l.status_por]; l.status=status; l.status_motivo=status==='Declínio'?motivo:''; l.status_por='Ana Fialho'; l.status_em=new Date().toISOString(); render();
+  const prev=[l.status,l.status_motivo,l.status_por]; l.status=status; l.status_motivo=PEDE[status]?motivo:''; l.status_por='Ana Fialho'; l.status_em=new Date().toISOString(); render();
   try{
     const r=await fetch('/api/status',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id,status,por:'Ana Fialho',motivo:motivo||''})});
     if(!r.ok) throw 0; toast('Status salvo: '+status);
   }catch(e){ [l.status,l.status_motivo,l.status_por]=prev; render(); toast('Não foi possível salvar. Tente de novo.'); }
 }
-let MDL=null;
-function pedirMotivo(id){
-  const l=LEADS.find(x=>x.id===id); if(!l) return; MDL=id;
-  $('mdl-n').textContent=l.nome+(l.empresa?' · '+l.empresa:''); $('mdl-t').value=l.status==='Declínio'?(l.status_motivo||''):''; $('mdl-e').textContent='';
+let MDL=null, MDS=null;
+// Status que pedem um texto antes de salvar
+const PEDE={"Declínio":{t:"Motivo do declínio",ph:"Escreva por que o contato declinou (ex.: sem orçamento agora, já faz outra mentoria, não é o momento…)",b:"Salvar declínio",e:"Escreva o motivo para salvar o declínio."},
+  "Indicado para outro clube":{t:"Indicado para qual clube ou mentor?",ph:"Escreva o nome do clube ou do mentor indicado (e, se quiser, o motivo)",b:"Salvar indicação",e:"Escreva o clube ou mentor indicado."}};
+const rotulo=s=>s==='Declínio'?'Motivo do declínio':'Indicado para';
+
+function pedirMotivo(id,st){
+  const l=LEADS.find(x=>x.id===id); if(!l) return; MDL=id; MDS=st; const c=PEDE[st];
+  $('mdl-h').textContent=c.t; $('mdl-t').placeholder=c.ph; $('mdl-ok').textContent=c.b;
+  $('mdl-n').textContent=l.nome+(l.empresa?' · '+l.empresa:''); $('mdl-t').value=l.status===st?(l.status_motivo||''):''; $('mdl-e').textContent='';
   $('mdl').hidden=false; setTimeout(()=>$('mdl-t').focus(),50);
 }
 $('mdl-c').onclick=()=>{ $('mdl').hidden=true; MDL=null; };
 $('mdl').addEventListener('click',e=>{ if(e.target.id==='mdl'){ $('mdl').hidden=true; MDL=null; } });
-$('mdl-ok').onclick=()=>{ const t=$('mdl-t').value.trim(); if(t.length<3){ $('mdl-e').textContent='Escreva o motivo para salvar o declínio.'; return; } $('mdl').hidden=true; setStatus(MDL,'Declínio',t); MDL=null; };
+$('mdl-ok').onclick=()=>{ const t=$('mdl-t').value.trim(); if(t.length<2){ $('mdl-e').textContent=PEDE[MDS].e; return; } $('mdl').hidden=true; setStatus(MDL,MDS,t); MDL=null; };
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]'); if(!b) return; tab=b.dataset.t; render();});
 $('q').addEventListener('input',render);
 $('list').addEventListener('click',e=>{
   const c=e.target.closest('.c'); if(!c) return;
-  const b=e.target.closest('.st button'); if(b){ if(b.dataset.s==='Declínio') pedirMotivo(c.dataset.id); else setStatus(c.dataset.id,b.dataset.s); return; }
-  if(e.target.closest('[data-motivo]')){ pedirMotivo(c.dataset.id); return; }
+  const b=e.target.closest('.st button'); if(b){ if(PEDE[b.dataset.s]) pedirMotivo(c.dataset.id,b.dataset.s); else setStatus(c.dataset.id,b.dataset.s); return; }
+  if(e.target.closest('[data-motivo]')){ const l=LEADS.find(x=>x.id===c.dataset.id); if(l&&PEDE[l.status]) pedirMotivo(l.id,l.status); return; }
   if(e.target.closest('[data-copy]')){ const l=LEADS.find(x=>x.id===c.dataset.id); if(!l) return;
     const txt=respostas(l).map(([k,v])=>k+': '+v).join('\n');
     (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Respostas copiadas'),()=>{prompt('Copie as respostas:',txt);}); return; }
