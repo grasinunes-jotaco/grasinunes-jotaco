@@ -63,6 +63,11 @@ export default async (req) => {
     "6b21afaa1c9c54176b612e9c": "Emily", // Tatiana Quevedo (WOW! Têxtil): Kathleen -> Emily
     "6b21af97be416ef416ca2c25": "Emily", // Ueslei Rocha de Brito (Sevilha): Kathleen -> Emily
     "6b21af76cf6a3bf8a8a9e3d8": "Emily", // Lussandra Pratti (Dsm): Kathleen -> Emily
+    // Mesma empresa com uma vendedora só
+    "6b21afa328bc50b0e3f35711": "Larissa", // Laysa Damasceno (Évola)
+    "6b21af5a352d7f1a6627259f": "Larissa", // Sabrina (Pizza Gui Up)
+    "6b21af8cf9ccc3d2ce0b6cb1": "Ana Fialho", // Arthur Costa Ramos (Arbon)
+    "6b21af428ea4acc672a63bb9": "Ana Fialho", // Enzo Guimarães Felipe (Arbon)
   };
   leads.forEach((l) => {
     const v = PARA[l.id]; if (!v) return;
