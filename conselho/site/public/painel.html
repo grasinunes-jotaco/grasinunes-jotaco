@@ -107,6 +107,7 @@ dialog h2{margin:0 0 4px}dialog p{margin:0 0 14px;color:var(--muted);font-size:1
 .fg label{display:block;font-weight:600;font-size:14px}.fg .w{grid-column:1/-1}
 .fg input,.fg select{display:block;width:100%;margin-top:4px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
 .acts{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+.cpf{display:block;width:max-content;max-width:100%;margin:4px 0 2px;padding:2px 8px;border-radius:6px;background:color-mix(in srgb,var(--leather) 14%,transparent);color:var(--ink);font-weight:700;font-size:14px;font-variant-numeric:tabular-nums;letter-spacing:.02em;white-space:nowrap}
 .man{display:inline-block;font-size:12px;font-weight:700;color:var(--leather);margin-left:6px}
 .mv{margin-top:10px;min-height:36px;font-size:14px}
 .rm{margin-top:10px;color:var(--err);border-color:currentColor;min-height:36px;font-size:14px}
@@ -265,7 +266,7 @@ dialog h2{margin:0 0 4px}dialog p{margin:0 0 14px;color:var(--muted);font-size:1
     const f=filtrados();
     $('count').textContent=`${f.length} de ${base().length} confirmações`;
     $('tb').innerHTML=f.length?f.map(r=>`<tr class="row${abertos.has(r.id)?' open':''}" data-id="${esc(r.id)}">
-      <td data-l="Nome"><strong>${esc(r.nome)}</strong>${r.fonte==='manual'?'<span class="man">incluído pela equipe</span>':''}<small>${esc(r.cidade)}</small></td>
+      <td data-l="Nome"><strong>${esc(r.nome)}</strong>${r.fonte==='manual'?'<span class="man">incluído pela equipe</span>':''}<span class="cpf">${r.cpf?'CPF '+esc(r.cpf):'CPF não informado'}</span><small>${esc(r.cidade)}</small></td>
       <td data-l="Empresa">${esc(r.empresa)}</td>
       <td data-l="Dia"><span class="tag t${esc(r.dia)}">Dia ${esc(r.dia)}</span></td>
       <td data-l="Convidou">${esc(r.convidado_por)}</td>
