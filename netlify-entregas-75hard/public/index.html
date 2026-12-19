@@ -173,39 +173,31 @@ const N={
 };
 const SRC='Números de matérias de imprensa (Expansión, Merca2.0, ABC da Comunicação, Times Brasil, A Gazeta) e da própria empresa; valores aproximados. Grupo S1: sem números públicos encontrados.';
 const DEF={
-  nf:`• Patrocinador oficial, com stand no evento
-• Mais de 22 anos de mercado, com sede em Diadema (SP)
-• 8.000 m² de estoque de equipamentos para remanufatura, segundo a empresa
-• Portfólio: máquinas de musculação, pesos livres, acessórios e projetos completos para academias
-• Pós-venda com atendimento nacional: assistência técnica, reformas e venda de peças
+  nf:`• Patrocinador oficial, stand no evento
+• Mais de 22 anos de mercado, sede em Diadema (SP)
+• Máquinas de musculação, pesos livres, acessórios e projetos completos para academias
+• Pós-venda nacional: assistência técnica, reformas e peças
 • Instagram: @newfitnessbr`,
-  s1:`• Patrocinador oficial
-• Responsável por toda a cenografia do evento
-• Sem stand
-• Confirmar: área de atuação e @ ou contato para marcar`,
-  pv:`• Grupo Bimbo estará com o Joel durante todo o ano de 2027
-• Marca de pães do Grupo Bimbo, maior panificadora do mundo
-• Linha Vital: pães com mais proteína, sem adição de açúcar
-• Stand no evento, com alimentação
-• Confirmar: qual produto da linha Vital está no evento`,
-  r10:`• Grupo Bimbo estará com o Joel durante todo o ano de 2027
-• Marca de tortilhas (wraps) do Grupo Bimbo, líder da categoria
-• Para lanches e refeições rápidas; tem quiosque no Parque Ibirapuera (SP)
-• Stand no evento, com alimentação`,
-  lq:`• Marca brasileira de hidratação, lançada entre o fim de 2023 e 2024
-• Presente em cerca de 5 mil pontos de venda, incluindo Drogasil
-• Eletrólitos zero açúcar, em sachês, para treino e dia a dia
-• Stand e fornecimento de produtos no evento
-• Confirmar: sabor ou produto que querem destacar`,
-  mi:`• Água mineral do Grupo Edson Queiroz
-• Fonte e fábrica em Campos do Jordão (SP), desde 1974
-• Forneceu a água do evento
-• Sem stand`,
-  tb:`• Energético da The Best, rede de açaí com mais de 800 lojas, lançado em dezembro
-• Cafeína natural, sem taurina e sem adição de açúcar
-• Forneceu os energéticos do evento
-• Sem stand
-• Confirmar: sabores no evento (as matérias citam Pitaya e Mate com Limão)`
+  s1:`• Patrocinador oficial, cenografia do evento
+• Empresa de cenografia
+• Fez toda a cenografia do evento`,
+  pv:`• Stand de alimentação
+• Parceira do Joel durante todo o ano de 2027
+• Marca de pães do Grupo Bimbo, que se apresenta como a maior panificadora do mundo
+• Linha Vital: pães com mais proteína, sem adição de açúcar`,
+  r10:`• Stand de alimentação
+• Parceira do Joel durante todo o ano de 2027
+• Tortilhas (wraps), líder da categoria segundo a marca
+• Para lanches e refeições rápidas`,
+  lq:`• Stand e fornecimento de produtos
+• Eletrólitos zero açúcar, para treino e dia a dia
+• Cerca de 5 mil pontos de venda`,
+  mi:`• Fornecimento de água
+• Água mineral do Grupo Edson Queiroz
+• Fonte em Campos do Jordão (SP) desde 1974`,
+  tb:`• Fornecimento de energéticos
+• Energético da rede de açaí The Best, que tem mais de 800 lojas
+• Cafeína natural, sem taurina e sem adição de açúcar`
 };
 let BR={};
 async function send(kind,id,value){const r=await fetch('/api/state',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({kind,id,value})});if(!r.ok)throw 0}
