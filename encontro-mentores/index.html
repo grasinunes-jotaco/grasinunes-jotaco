@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111318">
+<meta name="robots" content="noindex,nofollow">
+<title>Encontro de Mentores — Painel de Inscrições</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f5f7;--card:#fff;--bg3:#f0f1f5;--b1:rgba(0,0,0,.07);--b2:rgba(0,0,0,.12);
+  --text:#111827;--text2:#4b5563;--text3:#9ca3af;
+  --blue:#1d6fdb;--bluebg:rgba(29,111,219,.08);
+  --green:#0e9964;--gnbg:rgba(14,153,100,.1);
+  --amber:#b45309;--ambg:rgba(180,83,9,.1);
+  --red:#dc2626;--rdbg:rgba(220,38,38,.08);
+  --violet:#7c3aed;--teal:#0891b2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;font-size:15px;line-height:1.5}
+.mono{font-family:'Space Mono',monospace}
+header{background:#111318;color:#fff;padding:22px 24px}
+.hwrap,main{max-width:1180px;margin:0 auto}
+.hwrap{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.logo{font-family:'Space Mono',monospace;font-weight:700;color:#6aa8ff;letter-spacing:.04em;font-size:13px}
+h1{font-size:26px;font-weight:700;margin-top:4px}
+.sub{color:#9ca3af;font-size:14px}
+.status{font-size:12px;color:#9ca3af;text-align:right}
+.status b{color:#fff}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#9ca3af;margin-right:6px;vertical-align:middle}
+.dot.live{background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.25)}
+.btn{margin-top:6px;background:transparent;border:1px solid #374151;color:#e5e7eb;border-radius:7px;padding:5px 12px;font:inherit;font-size:12px;cursor:pointer}
+.btn:hover{background:#1f2937}
+main{padding:22px 16px 60px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--b1);border-radius:14px;padding:16px 18px}
+.kpi .l{font-size:12px;color:var(--text2);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.kpi .v{font-family:'Space Mono',monospace;font-size:32px;font-weight:700;margin-top:4px;line-height:1.1}
+.kpi .d{font-size:13px;color:var(--text3);margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--b1);border-radius:14px;padding:18px}
+.card h2{font-size:15px;font-weight:600;margin-bottom:2px}
+.card .hint{font-size:12.5px;color:var(--text3);margin-bottom:14px}
+.bar-row{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:10px;margin:9px 0;font-size:14px}
+.bar-row .lab{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text2)}
+.track{background:var(--bg3);border-radius:6px;height:22px;overflow:hidden}
+.fill{height:100%;border-radius:6px;transition:width .5s}
+.num{font-family:'Space Mono',monospace;font-size:13px;text-align:right}
+.num small{color:var(--text3)}
+.stack{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:8px 0 12px}
+.stack div{display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Space Mono',monospace;font-size:13px;font-weight:700;min-width:0}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--text2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.timeline{display:flex;align-items:flex-end;gap:3px;height:150px;padding-top:10px;border-bottom:1px solid var(--b2)}
+.timeline .tb{flex:1;background:var(--blue);border-radius:3px 3px 0 0;min-height:2px;position:relative}
+.timeline .tb:hover{background:#1558b8}
+.tl-axis{display:flex;justify-content:space-between;font-size:11.5px;color:var(--text3);margin-top:6px;font-family:'Space Mono',monospace}
+.tip{position:fixed;pointer-events:none;background:#111318;color:#fff;font-size:12px;padding:5px 9px;border-radius:6px;display:none;z-index:9}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.tools input,.tools select{font:inherit;font-size:14px;padding:8px 11px;border:1px solid var(--b2);border-radius:8px;background:#fff}
+.tools input{flex:1;min-width:200px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--text2);padding:8px 10px;border-bottom:1px solid var(--b2);cursor:pointer;white-space:nowrap;user-select:none}
+td{padding:8px 10px;border-bottom:1px solid var(--b1)}
+tr:hover td{background:#fafbfc}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600}
+.t-sim{background:var(--gnbg);color:var(--green)}.t-nao{background:var(--rdbg);color:var(--red)}.t-vazio{background:var(--bg3);color:var(--text3)}
+.t-tenho{background:var(--bluebg);color:var(--blue)}.t-criar{background:var(--ambg);color:var(--amber)}
+.tblwrap{overflow-x:auto;max-height:560px;overflow-y:auto}
+thead th{position:sticky;top:0;background:#fff}
+.count{font-size:13px;color:var(--text3);margin-left:auto;align-self:center}
+.note{font-size:12.5px;color:var(--text3);margin-top:10px}
+@media(max-width:600px){.bar-row{grid-template-columns:110px 1fr 62px}h1{font-size:21px}.kpi .v{font-size:26px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <div>
+      <div class="logo">JOTA CO · JOEL JOTA</div>
+      <h1>Encontro de Mentores — Inscrições</h1>
+      <div class="sub">Evento 24/02 · respostas do formulário "MLS Escola Podcast"</div>
+    </div>
+    <div class="status">
+      <div><span class="dot" id="dot"></span><span id="src">Carregando…</span></div>
+      <div>Atualizado: <b id="upd">—</b></div>
+      <button class="btn" id="reload">↻ Atualizar dados</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="kpis" id="kpis"></section>
+
+  <section class="grid">
+    <div class="card">
+      <h2>Presença no dia 24/02</h2>
+      <div class="hint">Confirmação de presença entre inscritos únicos</div>
+      <div class="stack" id="stackPres"></div>
+      <div class="legend" id="legPres"></div>
+    </div>
+    <div class="card">
+      <h2>Podcast: já tem ou vai criar?</h2>
+      <div class="hint">Estágio de cada mentor em relação ao podcast</div>
+      <div class="stack" id="stackPod"></div>
+      <div class="legend" id="legPod"></div>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h2>Estratégia mais importante agora</h2>
+      <div class="hint">Qual estratégia o mentor prioriza</div>
+      <div id="barsEstr"></div>
+    </div>
+    <div class="card">
+      <h2>Estratégia × Podcast</h2>
+      <div class="hint">Prioridade de quem já tem vs. quem vai criar podcast</div>
+      <div id="barsCross"></div>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h2>Clubes com mais inscritos</h2>
+      <div class="hint">Nomes de clube agrupados (maiúsculas, acentos e "club/clube" ignorados)</div>
+      <div id="barsClub"></div>
+    </div>
+    <div class="card">
+      <h2>Ritmo das inscrições</h2>
+      <div class="hint" id="tlHint">Respostas por minuto</div>
+      <div class="timeline" id="timeline"></div>
+      <div class="tl-axis" id="tlAxis"></div>
+      <div class="note" id="dddNote"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Lista de inscritos</h2>
+    <div class="hint">Inscritos únicos (respostas repetidas da mesma pessoa contam uma vez, valendo a mais recente)</div>
+    <div class="tools">
+      <input id="q" placeholder="Buscar por nome ou clube…">
+      <select id="fPres"><option value="">Presença: todas</option><option>Sim</option><option>Não</option><option value="—">Sem resposta</option></select>
+      <select id="fPod"><option value="">Podcast: todos</option><option>Já tenho</option><option>Vou criar</option></select>
+      <select id="fEst"><option value="">Estratégia: todas</option></select>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="tblwrap">
+      <table>
+        <thead><tr>
+          <th data-k="nome">Nome</th><th data-k="clubeLabel">Clube</th><th data-k="podcast">Podcast</th>
+          <th data-k="presenca">Presença</th><th data-k="estrategia">Estratégia</th><th data-k="ts">Enviado em</th>
+        </tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="note" id="dupNote"></div>
+  </section>
+</main>
+<div class="tip" id="tip"></div>
+
+<script>
+const SHEET_ID = '1gs6zEHz5Qt_o7kdj0DABxAR1KLw9Keul1y3zNQSfMJQ';
+const SHEET_NAME = 'Joel Jota | Encontro de Mentores';
+const CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(SHEET_NAME)}`;
+
+/* Cópia de segurança (20/12/2026) usada se a planilha não puder ser lida ao vivo.
+   Sem telefones: [nome, clube, podcast, presença, estratégia, enviado em] */
+const SNAPSHOT_AT = '20/12/2026 20:15';
+const SNAPSHOT = [["Marlon Olivera", "MLS", "Vou criar", "Sim", "Podcast", "20/12/2026 17:31:15"], ["Rodrigo Barbosa", "New money Club", "Já tenho", "Sim", "Todas", "20/12/2026 20:08:59"], ["Clessya Rocha Miranda", "Black Spartan", "Vou criar", "Sim", "Todas", "20/12/2026 20:09:00"], ["Marcelo Cordovil", "Outliers Food Club", "Vou criar", "Sim", "Podcast", "20/12/2026 20:09:01"], ["Diego Rodrigues", "Tech sales club", "Vou criar", "Sim", "Todas", "20/12/2026 20:09:04"], ["Luiz Ferraz", "Evos Club", "Vou criar", "Sim", "", "20/12/2026 20:09:04"], ["CAMILA KILL DA SILVA", "VEL MED CLUB", "Já tenho", "Sim", "Todas", "20/12/2026 20:09:05"], ["Pedro Quintanilha", "Mentoria Makers", "Já tenho", "Sim", "Podcast", "20/12/2026 20:09:05"], ["Farias Souza", "Master Board Club", "Já tenho", "Sim", "Podcast", "20/12/2026 20:09:05"], ["Ana Freitas", "Academia de Mentoras Clássica", "Vou criar", "Sim", "Podcast", "20/12/2026 20:09:07"], ["Letícia Zoe", "Zoe club", "Vou criar", "Sim", "", "20/12/2026 20:09:07"], ["Ramon Garcia", "XYellow Club", "Vou criar", "Sim", "Podcast", "20/12/2026 20:09:07"], ["Darlan Sousa", "Dclub", "Já tenho", "Sim", "Todas", "20/12/2026 20:09:08"], ["Rafaela Moraes e Fer Miguel", "Tassala club", "Já tenho", "Sim", "Todas", "20/12/2026 20:09:08"], ["Rodrigo Guimarães oliveira", "One code", "Já tenho", "Sim", "Todas", "20/12/2026 20:09:08"], ["Gui Wadouski", "Authentic Leader", "Já tenho", "Sim", "Todas", "20/12/2026 20:09:09"], ["Gonzalo Reinol", "Valyor", "Vou criar", "Sim", "Todas", "20/12/2026 20:09:08"], ["José Raphael Batista Freire", "PROClub", "Já tenho", "Sim", "Podcast", "20/12/2026 20:09:09"], ["Caio Saraiva", "ENDOGIN", "Vou criar", "Sim", "Todas", "20/12/2026 20:09:10"], ["Israel Murat", "NovaIA Club", "Vou criar", "Sim", "Todas", "20/12/2026 20:09:10"], ["Vitor Antônio Comparini", "Club A", "Já tenho", "Sim", "Podcast", "20/12/2026 20:09:09"], ["Pollyana Felix", "Dominare Club", "Vou criar", "Sim", "Podcast", "20/12/2026 20:09:09"], ["Izabela Martins Vinhal", "Legado Médico Club", "Vou criar", "Sim", "Podcast", "20/12/2026 20:09:10"], ["Cristiano", "Advogado 10X", "Já tenho", "Sim", "Podcast", "20/12/2026 20:09:11"], ["Jorge Azevefo", "Credi+ Club", "Já tenho", "Sim", "Todas", "20/12/2026 20:09:11"], ["Fabio Santos Nascimento", "Impacto club", "Já tenho", "Sim", "Todas", "20/12/2026 20:09:11"], ["Juliana Avelar", "Governare Club", "Já tenho", "Sim", "Todas", "20/12/2026 20:09:11"], ["Vanessa Avelar", "A Forja", "Vou criar", "Sim", "Todas", "20/12/2026 20:09:11"], ["Ivan Pons", "Alph Club", "Já tenho", "Sim", "Todas", "20/12/2026 20:09:11"], ["Renato de Saldanha", "clube de sucesso", "Vou criar", "Sim", "Podcast", "20/12/2026 20:09:12"], ["Suelen Jacomini", "KAIRÓS LEGACY CLUB", "Vou criar", "Sim", "Todas", "20/12/2026 20:09:12"], ["Tuane Moraes", "AURI club", "Já tenho", "Sim", "Podcast", "20/12/2026 20:09:13"], ["Marina Takiuti", "Mentor Business Health", "Vou criar", "Sim", "Todas", "20/12/2026 20:09:12"], ["Dionatan Terres", "Movimento Terres", "Já tenho", "Sim", "Podcast", "20/12/2026 20:09:12"], ["Natalia Carneiro", "Doctor 360", "Vou criar", "Sim", "Eventos", "20/12/2026 20:09:13"], ["Leonardo toledo", "SHP", "Já tenho", "Sim", "Podcast", "20/12/2026 20:09:13"], ["Myleda caminha marun", "Vertex club", "Vou criar", "Sim", "Podcast", "20/12/2026 20:09:12"], ["Jonathas Alcantara", "Lideraclub", "Vou criar", "Sim", "Podcast", "20/12/2026 20:09:12"], ["VICTOR LISBOA", "VEM CLUB", "Vou criar", "Sim", "Podcast", "20/12/2026 20:09:13"], ["Mariana Freitas", "ATHERA club", "Vou criar", "Sim", "Podcast", "20/12/2026 20:09:13"], ["Cristiano Demartini", "OdontoElite", "Já tenho", "Sim", "Podcast", "20/12/2026 20:09:14"], ["Talyta Morgana", "Gran club", "Vou criar", "Sim", "Podcast", "20/12/2026 20:09:14"], ["Thalita Zanin", "Athera e Master MPS", "Já tenho", "Sim", "", "20/12/2026 20:09:15"], ["Paulo Silva", "Método MFL", "Já tenho", "Sim", "", "20/12/2026 20:09:15"], ["Fernando Jorge", "Windoc Club", "Vou criar", "Sim", "Podcast", "20/12/2026 20:09:14"], ["Luana Sodré", "A Thriade", "Vou criar", "Sim", "Todas", "20/12/2026 20:09:15"], ["Cleisson Pierre", "PHI Club", "Já tenho", "Sim", "Podcast", "20/12/2026 20:09:14"], ["Walter Lima", "Ativacy", "Vou criar", "Sim", "Todas", "20/12/2026 20:09:16"], ["Jose Carlos", "Select", "Vou criar", "Sim", "Livros de autoria", "20/12/2026 20:09:16"], ["Pedro Schwartzmann", "MentorEasy club", "Já tenho", "Sim", "Todas", "20/12/2026 20:09:15"], ["Maria Gabriela", "Vida de médico", "Já tenho", "Sim", "Todas", "20/12/2026 20:09:16"], ["Fabi Kazak", "Impushe", "Já tenho", "Sim", "Eventos", "20/12/2026 20:09:16"], ["Igor Brito", "Money Club", "Vou criar", "Sim", "Todas", "20/12/2026 20:09:15"], ["Rodrigo Baraldi", "Vanguardian Club", "Vou criar", "Sim", "Podcast", "20/12/2026 20:09:17"], ["Caio Henrique Barbosa", "Connection Club", "Já tenho", "Sim", "Podcast", "20/12/2026 20:09:17"], ["Tiago Dallabrida", "Tech Founders Club", "Já tenho", "Sim", "Podcast", "20/12/2026 20:09:17"], ["Bruna Madrid", "Inevitus", "Já tenho", "Sim", "Todas", "20/12/2026 20:09:17"], ["Debora Kalil de Campos Toledo", "MiraClub", "Já tenho", "Sim", "Todas", "20/12/2026 20:09:17"], ["Rodrigo Lopes", "Import.Acao Club", "Já tenho", "Sim", "Todas", "20/12/2026 20:09:18"], ["Bruno Paladini Camargo", "APEX", "Já tenho", "Sim", "Todas", "20/12/2026 20:09:17"], ["Rafael Teles Arauko", "Vanguardian Club", "Vou criar", "Sim", "Todas", "20/12/2026 20:09:18"], ["Jaqueline Regina da Silva Dotore", "Ápice Club", "Vou criar", "Sim", "Todas", "20/12/2026 20:09:18"], ["Bruna mello", "Longity", "Vou criar", "Sim", "Todas", "20/12/2026 20:09:17"], ["Whill Silva", "Vision Club", "Vou criar", "Sim", "Livros de autoria", "20/12/2026 20:09:19"], ["Stellinha", "Clube de Negócios para Mulheres", "Vou criar", "Sim", "Todas", "20/12/2026 20:09:17"], ["Nayara Caligares", "A Thríade", "Vou criar", "Sim", "Podcast", "20/12/2026 20:09:19"], ["Sara de Freitas Abrão", "WinDoc Club", "Vou criar", "Sim", "Podcast", "20/12/2026 20:09:19"], ["ANDRE JORGE", "Aura Doctors Club", "Já tenho", "Sim", "Todas", "20/12/2026 20:09:19"], ["Leonardo Marcucci Aguiar", "Alto Business Club", "Vou criar", "Sim", "Todas", "20/12/2026 20:09:19"], ["", "", "Vou criar", "Sim", "Todas", "20/12/2026 20:09:17"], ["Victor Nastri", "Dentista de alto valor", "Vou criar", "Sim", "Todas", "20/12/2026 20:09:19"], ["Gabriel Arthur Vicentini", "Método S.I.M", "Vou criar", "Sim", "Podcast", "20/12/2026 20:09:20"], ["Erica Tavares", "Moovr club", "Vou criar", "Sim", "Podcast", "20/12/2026 20:09:20"], ["Gaby Albuquerque", "Position club", "Vou criar", "Sim", "Todas", "20/12/2026 20:09:21"], ["Marco Aurelio Soares Pereira", "NP CLUB", "Vou criar", "Sim", "Eventos", "20/12/2026 20:09:21"], ["Thiago Mancussi", "Home Care Club", "Já tenho", "Sim", "Todas", "20/12/2026 20:09:21"], ["Moisés Ramos", "Lions Society", "Já tenho", "Sim", "Podcast", "20/12/2026 20:09:20"], ["Bianca dias de Queiroz", "Home care club", "Vou criar", "Sim", "", "20/12/2026 20:09:22"], ["Cleyton guruba", "Money Club", "Vou criar", "Sim", "Todas", "20/12/2026 20:09:21"], ["Raphael Tavares", "Super doutores club", "Já tenho", "Sim", "Todas", "20/12/2026 20:09:21"], ["Jose Netto de Lima Neves", "Master acelerador médico", "Já tenho", "Sim", "Podcast", "20/12/2026 20:09:22"], ["Natally azevedo", "Guiar business", "Já tenho", "Sim", "Todas", "20/12/2026 20:09:22"], ["Saulo Abrahão", "EVOS CLUBE", "Vou criar", "Sim", "Todas", "20/12/2026 20:09:22"], ["Moniqui Agnes", "Credi+ Club", "Vou criar", "Sim", "Todas", "20/12/2026 20:09:20"], ["Vanylton", "Docfounders club", "Vou criar", "Sim", "Eventos", "20/12/2026 20:09:22"], ["Thiago Lupatini", "Foodclub", "Vou criar", "Sim", "Podcast", "20/12/2026 20:09:23"], ["Natalie Wadouski", "Authentic Leader", "Já tenho", "Sim", "Todas", "20/12/2026 20:09:23"], ["Vinicius Stefanelli", "VS Mentoring Club", "Vou criar", "Sim", "Podcast", "20/12/2026 20:09:21"], ["Natasha Okada", "HTA CLUB", "Vou criar", "Sim", "Todas", "20/12/2026 20:09:21"], ["Alberto Machado", "Legacy Business B2G", "Vou criar", "Sim", "Podcast", "20/12/2026 20:09:22"], ["Nayara Marra", "Club Aureum", "Já tenho", "Sim", "Podcast", "20/12/2026 20:09:24"], ["Letticia Nonato", "Closer Club", "Vou criar", "Sim", "Eventos", "20/12/2026 20:09:22"], ["Gabriela", "Doctor360", "Vou criar", "Sim", "Eventos", "20/12/2026 20:09:23"], ["Fabio Rodrigues de Araujo Neto", "Alto Business Club", "Vou criar", "Sim", "Todas", "20/12/2026 20:09:23"], ["Hugo Vasconcelos", "Pronix Club", "Já tenho", "Sim", "Podcast", "20/12/2026 20:09:23"], ["Felipe Ribeiro", "A FORJA", "Vou criar", "Sim", "Todas", "20/12/2026 20:09:21"], ["Marli Oliveira", "Global Ventures Alliance", "Vou criar", "Sim", "Podcast", "20/12/2026 20:09:25"], ["Patricia Eoberta", "Pulsar", "Já tenho", "Sim", "Todas", "20/12/2026 20:09:25"], ["Hilston Guerim", "Midas clube", "Vou criar", "Sim", "Podcast", "20/12/2026 20:09:23"], ["Ricardo Branco", "Xyellow club", "Já tenho", "Sim", "Todas", "20/12/2026 20:09:24"], ["Marcelo Kierszenbaum", "MediMakers", "Vou criar", "Sim", "Todas", "20/12/2026 20:09:25"], ["Bruce Willis de Abreu", "Fort Liberty Club", "Vou criar", "Sim", "Todas", "20/12/2026 20:09:25"], ["Daves Davoli", "Clube Lux", "Já tenho", "Sim", "Todas", "20/12/2026 20:09:21"], ["Andrea Kamizaki", "Pulsar", "Já tenho", "Sim", "Todas", "20/12/2026 20:09:26"], ["Christian Ferreira", "VEL Med club", "Já tenho", "Sim", "Todas", "20/12/2026 20:09:24"], ["Emílio Faria", "Vet prime club", "Já tenho", "Sim", "Podcast", "20/12/2026 20:09:26"], ["Kleison Melo", "Potência Club", "Já tenho", "Sim", "Todas", "20/12/2026 20:09:24"], ["Sheila Zaratim Nunes dos Santos", "Nort Club", "Já tenho", "Sim", "Podcast", "20/12/2026 20:09:26"], ["Jessica Bastos", "Magnus Club", "Vou criar", "Sim", "Todas", "20/12/2026 20:09:27"], ["Theo Gatis", "Guiar Business Club", "Vou criar", "Sim", "Podcast", "20/12/2026 20:09:26"], ["Renan de Freitas Oliveira", "Unit A.R Club", "Já tenho", "Sim", "Todas", "20/12/2026 20:09:26"], ["Fernando Carvalho", "Home care club", "Vou criar", "Sim", "Podcast", "20/12/2026 20:09:27"], ["Denny Roger", "Cred + Club", "Já tenho", "Sim", "Todas", "20/12/2026 20:09:23"], ["Gabriel de Freitas Moreira", "Rise Med Mentoring", "Já tenho", "Sim", "Todas", "20/12/2026 20:09:27"], ["Fernando Ferreira", "ARK BUSINESS CLUB", "Vou criar", "Sim", "Podcast", "20/12/2026 20:09:26"], ["Marília Andriolli", "Mv Club", "Já tenho", "Sim", "Podcast", "20/12/2026 20:09:27"], ["Fabio tavian campos", "Pro adv club", "Vou criar", "Sim", "Todas", "20/12/2026 20:09:27"], ["Eduarda Stocker Freire", "PROClub", "Já tenho", "Sim", "Todas", "20/12/2026 20:09:27"], ["Kamilla Tusco", "Médico empresário", "Vou criar", "Sim", "Eventos", "20/12/2026 20:09:26"], ["Andrew Moro", "Atomic Growth Club", "Vou criar", "Sim", "Todas", "20/12/2026 20:09:25"], ["Ana Paula Costa", "NP CLUB", "Já tenho", "Sim", "Todas", "20/12/2026 20:09:26"], ["Glauco Melo", "Doc10X", "Vou criar", "Sim", "Todas", "20/12/2026 20:09:25"], ["Wil GUIMARÃES", "Virtus Club", "Já tenho", "Sim", "Todas", "20/12/2026 20:09:27"], ["Gustavo Souza Guimarães", "Medconectt", "Já tenho", "Sim", "Todas", "20/12/2026 20:09:25"], ["Ana Glenda", "Cirurgião de elite", "Vou criar", "Sim", "Podcast", "20/12/2026 20:09:27"], ["Stefano Lopes Monteiro da Fonseca", "Elevate Med Club", "Vou criar", "Sim", "Todas", "20/12/2026 20:09:26"], ["Petrina Gouvêa Stroher", "Advanced prime club", "Vou criar", "Sim", "Todas", "20/12/2026 20:09:25"], ["Vera Lúcia Cardoso Camilo Xavier", "Conexão e vida", "Já tenho", "Sim", "Eventos", "20/12/2026 20:10:00"], ["Levi Xavier", "All In FOOD", "Já tenho", "Sim", "Podcast", "20/12/2026 20:10:00"], ["Fabiana Francelino", "OneVision", "Vou criar", "Sim", "Podcast", "20/12/2026 20:10:00"], ["Diogo Garcia", "Rocket Club", "Vou criar", "Sim", "Todas", "20/12/2026 20:10:00"], ["Cleiton Querobin", "Elite premium", "Já tenho", "Sim", "Podcast", "20/12/2026 20:10:01"], ["Carla Martins", "Fire Club", "Já tenho", "Sim", "Eventos", "20/12/2026 20:10:01"], ["Marcio Barbosa Lima Junior", "Position Club", "Vou criar", "Sim", "Todas", "20/12/2026 20:10:01"], ["Kimberlím Raiane Garcia da Silva", "Fort Liberty Club", "Vou criar", "Sim", "Todas", "20/12/2026 20:10:02"], ["Hana máximo", "Health One co", "Já tenho", "Sim", "Todas", "20/12/2026 20:10:02"], ["Flávio Tavares", "Moovr Club", "Vou criar", "Sim", "Podcast", "20/12/2026 20:10:02"], ["Cristina Aparecida Gonçalves da Cunha", "Crescimento4u", "Vou criar", "Sim", "Eventos", "20/12/2026 20:10:03"], ["Junior Fernandez", "Iron club", "Já tenho", "Sim", "Todas", "20/12/2026 20:10:03"], ["Cacá Godoy", "Educação Empresarial para Dentistas", "Já tenho", "Sim", "Todas", "20/12/2026 20:10:05"], ["Thalita Zanin", "Athera e Master MPS", "Já tenho", "Sim", "Todas", "20/12/2026 20:10:05"], ["Robson Araújo", "XYellow Club", "Já tenho", "Sim", "Eventos", "20/12/2026 20:10:05"], ["Tiago Ortiz de Oliveira", "Oculoplastic Mentoring", "Vou criar", "Sim", "Todas", "20/12/2026 20:10:05"], ["Norma Waichert", "Foodclub", "Vou criar", "Sim", "Podcast", "20/12/2026 20:10:06"], ["Lauri Bencke", "CFO Contabil", "Vou criar", "Sim", "Podcast", "20/12/2026 20:10:08"], ["Luana Couto", "Método SIM", "Já tenho", "Sim", "Podcast", "20/12/2026 20:10:08"], ["Eduardo Soares Naldo", "Kairós Legacy Club", "Vou criar", "Sim", "Todas", "20/12/2026 20:10:11"], ["Emanuela Pimenta da Fonseca", "EXTRAORDINARY DOCTORS", "Já tenho", "Sim", "Podcast", "20/12/2026 20:10:11"], ["Carol Trigo", "Vida Club", "Vou criar", "Sim", "Todas", "20/12/2026 20:10:12"], ["Rosângela Costa", "Zoe club", "Já tenho", "Sim", "Podcast", "20/12/2026 20:10:11"], ["Carlos Alberto Franchin neto", "Empreendedoc", "Já tenho", "Sim", "Todas", "20/12/2026 20:10:12"], ["Paulo Kalim", "Hard Sales Club", "Vou criar", "Sim", "Todas", "20/12/2026 20:10:13"], ["Sayonara de Menezes Gomes Lima", "Master acelerador Médico", "Vou criar", "Sim", "Todas", "20/12/2026 20:09:28"], ["Alexandre Pavoni", "Command Club", "Já tenho", "Sim", "Eventos", "20/12/2026 20:10:17"], ["Alverson Stroher", "Advanced prime club", "Vou criar", "Sim", "Todas", "20/12/2026 20:10:17"], ["Danilo Vilar", "Inevitus", "Já tenho", "Sim", "Todas", "20/12/2026 20:10:17"], ["Gabriel Longuini", "Gl club", "Já tenho", "Sim", "Todas", "20/12/2026 20:10:17"], ["Andreia Oliveira", "Médico Empresário", "Vou criar", "Sim", "Eventos", "20/12/2026 20:10:18"], ["Marcelo Protasio", "EscalaDoc", "Vou criar", "Sim", "Eventos", "20/12/2026 20:10:17"], ["Ariane Delai", "RNA", "Vou criar", "Sim", "Podcast", "20/12/2026 20:10:19"], ["Ramon Ribeiro de Jesus", "RNA", "Vou criar", "Sim", "Podcast", "20/12/2026 20:09:39"], ["Joao", "Club social", "Vou criar", "Não", "Podcast", "20/12/2026 20:10:19"], ["Andressa Carraro", "Vision Club", "Vou criar", "Sim", "Podcast", "20/12/2026 20:10:20"], ["Frederico stefanelli", "VS MENTORING CLUB", "Vou criar", "Sim", "Podcast", "20/12/2026 20:10:21"], ["Antonio Carlos Cunha", "Dominare Club", "Vou criar", "Sim", "Podcast", "20/12/2026 20:10:21"], ["Karen omekita", "Doc10x", "Vou criar", "Sim", "Todas", "20/12/2026 20:10:21"], ["Ana Paula", "Connection club", "Vou criar", "Sim", "Eventos", "20/12/2026 20:10:22"], ["Leonardo Oliveira", "Audace Club", "Já tenho", "Sim", "Todas", "20/12/2026 20:10:22"], ["Leandro Aguiar", "Rise Med Mentoring", "Já tenho", "Sim", "Eventos", "20/12/2026 20:10:23"], ["Erica Mantelli", "Medgest Club", "Já tenho", "Sim", "Todas", "20/12/2026 20:10:24"], ["Jessica da Silva", "A Thriade", "Já tenho", "Sim", "Podcast", "20/12/2026 20:10:24"], ["Edu Mariano de Souza Junior", "Club V.E.R.", "Vou criar", "Sim", "Todas", "20/12/2026 20:10:25"], ["Thayanne Ferreira", "Virtus Club", "Vou criar", "Sim", "Todas", "20/12/2026 20:10:25"], ["Carlos Dantas", "ATIVACY CLUB", "Vou criar", "Sim", "Podcast", "20/12/2026 20:10:25"], ["Paulo Castro", "Legacy Imob Club", "Já tenho", "Sim", "Todas", "20/12/2026 20:10:26"], ["Rosângela Lopes", "Next Level Club", "Já tenho", "Sim", "Podcast", "20/12/2026 20:10:28"], ["Fernando Jorge", "Windoc club", "Vou criar", "Sim", "Todas", "20/12/2026 20:10:29"], ["Fernanda Tochetto", "Tittanium Club", "Já tenho", "Sim", "Podcast", "20/12/2026 20:10:31"], ["Gabriel Garlera", "Crescimento4U", "Vou criar", "Sim", "Podcast", "20/12/2026 20:10:33"], ["Igor Finger", "Fortuna Club", "Já tenho", "Sim", "Podcast", "20/12/2026 20:10:35"], ["Alex Roveda", "Tittanium Club", "Vou criar", "Sim", "Podcast", "20/12/2026 20:10:36"], ["Andressa Prestes", "Club Execute", "Já tenho", "Sim", "Podcast", "20/12/2026 20:10:37"], ["Isaac Bertuol", "Tittanium Club", "Já tenho", "Sim", "Podcast", "20/12/2026 20:10:38"], ["Renilson santos bispo", "Legacy", "Vou criar", "Sim", "Podcast", "20/12/2026 20:10:38"], ["Jonas Matos", "Impulse Club", "Vou criar", "Sim", "Podcast", "20/12/2026 20:10:41"], ["Karlla Nunes", "BX CLUB", "Já tenho", "Sim", "Livros de autoria", "20/12/2026 20:10:45"], ["Vanessa Boff", "Tech Founders Club", "Já tenho", "Sim", "Podcast", "20/12/2026 20:10:45"], ["Marcelo Vieira", "Precisão Cirúrgica", "Já tenho", "Sim", "Eventos", "20/12/2026 20:10:48"], ["Maria Sthefanie", "Audace Club", "Já tenho", "Sim", "Todas", "20/12/2026 20:10:48"], ["Emmerson Badaró", "Vida de médico", "Já tenho", "Sim", "Todas", "20/12/2026 20:09:29"], ["Ícaro Gaspar", "ALL iN Club", "Já tenho", "Sim", "Eventos", "20/12/2026 20:10:48"], ["Diego Porto", "Núcleo 12", "Já tenho", "Sim", "Todas", "20/12/2026 20:10:51"], ["Alex Sá", "Club OftalmoBlack", "Já tenho", "Sim", "Todas", "20/12/2026 20:10:53"], ["Vanessa Goltzman", "Health One Co.", "Já tenho", "Sim", "Todas", "20/12/2026 20:09:47"], ["Cristiane Rocha", "MLS", "Vou criar", "Sim", "Todas", "20/12/2026 20:10:55"], ["Kennedy Rodrigues", "Elite Premium", "Já tenho", "", "Podcast", "20/12/2026 20:10:56"], ["Letícia Beatriz de Lima Piccinin", "Foodclub", "Vou criar", "Sim", "Todas", "20/12/2026 20:10:56"], ["CAROLINE DIAS DA SILVA", "V.E.M Club", "Vou criar", "Sim", "Podcast", "20/12/2026 20:10:58"], ["Rogério Magalhães Júnior", "Medgestclub", "Vou criar", "Sim", "Podcast", "20/12/2026 20:10:59"], ["Joice Stolnberger", "Auri Club", "Já tenho", "Sim", "Podcast", "20/12/2026 20:11:00"], ["Haroldo Abuana Osorio Junior", "PES Mentoring", "Vou criar", "Sim", "Todas", "20/12/2026 20:11:01"], ["Julia Pozzi Ottoni Querobin", "Elite premium", "Já tenho", "Sim", "Podcast", "20/12/2026 20:11:01"], ["Thiago Canina", "Pr1me roi", "Vou criar", "Sim", "Todas", "20/12/2026 20:11:02"], ["Alexandro Aparecido Nunes", "HIPER 2 CLUB", "Já tenho", "Sim", "Podcast", "20/12/2026 20:11:04"], ["Fábio Júlio da Silva Júnior", "MÉTODO SIM", "Vou criar", "Sim", "Podcast", "20/12/2026 20:11:05"], ["Leandro Luiz Mantovane", "Athera - Master MPS", "Vou criar", "Sim", "Todas", "20/12/2026 20:11:07"], ["Juliana Matos", "Crescimento4U", "Vou criar", "", "Podcast", "20/12/2026 20:09:30"], ["Katherine Pontes Heide", "Elevate Med Club", "Vou criar", "Sim", "Todas", "20/12/2026 20:11:11"], ["Alexandre Rosa de Freitas", "Hiper 2 club", "Já tenho", "Sim", "Todas", "20/12/2026 20:09:30"], ["Hilário Trigo", "VIDA Club", "Vou criar", "Sim", "Todas", "20/12/2026 20:11:13"], ["Julia Nastri", "Dentista de alto valor", "Vou criar", "Sim", "Todas", "20/12/2026 20:11:13"], ["", "", "Já tenho", "Sim", "Eventos", "20/12/2026 20:11:16"], ["Alessandra Lopes", "Next Level Club", "Já tenho", "Sim", "Podcast", "20/12/2026 20:11:20"], ["Viviane Ceneviz", "Triare club", "Já tenho", "Sim", "Todas", "20/12/2026 20:11:24"], ["Júlio César", "Crescimento 4U", "Vou criar", "Sim", "Todas", "20/12/2026 20:11:24"], ["Kariny werle", "Dbc mentory", "Vou criar", "Sim", "Todas", "20/12/2026 20:09:33"], ["Rodrigo Cezar Leite", "Alto BUSSINES Club", "Vou criar", "Sim", "Todas", "20/12/2026 20:11:29"], ["Giselle Gonsalves", "A Forja Club", "Já tenho", "Sim", "Todas", "20/12/2026 20:11:30"], ["Domingos Mantelli Borges Filho", "Medgest Club", "Já tenho", "Sim", "Todas", "20/12/2026 20:09:54"], ["Tasso Carvalho", "Black Spartan", "Vou criar", "Sim", "Podcast", "20/12/2026 20:11:36"], ["Gustavo Lima", "Auctus Club Mentoring", "Vou criar", "Sim", "Eventos", "20/12/2026 20:09:34"], ["Isabela Pavoni", "Command Club", "Já tenho", "Sim", "Eventos", "20/12/2026 20:11:45"], ["Julio Pereira", "Impactus", "Já tenho", "Sim", "Todas", "20/12/2026 20:09:28"], ["Ketelyn Jesus", "EverLegacy USA", "Vou criar", "Sim", "Todas", "20/12/2026 20:11:52"], ["Robson Araújo", "XYellow Club", "Já tenho", "Sim", "Podcast", "20/12/2026 20:11:54"], ["Fernando Canhete", "Medboost", "Vou criar", "Sim", "Eventos", "20/12/2026 20:12:05"], ["Raphael Acioli", "Pr1me roi", "Vou criar", "Sim", "Podcast", "20/12/2026 20:09:49"], ["Bruna de Carlo Barbosa", "Connection Club", "Já tenho", "Sim", "Podcast", "20/12/2026 20:12:16"], ["Diego do Vale", "Chancela Club", "Já tenho", "Sim", "Todas", "20/12/2026 20:12:17"], ["Michael Caminha Marun", "Vertex Club", "Vou criar", "Sim", "Todas", "20/12/2026 20:09:34"], ["Juliana Resende", "Método SIM", "Vou criar", "Sim", "Podcast", "20/12/2026 20:12:31"], ["Maria Eduarda Roch", "Next Level Club", "Já tenho", "Sim", "Podcast", "20/12/2026 20:12:33"], ["Rica Mello", "Titans Club Elite", "Vou criar", "Sim", "Todas", "20/12/2026 20:09:23"], ["Alan Santana", "Ápice Club", "Vou criar", "Sim", "Todas", "20/12/2026 20:12:38"], ["Ramon Garcia", "XYellow Club", "Vou criar", "Sim", "Eventos", "20/12/2026 20:12:45"], ["Anderson Mind", "Consult Mind Club", "Já tenho", "Sim", "Podcast", "20/12/2026 20:09:45"], ["Alessandra Garlera", "Crescimento4U", "Vou criar", "Sim", "Podcast", "20/12/2026 20:09:51"], ["Maria Fernanda Fernandes Kalim", "Hard Sales Club", "Vou criar", "Sim", "Todas", "20/12/2026 20:09:33"], ["Zhara Longuini", "GL CLUB", "Já tenho", "Sim", "Todas", "20/12/2026 20:09:48"], ["Mirian Pereira", "Impactus Club", "Já tenho", "Sim", "Podcast", "20/12/2026 20:09:35"], ["Victor Carvalho", "Aliança Club", "Já tenho", "Sim", "Livros de autoria", "20/12/2026 20:09:35"], ["Arthur de Freitas oliveira", "Unity A.R Club", "Já tenho", "Sim", "Podcast", "20/12/2026 20:09:33"], ["Tiago Gomes de Castro", "A Forja", "Vou criar", "Sim", "Todas", "20/12/2026 20:09:38"], ["Lucas Vianna", "Medboost", "Vou criar", "Sim", "Podcast", "20/12/2026 20:09:43"], ["Walkyria Fernandes", "Black Diamond", "Já tenho", "Sim", "Todas", "20/12/2026 20:09:30"], ["ROGERIO ADRIANO VIEIRA", "Cônsul Mind Club", "Vou criar", "Sim", "Podcast", "20/12/2026 20:09:47"], ["Danielle Martins", "Prosperus Club", "Já tenho", "Sim", "Podcast", "20/12/2026 20:09:39"], ["Rodrigo Antonio Brandao Neto", "Brandao Club", "Já tenho", "Sim", "Livros de autoria", "20/12/2026 20:09:49"], ["Ana Carolina Walczuk Beltrão", "Rocket Club", "Vou criar", "Sim", "Todas", "20/12/2026 20:09:38"], ["Ana carolina Lopes Santos Dias", "Select", "Vou criar", "Sim", "Todas", "20/12/2026 20:09:31"], ["Cássio Raimundo", "DPV CLUB", "Vou criar", "Sim", "Podcast", "20/12/2026 20:09:29"], ["Gustavo Costs", "Unlock Club", "Vou criar", "Sim", "Todas", "20/12/2026 20:09:45"], ["Flávia Quintanilha", "Mentoria Makers", "Já tenho", "Sim", "Podcast", "20/12/2026 20:09:43"], ["Priscilla Mengate Garcia", "TRIARE Club", "Vou criar", "", "Todas", "20/12/2026 20:09:38"], ["Kelly Godoy", "Educação Empresarial para Dentistas", "Já tenho", "Sim", "Todas", "20/12/2026 20:09:54"], ["Julyana Paula", "PHI Club", "Já tenho", "Sim", "Todas", "20/12/2026 20:09:45"], ["Junior Nunes", "BX Club", "Já tenho", "Sim", "Eventos", "20/12/2026 20:09:51"], ["Rosilene Dantas", "ATIVACY Club", "Vou criar", "Sim", "Todas", "20/12/2026 20:09:28"], ["Helio Xavier Filho", "Conexão e Vida", "Já tenho", "Sim", "Eventos", "20/12/2026 20:09:59"], ["Jean Vieira", "Auri", "Já tenho", "Sim", "Todas", "20/12/2026 20:09:43"], ["Tatiana Oliveira", "Núcleo 12", "Vou criar", "Sim", "Todas", "20/12/2026 20:09:39"], ["Rafael Rangel", "RiseClub", "Vou criar", "Sim", "Eventos", "20/12/2026 20:09:33"], ["Driele de Freitas Martins", "Chancela Club", "Já tenho", "Sim", "Todas", "20/12/2026 20:15:16"], ["Greicyelle Vilas Boas Fernandes", "Black Diamond", "Já tenho", "Sim", "Podcast", "20/12/2026 20:09:37"], ["Juliana Daleva", "Auctus Club", "Vou criar", "Sim", "Podcast", "20/12/2026 20:09:45"], ["Carol mina Cruz", "Select", "Vou criar", "Sim", "Podcast", "20/12/2026 20:09:32"]];
+
+const COLORS = {'Podcast':'#1d6fdb','Todas':'#0e9964','Eventos':'#b45309','Livros de autoria':'#7c3aed','Sem resposta':'#9ca3af'};
+const $ = id => document.getElementById(id);
+const esc = s => String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pct = (a,b) => b ? Math.round(a/b*100) : 0;
+
+function parseCSV(text){
+  const rows=[];let row=[],f='',q=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(q){ if(c=='"'){ if(text[i+1]=='"'){f+='"';i++;} else q=false; } else f+=c; }
+    else if(c=='"') q=true;
+    else if(c==','){row.push(f);f='';}
+    else if(c=='\n'){row.push(f);rows.push(row);row=[];f='';}
+    else if(c!='\r') f+=c;
+  }
+  if(f||row.length){row.push(f);rows.push(row);}
+  return rows;
+}
+function parseDate(s){
+  const m=String(s).match(/(\d{1,2})\/(\d{1,2})\/(\d{4})\s+(\d{1,2}):(\d{2}):?(\d{2})?/);
+  return m ? new Date(+m[3],m[2]-1,+m[1],+m[4],+m[5],+(m[6]||0)) : null;
+}
+const norm = s => String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const clubKey = s => norm(s).replace(/\b(club|clube|co)\b/g,'').replace(/[^a-z0-9]/g,'');
+const titleCase = s => String(s||'').trim().replace(/\s+/g,' ');
+
+function fromHeaderRows(rows){
+  const h = rows[0].map(norm);
+  const idx = k => h.findIndex(x=>x.includes(k));
+  const I = {nome:idx('nome'),wa:idx('whatsapp'),clube:idx('clube'),pod:idx('podcast'),pres:idx('presenca'),est:idx('estrategia'),ts:idx('submitted')};
+  return rows.slice(1).map(r=>({nome:r[I.nome],wa:r[I.wa],clube:r[I.clube],podcast:r[I.pod],presenca:r[I.pres],estrategia:r[I.est],enviado:r[I.ts]}));
+}
+function fromSnapshot(){
+  return SNAPSHOT.map(r=>({nome:r[0],wa:'',clube:r[1],podcast:r[2],presenca:r[3],estrategia:r[4],enviado:r[5]}));
+}
+
+let DATA=[], META={};
+function prepare(raw){
+  raw = raw.filter(r=>[r.nome,r.clube,r.podcast,r.presenca,r.estrategia].some(v=>String(v||'').trim()));
+  const anon = raw.filter(r=>!String(r.nome||'').trim() && !String(r.wa||'').trim()).length;
+  const ident = raw.filter(r=>String(r.nome||'').trim() || String(r.wa||'').trim());
+  const map = new Map();
+  ident.forEach(r=>{
+    r.date = parseDate(r.enviado); r.ts = r.date ? r.date.getTime() : 0;
+    const phone = String(r.wa||'').replace(/\D/g,'');
+    const key = phone || ('n:'+norm(r.nome));
+    const prev = map.get(key);
+    if(!prev || r.ts >= prev.ts) map.set(key,r);
+  });
+  const uniq=[...map.values()];
+  // rótulo de clube: grafia mais comum do grupo
+  const groups={};
+  uniq.forEach(r=>{const k=clubKey(r.clube)||'(sem clube)';(groups[k]=groups[k]||{}); const lab=titleCase(r.clube)||'(sem clube)'; groups[k][lab]=(groups[k][lab]||0)+1; r.clubeKey=k;});
+  const label={}; Object.entries(groups).forEach(([k,v])=>label[k]=Object.entries(v).sort((a,b)=>b[1]-a[1])[0][0]);
+  uniq.forEach(r=>{
+    r.clubeLabel=label[r.clubeKey];
+    r.presenca = String(r.presenca||'').trim() || '—';
+    r.podcast = String(r.podcast||'').trim() || '—';
+    r.estrategia = String(r.estrategia||'').trim() || 'Sem resposta';
+    r.nome = titleCase(r.nome) || '(sem nome)';
+  });
+  DATA = uniq; META = {total:raw.length, anon, dups: ident.length-uniq.length};
+}
+
+function stack(elS, elL, parts, total){
+  elS.innerHTML = parts.filter(p=>p.n).map(p=>`<div style="width:${p.n/total*100}%;background:${p.c}" title="${esc(p.l)}: ${p.n}">${p.n/total>.07?pct(p.n,total)+'%':''}</div>`).join('');
+  elL.innerHTML = parts.filter(p=>p.n||p.l!=='Sem resposta').map(p=>`<span><i style="background:${p.c}"></i>${esc(p.l)} <b class="mono">${p.n}</b> <span style="color:var(--text3)">(${pct(p.n,total)}%)</span></span>`).join('');
+}
+function bars(el, items, total, color){
+  const max = Math.max(...items.map(i=>i.n),1);
+  el.innerHTML = items.map(i=>`<div class="bar-row"><div class="lab" title="${esc(i.l)}">${esc(i.l)}</div><div class="track"><div class="fill" style="width:${i.n/max*100}%;background:${i.c||color}"></div></div><div class="num">${i.n} <small>${pct(i.n,total)}%</small></div></div>`).join('');
+}
+const countBy = (arr,f) => arr.reduce((m,r)=>{const k=f(r);m[k]=(m[k]||0)+1;return m;},{});
+
+function render(){
+  const N = DATA.length;
+  const pres = countBy(DATA,r=>r.presenca), pod = countBy(DATA,r=>r.podcast), est = countBy(DATA,r=>r.estrategia);
+  const clubs = countBy(DATA,r=>r.clubeLabel);
+  const nClubs = Object.keys(clubs).filter(k=>k!=='(sem clube)').length;
+
+  $('kpis').innerHTML = [
+    {l:'Inscritos únicos',v:N,d:`${META.total} respostas no formulário`},
+    {l:'Presença confirmada',v:pres['Sim']||0,d:`${pct(pres['Sim']||0,N)}% dos inscritos`,c:'var(--green)'},
+    {l:'Clubes representados',v:nClubs,d:`média de ${(N/Math.max(nClubs,1)).toFixed(1)} por clube`},
+    {l:'Já têm podcast',v:pod['Já tenho']||0,d:`${pct(pod['Já tenho']||0,N)}% · ${pod['Vou criar']||0} vão criar`,c:'var(--blue)'},
+  ].map(k=>`<div class="kpi"><div class="l">${k.l}</div><div class="v" style="color:${k.c||'var(--text)'}">${k.v}</div><div class="d">${k.d}</div></div>`).join('');
+
+  stack($('stackPres'),$('legPres'),[
+    {l:'Sim',n:pres['Sim']||0,c:'#0e9964'},{l:'Não',n:pres['Não']||0,c:'#dc2626'},{l:'Sem resposta',n:pres['—']||0,c:'#9ca3af'}],N);
+  stack($('stackPod'),$('legPod'),[
+    {l:'Já tenho',n:pod['Já tenho']||0,c:'#1d6fdb'},{l:'Vou criar',n:pod['Vou criar']||0,c:'#b45309'},{l:'Sem resposta',n:pod['—']||0,c:'#9ca3af'}],N);
+
+  const estItems = Object.entries(est).map(([l,n])=>({l,n,c:COLORS[l]||'#0891b2'})).sort((a,b)=>(a.l==='Sem resposta')-(b.l==='Sem resposta')||b.n-a.n);
+  bars($('barsEstr'), estItems, N);
+
+  // cruzamento
+  const keys = estItems.map(i=>i.l);
+  const grpHtml = ['Já tenho','Vou criar'].map(g=>{
+    const sub=DATA.filter(r=>r.podcast===g); const c=countBy(sub,r=>r.estrategia);
+    const parts=keys.map(k=>({l:k,n:c[k]||0,c:COLORS[k]||'#0891b2'}));
+    return `<div style="margin-bottom:14px"><div style="font-size:13px;font-weight:600;margin-bottom:4px">${g} <span style="color:var(--text3);font-weight:400">(${sub.length})</span></div>
+      <div class="stack" style="height:28px;margin:4px 0">${parts.filter(p=>p.n).map(p=>`<div style="width:${p.n/Math.max(sub.length,1)*100}%;background:${p.c}" title="${esc(p.l)}: ${p.n}">${p.n/sub.length>.09?pct(p.n,sub.length)+'%':''}</div>`).join('')}</div></div>`;
+  }).join('');
+  $('barsCross').innerHTML = grpHtml + `<div class="legend">${keys.map(k=>`<span><i style="background:${COLORS[k]||'#0891b2'}"></i>${esc(k)}</span>`).join('')}</div>`;
+
+  const clubItems = Object.entries(clubs).filter(([l])=>l!=='(sem clube)').map(([l,n])=>({l,n})).sort((a,b)=>b.n-a.n||a.l.localeCompare(b.l)).slice(0,15);
+  bars($('barsClub'), clubItems, N, '#1d6fdb');
+
+  // timeline
+  const dated = DATA.filter(r=>r.date).sort((a,b)=>a.ts-b.ts);
+  if(dated.length){
+    // ignora respostas muito anteriores (testes) para a escala: usa janela do grosso das respostas
+    const t0 = dated[Math.floor(dated.length*0.02)].ts, t1 = dated[dated.length-1].ts;
+    const spanSec = Math.max(1,(t1-t0)/1000+1);
+    const step = [5,10,15,30,60,120,300,600,900,1800,3600,7200,21600,86400].find(x=>spanSec/x<=60) || 86400;
+    const nb = Math.max(1,Math.ceil(spanSec/step)), b = new Array(nb).fill(0);
+    let before=0;
+    dated.forEach(r=>{ if(r.ts<t0){before++;return;} b[Math.min(nb-1,Math.floor((r.ts-t0)/1000/step))]++; });
+    const max=Math.max(...b,1);
+    const fmt = t=>new Date(t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',second: step<60?'2-digit':undefined});
+    $('timeline').innerHTML = b.map((n,i)=>`<div class="tb" style="height:${n/max*100}%" data-t="${fmt(t0+i*step*1000)} · ${n} inscrição(ões)"></div>`).join('');
+    $('tlAxis').innerHTML = `<span>${fmt(t0)}</span><span>${fmt(t1)}</span>`;
+    const stepLab = step<60?`${step} s`:step<3600?`${step/60} min`:step<86400?`${step/3600} h`:'dia';
+    $('tlHint').textContent = `Inscrições a cada ${stepLab}` + (before?` · ${before} anterior(es) fora da escala`:'');
+    const peak = b.indexOf(max);
+    $('dddNote').textContent = `Pico: ${max} inscrições no intervalo que começa em ${fmt(t0+peak*step*1000)}.`;
+  }
+
+  // filtros
+  const sel=$('fEst'), cur=sel.value;
+  sel.innerHTML='<option value="">Estratégia: todas</option>'+keys.map(k=>`<option>${esc(k)}</option>`).join('');
+  sel.value=cur;
+  $('dupNote').textContent = `${META.dups} resposta(s) duplicada(s) unificada(s)` + (META.anon?` · ${META.anon} resposta(s) sem nome nem WhatsApp não contabilizada(s)`:'') + '.';
+  renderTable();
+}
+
+let sortK='ts', sortDir=-1;
+function renderTable(){
+  const q=norm($('q').value), fp=$('fPres').value, fd=$('fPod').value, fe=$('fEst').value;
+  let rows = DATA.filter(r=>(!q || norm(r.nome+' '+r.clubeLabel+' '+r.clube).includes(q)) && (!fp||r.presenca===fp) && (!fd||r.podcast===fd) && (!fe||r.estrategia===fe));
+  rows.sort((a,b)=>{const x=a[sortK],y=b[sortK]; return (typeof x==='number'?x-y:String(x).localeCompare(String(y),'pt-BR'))*sortDir;});
+  const tag=(v,m)=>`<span class="tag ${m[v]||'t-vazio'}">${esc(v)}</span>`;
+  $('tbody').innerHTML = rows.map(r=>`<tr><td>${esc(r.nome)}</td><td>${esc(r.clubeLabel)}</td>
+    <td>${tag(r.podcast,{'Já tenho':'t-tenho','Vou criar':'t-criar'})}</td>
+    <td>${tag(r.presenca,{'Sim':'t-sim','Não':'t-nao'})}</td>
+    <td>${esc(r.estrategia)}</td><td class="mono" style="font-size:12.5px;color:var(--text2)">${esc(r.enviado||'')}</td></tr>`).join('');
+  $('count').textContent = `${rows.length} de ${DATA.length}`;
+}
+document.querySelectorAll('th').forEach(th=>th.onclick=()=>{const k=th.dataset.k; if(sortK===k) sortDir*=-1; else {sortK=k;sortDir=k==='ts'?-1:1;} renderTable();});
+['q','fPres','fPod','fEst'].forEach(id=>$(id).addEventListener('input',renderTable));
+
+const tip=$('tip');
+document.addEventListener('mousemove',e=>{const t=e.target.closest('.tb'); if(t){tip.style.display='block';tip.textContent=t.dataset.t;tip.style.left=(e.clientX+12)+'px';tip.style.top=(e.clientY-30)+'px';} else tip.style.display='none';});
+
+async function load(){
+  $('src').textContent='Carregando…'; $('dot').className='dot';
+  try{
+    const res = await fetch(CSV_URL+'&_='+Date.now(),{cache:'no-store'});
+    if(!res.ok) throw new Error(res.status);
+    const text = await res.text();
+    if(/^\s*</.test(text)) throw new Error('planilha não pública');
+    const rows = parseCSV(text);
+    if(rows.length<2) throw new Error('vazia');
+    prepare(fromHeaderRows(rows));
+    $('src').textContent='Ao vivo · Google Sheets'; $('dot').className='dot live';
+    $('upd').textContent=new Date().toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+  }catch(e){
+    console.warn('Usando cópia salva:',e);
+    prepare(fromSnapshot());
+    $('src').textContent='Cópia salva (planilha indisponível ao vivo)';
+    $('upd').textContent=SNAPSHOT_AT;
+  }
+  render();
+}
+$('reload').onclick=load;
+load();
+setInterval(load, 5*60*1000);
+</script>
+</body>
+</html>
