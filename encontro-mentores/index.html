@@ -33,7 +33,7 @@ h1{font-size:26px;font-weight:700;margin-top:4px}
 .btn{margin-top:6px;background:transparent;border:1px solid #374151;color:#e5e7eb;border-radius:7px;padding:5px 12px;font:inherit;font-size:12px;cursor:pointer}
 .btn:hover{background:#1f2937}
 main{padding:22px 16px 60px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px}
 .kpi{background:var(--card);border:1px solid var(--b1);border-radius:14px;padding:16px 18px}
 .kpi .l{font-size:12px;color:var(--text2);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
 .kpi .v{font-family:'Space Mono',monospace;font-size:32px;font-weight:700;margin-top:4px;line-height:1.1}
@@ -211,11 +211,12 @@ function prepare(raw){
   raw = raw.filter(r=>[r.nome,r.clube,r.podcast,r.presenca,r.estrategia].some(v=>String(v||'').trim()));
   const anon = raw.filter(r=>!String(r.nome||'').trim() && !String(r.wa||'').trim()).length;
   const ident = raw.filter(r=>String(r.nome||'').trim() || String(r.wa||'').trim());
-  const map = new Map();
+  const map = new Map(), seen = {};
   ident.forEach(r=>{
     r.date = parseDate(r.enviado); r.ts = r.date ? r.date.getTime() : 0;
     const phone = String(r.wa||'').replace(/\D/g,'');
     const key = phone || ('n:'+norm(r.nome));
+    seen[key]=(seen[key]||0)+1;
     const prev = map.get(key);
     if(!prev || r.ts >= prev.ts) map.set(key,r);
   });
@@ -231,7 +232,7 @@ function prepare(raw){
     r.estrategia = String(r.estrategia||'').trim() || 'Sem resposta';
     r.nome = titleCase(r.nome) || '(sem nome)';
   });
-  DATA = uniq; META = {total:raw.length, anon, dups: ident.length-uniq.length};
+  DATA = uniq; META = {total:raw.length, anon, dups: ident.length-uniq.length, dupPeople: Object.values(seen).filter(n=>n>1).length};
 }
 
 function stack(elS, elL, parts, total){
@@ -251,7 +252,9 @@ function render(){
   const nClubs = Object.keys(clubs).filter(k=>k!=='(sem clube)').length;
 
   $('kpis').innerHTML = [
-    {l:'Inscritos únicos',v:N,d:`${META.total} respostas no formulário`},
+    {l:'Respostas recebidas',v:META.total,d:`linhas da planilha`},
+    {l:'Respostas repetidas',v:META.dups,d:`${META.dupPeople} pessoas responderam 2+ vezes`+(META.anon?` · ${META.anon} sem nome`:''),c:'var(--amber)'},
+    {l:'Inscritos únicos',v:N,d:`${META.total} respostas − ${META.dups} repetidas`+(META.anon?` − ${META.anon} sem nome`:'')},
     {l:'Presença confirmada',v:pres['Sim']||0,d:`${pct(pres['Sim']||0,N)}% dos inscritos`,c:'var(--green)'},
     {l:'Clubes representados',v:nClubs,d:`média de ${(N/Math.max(nClubs,1)).toFixed(1)} por clube`},
     {l:'Já têm podcast',v:pod['Já tenho']||0,d:`${pct(pod['Já tenho']||0,N)}% · ${pod['Vou criar']||0} vão criar`,c:'var(--blue)'},
