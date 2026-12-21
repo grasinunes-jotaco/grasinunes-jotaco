@@ -59,7 +59,7 @@ main{padding:22px 16px 60px}
 .tl-axis{display:flex;justify-content:space-between;font-size:11.5px;color:var(--text3);margin-top:6px;font-family:'Space Mono',monospace}
 .tip{position:fixed;pointer-events:none;background:#111318;color:#fff;font-size:12px;padding:5px 9px;border-radius:6px;display:none;z-index:9}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;border:1px solid var(--b2);border-radius:999px;font-size:13.5px;background:#fff;cursor:pointer}
+.chip{color:var(--text);display:inline-flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;border:1px solid var(--b2);border-radius:999px;font-size:13.5px;background:#fff;cursor:pointer}
 .chip:hover{border-color:var(--violet)}
 .chip b{font-family:'Space Mono',monospace;font-size:12px;background:rgba(124,58,237,.1);color:var(--violet);border-radius:999px;padding:1px 8px}
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
@@ -112,6 +112,14 @@ thead th{position:sticky;top:0;background:#fff}
       <div class="stack" id="stackPod"></div>
       <div class="legend" id="legPod"></div>
     </div>
+  </section>
+
+  <section class="card" style="margin-bottom:14px">
+    <h2>Podcast por clube <span style="color:var(--text3);font-weight:400">(1 por clube)</span></h2>
+    <div class="hint">Cada clube conta uma vez. O clube conta como "já tem podcast" quando pelo menos um membro respondeu "Já tenho".</div>
+    <div class="stack" id="stackClubPod"></div>
+    <div class="legend" id="legClubPod"></div>
+    <div class="note" id="clubPodDiv" style="margin-top:14px"></div>
   </section>
 
   <section class="grid">
@@ -329,6 +337,16 @@ function render(){
     $('dddNote').innerHTML = '<div style="font-weight:600;color:var(--text2);margin:14px 0 6px">Últimas inscrições</div>' +
       last.map(r=>`<div style="display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid var(--b1);font-size:13.5px;color:var(--text)"><span>${esc(r.nome)} <span style="color:var(--text3)">· ${esc(r.clubeLabel)}</span></span><span class="mono" style="color:var(--text3);font-size:12px;white-space:nowrap">${esc(r.enviado)}</span></div>`).join('');
   }
+
+  // podcast por clube (1 por clube)
+  const cg={}; DATA.forEach(r=>{ if(r.clubeKey==='(sem clube)') return; (cg[r.clubeLabel]=cg[r.clubeLabel]||[]).push(r.podcast); });
+  let cTem=0,cCria=0; const cDiv=[], cTotal=Object.keys(cg).length;
+  Object.entries(cg).forEach(([l,a])=>{ const t=a.filter(x=>x==='Já tenho').length, c=a.filter(x=>x==='Vou criar').length;
+    if(t) cTem++; else cCria++; if(t&&c) cDiv.push({l,t,c}); });
+  stack($('stackClubPod'),$('legClubPod'),[{l:'Clubes que já têm podcast',n:cTem,c:'#1d6fdb'},{l:'Clubes que vão criar',n:cCria,c:'#b45309'}],cTotal);
+  cDiv.sort((a,b)=>(b.t+b.c)-(a.t+a.c)||a.l.localeCompare(b.l,'pt-BR'));
+  $('clubPodDiv').innerHTML = `<b style="color:var(--text2)">${cDiv.length} clubes com respostas diferentes entre os membros</b> (contados como "já tem"). Se só contarem os clubes em que todos dizem "Já tenho": <b style="color:var(--text2)">${cTem-cDiv.length}</b>.<div class="chips" style="margin-top:8px">`+
+    cDiv.map(d=>`<span class="chip" data-c="${esc(d.l)}">${esc(d.l)} <span style="font-size:12px;color:var(--text3)"><span style="color:var(--blue)">${d.t} tem</span> · <span style="color:var(--amber)">${d.c} vai criar</span></span></span>`).join('')+'</div>';
 
   // clubes (todos)
   const allClubs = Object.entries(clubs).filter(([l])=>l!=='(sem clube)').sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'pt-BR'));
