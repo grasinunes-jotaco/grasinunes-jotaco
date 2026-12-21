@@ -35,6 +35,7 @@ h1{font-size:26px;font-weight:700;margin-top:4px}
 main{padding:22px 16px 60px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px}
 .kpi{background:var(--card);border:1px solid var(--b1);border-radius:14px;padding:16px 18px}
+.kpi.hi{cursor:pointer;border:2px solid var(--violet);background:#faf7ff}
 .kpi .l{font-size:12px;color:var(--text2);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
 .kpi .v{font-family:'Space Mono',monospace;font-size:32px;font-weight:700;margin-top:4px;line-height:1.1}
 .kpi .d{font-size:13px;color:var(--text3);margin-top:4px}
@@ -57,6 +58,10 @@ main{padding:22px 16px 60px}
 .timeline .tb:hover{background:#1558b8}
 .tl-axis{display:flex;justify-content:space-between;font-size:11.5px;color:var(--text3);margin-top:6px;font-family:'Space Mono',monospace}
 .tip{position:fixed;pointer-events:none;background:#111318;color:#fff;font-size:12px;padding:5px 9px;border-radius:6px;display:none;z-index:9}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;border:1px solid var(--b2);border-radius:999px;font-size:13.5px;background:#fff;cursor:pointer}
+.chip:hover{border-color:var(--violet)}
+.chip b{font-family:'Space Mono',monospace;font-size:12px;background:rgba(124,58,237,.1);color:var(--violet);border-radius:999px;padding:1px 8px}
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .tools input,.tools select{font:inherit;font-size:14px;padding:8px 11px;border:1px solid var(--b2);border-radius:8px;background:#fff}
 .tools input{flex:1;min-width:200px}
@@ -137,6 +142,17 @@ thead th{position:sticky;top:0;background:#fff}
     </div>
   </section>
 
+  <section class="card" id="secClubs" style="margin-bottom:14px;scroll-margin-top:12px">
+    <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap">
+      <h2 style="font-size:18px">Clubes inscritos</h2>
+      <span class="mono" id="clubTotal" style="font-size:28px;font-weight:700;color:var(--violet)"></span>
+      <span class="hint" id="clubSub" style="margin:0"></span>
+    </div>
+    <div class="hint">Cada clube com o número de pessoas inscritas. Grafias diferentes do mesmo clube foram agrupadas.</div>
+    <div class="tools"><input id="qClub" placeholder="Buscar clube…"><span class="count" id="clubCount"></span></div>
+    <div id="clubChips" class="chips"></div>
+  </section>
+
   <section class="card">
     <h2>Lista de inscritos</h2>
     <div class="hint">Inscritos únicos (respostas repetidas da mesma pessoa contam uma vez, valendo a mais recente)</div>
@@ -194,7 +210,12 @@ function parseDate(s){
   return m ? new Date(+m[3],m[2]-1,+m[1],+m[4],+m[5],+(m[6]||0)) : null;
 }
 const norm = s => String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
-const clubKey = s => norm(s).replace(/\b(club|clube|co)\b/g,'').replace(/[^a-z0-9]/g,'');
+const CLUB_ALIAS = {altobussines:'altobusiness', connectionclu:'connection', consulmind:'consultmind', cred:'credi', unitar:'unityar', atheramastermps:'athera', atherae:'athera'};
+const clubKey = s => {
+  let k = norm(s).replace(/\s(e|-)\s/g,' ').replace(/\b(club|clube|clu|co|mentoria|mentoring)\b/g,' ').replace(/[^a-z0-9]/g,'');
+  k = k.replace(/(club|clube)$/,'').replace(/(mentoria|mentoring)$/,'') || k;
+  return CLUB_ALIAS[k] || k;
+};
 const titleCase = s => String(s||'').trim().replace(/\s+/g,' ');
 
 function fromHeaderRows(rows){
@@ -258,9 +279,9 @@ function render(){
     {l:'Respostas repetidas',v:META.dups,d:`${META.dupPeople} pessoas responderam 2+ vezes`+(META.anon?` · ${META.anon} sem nome`:''),c:'var(--amber)'},
     {l:'Inscritos únicos',v:N,d:`${META.total} respostas − ${META.dups} repetidas`+(META.anon?` − ${META.anon} sem nome`:'')},
     {l:'Presença confirmada',v:pres['Sim']||0,d:`${pct(pres['Sim']||0,N)}% dos inscritos`,c:'var(--green)'},
-    {l:'Clubes representados',v:nClubs,d:`média de ${(N/Math.max(nClubs,1)).toFixed(1)} por clube`},
+    {l:'Clubes inscritos',v:nClubs,d:`média de ${(N/Math.max(nClubs,1)).toFixed(1)} por clube · <u>ver todos ↓</u>`,c:'var(--violet)',hi:1},
     {l:'Já têm podcast',v:pod['Já tenho']||0,d:`${pct(pod['Já tenho']||0,N)}% · ${pod['Vou criar']||0} vão criar`,c:'var(--blue)'},
-  ].map(k=>`<div class="kpi"><div class="l">${k.l}</div><div class="v" style="color:${k.c||'var(--text)'}">${k.v}</div><div class="d">${k.d}</div></div>`).join('');
+  ].map(k=>`<div class="kpi${k.hi?' hi':''}"><div class="l">${k.l}</div><div class="v" style="color:${k.c||'var(--text)'}">${k.v}</div><div class="d">${k.d}</div></div>`).join('');
 
   stack($('stackPres'),$('legPres'),[
     {l:'Sim',n:pres['Sim']||0,c:'#0e9964'},{l:'Não',n:pres['Não']||0,c:'#dc2626'},{l:'Sem resposta',n:pres['—']||0,c:'#9ca3af'}],N);
@@ -309,6 +330,13 @@ function render(){
       last.map(r=>`<div style="display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid var(--b1);font-size:13.5px;color:var(--text)"><span>${esc(r.nome)} <span style="color:var(--text3)">· ${esc(r.clubeLabel)}</span></span><span class="mono" style="color:var(--text3);font-size:12px;white-space:nowrap">${esc(r.enviado)}</span></div>`).join('');
   }
 
+  // clubes (todos)
+  const allClubs = Object.entries(clubs).filter(([l])=>l!=='(sem clube)').sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'pt-BR'));
+  const multi = allClubs.filter(c=>c[1]>1).length;
+  $('clubTotal').textContent = nClubs;
+  $('clubSub').textContent = `${multi} com 2 ou mais inscritos · ${nClubs-multi} com 1 inscrito`;
+  window.__clubs = allClubs; renderClubs();
+
   // filtros
   const sel=$('fEst'), cur=sel.value;
   sel.innerHTML='<option value="">Estratégia: todas</option>'+keys.map(k=>`<option>${esc(k)}</option>`).join('');
@@ -317,6 +345,14 @@ function render(){
   renderTable();
 }
 
+function renderClubs(){
+  const q=norm($('qClub').value); const list=(window.__clubs||[]).filter(([l])=>!q||norm(l).includes(q));
+  $('clubChips').innerHTML=list.map(([l,n])=>`<span class="chip" data-c="${esc(l)}" title="Ver inscritos deste clube">${esc(l)} <b>${n}</b></span>`).join('');
+  $('clubCount').textContent=`${list.length} de ${(window.__clubs||[]).length}`;
+}
+$('qClub')?.addEventListener('input',renderClubs);
+document.addEventListener('click',e=>{const c=e.target.closest('.chip'); if(c){$('q').value=c.dataset.c; renderTable(); $('q').scrollIntoView({behavior:'smooth',block:'center'});}});
+document.addEventListener('click',e=>{if(e.target.closest('.kpi.hi')) $('secClubs').scrollIntoView({behavior:'smooth'});});
 let sortK='ts', sortDir=-1;
 function renderTable(){
   const q=norm($('q').value), fp=$('fPres').value, fd=$('fPod').value, fe=$('fEst').value;
