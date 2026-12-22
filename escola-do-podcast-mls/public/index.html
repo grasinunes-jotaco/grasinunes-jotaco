@@ -169,7 +169,7 @@ input[type=radio]{width:20px;height:20px;margin:0;flex:none;accent-color:var(--o
     var r=valida();if(r.length){r[0].focus();return}
     var b=$('enviar');b.disabled=true;b.textContent='Enviando…';
     fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()})
-    .then(function(x){if(!x.ok)throw 0;if(radio('confirma_participacao')==='Não'){$('fim').textContent='Resposta recebida.';$('fim2').textContent='Registramos que você não vai participar no dia 24 de fevereiro de 2027. Obrigado por avisar.'}$('ask').hidden=true;$('done').hidden=false;$('done').focus();$('done').scrollIntoView({block:'center'})})
+    .then(function(x){if(!x.ok)throw 0;var d={};new FormData(form).forEach(function(v,k){d[k]=v});fetch('/api/inscricao',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).catch(function(){});if(radio('confirma_participacao')==='Não'){$('fim').textContent='Resposta recebida.';$('fim2').textContent='Registramos que você não vai participar no dia 24 de fevereiro de 2027. Obrigado por avisar.'}$('ask').hidden=true;$('done').hidden=false;$('done').focus();$('done').scrollIntoView({block:'center'})})
     .catch(function(){$('falha').hidden=false;b.disabled=false;b.textContent='Enviar'});
   });
 })();
