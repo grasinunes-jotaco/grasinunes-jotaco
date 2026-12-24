@@ -2,6 +2,7 @@ import { getStore } from "@netlify/blobs"
 import type { Config } from "@netlify/functions"
 import anteriores from "../data/inscricoes-anteriores.json" with { type: "json" }
 import excluidosFixos from "../data/excluidos.json" with { type: "json" }
+import tiposFixos from "../data/tipos-fixos.json" with { type: "json" }
 
 const TIPOS = ["Coautor", "Membro", "Convidado", "Acompanhante"]
 
@@ -64,6 +65,10 @@ export default async (req: Request) => {
 
   // Earlier submissions (imported) + everything saved since; one entry per person.
   const vistos = new Set<string>()
+  // Types set by the organizers, matched by name+email (a change made in the panel still wins).
+  const tipoFixo: Record<string, string> = Object.fromEntries(
+    (tiposFixos as any[]).map((x) => [norm(x.nome) + "|" + norm(x.email), x.voce_e]),
+  )
   // Duplicate entries removed by the organizers (matched by id and by name+email).
   for (const x of excluidosFixos as any[]) {
     vistos.add(x.id)
@@ -77,7 +82,7 @@ export default async (req: Request) => {
     vistos.add(r.id)
     vistos.add(chave)
     if (excl.has(r.id)) continue
-    lista.push({ ...r, voce_e: tipoMap[r.id] || r.voce_e, checkin_em: chkMap[r.id] || null, kit_em: kitMap[r.id] || null, livro_em: livroMap[r.id] || null })
+    lista.push({ ...r, voce_e: tipoMap[r.id] || tipoFixo[chave] || r.voce_e, checkin_em: chkMap[r.id] || null, kit_em: kitMap[r.id] || null, livro_em: livroMap[r.id] || null })
   }
   lista.sort((a, b) => String(b.criado_em).localeCompare(String(a.criado_em)))
   return json({ inscritos: lista, atualizado_em: new Date().toISOString() })

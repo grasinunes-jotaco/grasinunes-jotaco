@@ -4,6 +4,8 @@ import type { Config } from "@netlify/functions"
 // Called by the registration page right after the Netlify form accepts a submission,
 // so the panel gets the entry directly.
 export default async (req: Request) => {
+  // Registration closed after the event (16/12).
+  if (Date.now() > 0) return new Response("Inscrições encerradas", { status: 410 })
   const d: any = await req.json().catch(() => null)
   const campo = (k: string, max = 160) => String(d?.[k] ?? "").trim().slice(0, max)
   const nome = campo("nome")
