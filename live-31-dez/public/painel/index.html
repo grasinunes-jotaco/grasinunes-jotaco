@@ -78,6 +78,7 @@ async function busca(){if(rodando)return;rodando=true;
   try{let q=folga(cursor),mais=true,mudou=false;
     while(mais){const r=await api('?depois='+encodeURIComponent(q));
       if(r.status===401){sair('Senha incorreta.');return}
+      if(r.status===429&&$('app').hidden){sair('Muitas tentativas. Espere 15 minutos e tente de novo.');return}
       if(!r.ok)throw 0;const j=await r.json();
       for(const x of j.respostas)if(!dados.has(x.id)){dados.set(x.id,x);mudou=true}
       q=j.cursor;if(q>cursor)cursor=q;mais=j.mais}

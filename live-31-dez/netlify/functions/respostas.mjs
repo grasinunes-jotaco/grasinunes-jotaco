@@ -2,12 +2,24 @@ import { createHash, timingSafeEqual } from "node:crypto";
 import { getStore } from "@netlify/blobs";
 
 const LOTE = 200;
+// Senha curta: depois de 10 erros, o mesmo IP espera 15 minutos.
+const MAX_ERROS = 10;
+const JANELA = 15 * 60 * 1000;
 const hash = (s) => createHash("sha256").update(s).digest();
 const json = (corpo, status = 200) => Response.json(corpo, { status, headers: { "Cache-Control": "no-store" } });
 
-export default async (req) => {
+export default async (req, context) => {
   const senha = Netlify.env.get("PAINEL_SENHA");
-  if (!senha || !timingSafeEqual(hash(req.headers.get("x-senha") || ""), hash(senha))) return json({ erro: "senha" }, 401);
+  const erros = getStore({ name: "painel-erros", consistency: "strong" });
+  const ip = hash(context.ip || "").toString("hex").slice(0, 32) + "/";
+  const { blobs: tentativas } = await erros.list({ prefix: ip });
+  const limite = Date.now() - JANELA;
+  if (tentativas.filter((b) => Number(b.key.slice(ip.length, ip.length + 13)) > limite).length >= MAX_ERROS) return json({ erro: "bloqueado" }, 429);
+
+  if (!senha || !timingSafeEqual(hash(req.headers.get("x-senha") || ""), hash(senha))) {
+    await erros.set(`${ip}${Date.now()}-${crypto.randomUUID()}`, "1");
+    return json({ erro: "senha" }, 401);
+  }
 
   const store = getStore({ name: "respostas", consistency: "strong" });
   const url = new URL(req.url);
