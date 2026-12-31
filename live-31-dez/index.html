@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live de 31 de dezembro</title>
+<meta name="description" content="Conte onde você está em 2026, para onde vai em 2027 e qual é a sua palavra do ano.">
+<meta property="og:title" content="Live de 31 de dezembro">
+<meta property="og:description" content="Conte para onde você vai em 2027 e qual é a sua palavra do ano.">
+<meta name="theme-color" content="#1238c9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--blue:#1238c9;--ink:#101a3a;--muted:#55607f;--line:#8791ad;--soft:#edf1fc;--err:#b3201b}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 Archivo,system-ui,sans-serif}
+header{background:var(--blue);color:#fff;padding:40px 20px 44px}
+header>div,main{max-width:600px;margin:auto}
+header p{margin:14px 0 0;font-size:18px;max-width:34em}
+h1{margin:0;font-size:clamp(38px,10vw,64px);line-height:1;font-weight:800;font-stretch:112%;letter-spacing:-.025em;text-wrap:balance}
+main{padding:36px 20px 64px}
+.f{margin:0 0 26px}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+label,legend{display:block;font-weight:650;padding:0;margin-bottom:8px}
+input[type=text],select,textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:12px 14px;min-height:52px}
+textarea{min-height:108px;resize:vertical;display:block}
+:is(input,select,textarea):focus-visible,.sn input:focus-visible+span,button:focus-visible{outline:3px solid #8fa6f5;outline-offset:2px;border-color:var(--blue)}
+.sn{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sn label{margin:0;position:relative}
+.sn input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.sn span{display:grid;place-items:center;min-height:52px;border:1.5px solid var(--line);border-radius:8px}
+.sn input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff}
+.word{background:var(--soft);border-radius:12px;padding:22px 20px 24px}
+.word input[type=text]{background:none;border:0;border-bottom:3px solid var(--blue);border-radius:0;padding:4px 0;color:var(--blue);font-size:clamp(32px,9vw,52px);font-weight:800;font-stretch:112%;letter-spacing:-.02em;line-height:1.15}
+.word input::placeholder{color:#7185cf;opacity:1}
+.e{color:var(--err);font-size:15px;margin:6px 0 0}
+[aria-invalid=true]{border-color:var(--err)!important}
+button{width:100%;min-height:58px;border:0;border-radius:8px;background:var(--blue);color:#fff;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
+button:hover{background:#0d2a9c}button:disabled{opacity:.65;cursor:wait}
+.hp{position:absolute;left:-9999px}
+#ok{outline:0}
+#ok h2{font-size:28px;line-height:1.15;margin:0 0 24px}
+#ok p{margin:0 0 4px}
+#ok strong{display:block;color:var(--blue);font-weight:800;font-stretch:112%;letter-spacing:-.025em;line-height:1.05;font-size:clamp(40px,11vw,76px);overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header><div><h1>Live de 31 de dezembro</h1><p>Conte onde você está em 2026, para onde vai em 2027 e qual é a sua palavra do ano.</p></div></header>
+<main>
+<form name="live-31-dez-2026" method="POST" data-netlify="true" netlify-honeypot="site-url" novalidate>
+<p class="hp" aria-hidden="true"><label>Não preencha <input name="site-url" tabindex="-1" autocomplete="off"></label></p>
+<div class="f"><label for="nome">Nome e sobrenome</label><input type="text" id="nome" name="nome" autocomplete="name" maxlength="120" required></div>
+<fieldset class="f" id="emp"><legend>Você é empresário(a)?</legend><div class="sn">
+<label><input type="radio" name="empresario" value="Sim" required><span>Sim</span></label>
+<label><input type="radio" name="empresario" value="Não" required><span>Não</span></label></div></fieldset>
+<fieldset id="biz">
+<div class="f"><label for="empresa">Qual é a sua empresa?</label><input type="text" id="empresa" name="empresa" autocomplete="organization" maxlength="120" required></div>
+<div class="f"><label for="segmento">Qual é o seu segmento?</label><input type="text" id="segmento" name="segmento" maxlength="120" required></div>
+<div class="f"><label for="fat26">Qual foi o faturamento anual em 2026?</label><select id="fat26" name="faturamento-2026" required><option value="">Selecione a faixa</option><option>Ainda não faturo</option><option>Até R$ 100 mil</option><option>De R$ 100 mil a R$ 500 mil</option><option>De R$ 500 mil a R$ 1 milhão</option><option>De R$ 1 milhão a R$ 5 milhões</option><option>De R$ 5 milhões a R$ 10 milhões</option><option>De R$ 10 milhões a R$ 50 milhões</option><option>Acima de R$ 50 milhões</option></select></div>
+<div class="f"><label for="fat27">Qual é a previsão de faturamento para 2027?</label><select id="fat27" name="previsao-2027" required><option value="">Selecione a faixa</option><option>Ainda não sei</option><option>Até R$ 100 mil</option><option>De R$ 100 mil a R$ 500 mil</option><option>De R$ 500 mil a R$ 1 milhão</option><option>De R$ 1 milhão a R$ 5 milhões</option><option>De R$ 5 milhões a R$ 10 milhões</option><option>De R$ 10 milhões a R$ 50 milhões</option><option>Acima de R$ 50 milhões</option></select></div>
+</fieldset>
+<div class="f"><label for="objetivo">Qual é o seu objetivo para 2027?</label><textarea id="objetivo" name="objetivo-2027" maxlength="1000" required></textarea></div>
+<div class="f word"><label for="palavra">Qual é a sua palavra do ano?</label><input type="text" id="palavra" name="palavra-do-ano" maxlength="40" autocomplete="off" placeholder="Sua palavra" required></div>
+<button>Enviar respostas</button>
+<p class="e" id="fail" role="alert" hidden>Não foi possível enviar. Suas respostas continuam aqui: confira a internet e tente de novo.</p>
+</form>
+<section id="ok" tabindex="-1" hidden><h2>Respostas enviadas. Até a live!</h2><p>Sua palavra para 2027</p><strong id="w"></strong></section>
+</main>
+<script>
+const f=document.forms[0],biz=document.getElementById('biz'),$=i=>document.getElementById(i);
+const sync=()=>{const s=f.elements.empresario.value==='Sim';biz.hidden=biz.disabled=!s};
+sync();addEventListener('pageshow',sync);
+const mark=(el,bad)=>{const box=el.closest('.f'),id='e-'+el.name;let m=$(id);
+  if(bad&&!m){m=document.createElement('p');m.className='e';m.id=id;m.textContent=el.type==='radio'||el.tagName==='SELECT'?'Escolha uma opção.':'Preencha este campo.';box.append(m)}
+  if(!bad&&m)m.remove();
+  f.querySelectorAll('[name="'+el.name+'"]').forEach(x=>{bad?(x.setAttribute('aria-invalid','true'),x.setAttribute('aria-describedby',id)):(x.removeAttribute('aria-invalid'),x.removeAttribute('aria-describedby'))})};
+const bad=el=>el.type==='radio'?!f.elements[el.name].value:!el.value.trim();
+f.addEventListener('input',e=>{if(e.target.name==='empresario')sync();if(e.target.required&&!bad(e.target))mark(e.target,false)});
+f.addEventListener('submit',async e=>{e.preventDefault();$('fail').hidden=true;
+  const req=[...f.querySelectorAll('[required]')].filter(x=>!x.matches(':disabled'));
+  req.forEach(x=>mark(x,bad(x)));const first=req.find(bad);if(first)return first.focus();
+  const b=f.querySelector('button');b.disabled=true;b.textContent='Enviando…';
+  try{const d=new URLSearchParams(new FormData(f));d.set('form-name','live-31-dez-2026');
+    const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:d.toString()});
+    if(!r.ok)throw 0;$('w').textContent=f.elements['palavra-do-ano'].value.trim();f.hidden=true;$('ok').hidden=false;$('ok').focus();scrollTo(0,0)
+  }catch{$('fail').hidden=false}
+  b.disabled=false;b.textContent='Enviar respostas'});
+</script>
+</body>
+</html>
