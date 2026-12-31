@@ -21,7 +21,7 @@ export default async (req) => {
   // Uma chave por resposta, começando pela hora: a lista já sai em ordem e nada é sobrescrito.
   const id = `${agora}-${crypto.randomUUID()}`;
   await getStore("respostas").setJSON(id, { ...r, enviado: new Date(agora).toISOString() });
-  return Response.json({ ok: true });
+  return Response.json({ ok: true, id });
 };
 
 export const config = { path: "/api/responder", method: "POST" };

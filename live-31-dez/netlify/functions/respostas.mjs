@@ -22,24 +22,25 @@ export default async (req, context) => {
   }
 
   const store = getStore({ name: "respostas", consistency: "strong" });
+  const chamar = getStore({ name: "chamar", consistency: "strong" });
   const url = new URL(req.url);
 
   if (req.method === "DELETE") {
     const id = url.searchParams.get("id") || "";
     if (!/^\d{13}-[0-9a-f-]{36}$/.test(id)) return json({ erro: "id" }, 400);
-    await store.delete(id);
+    await Promise.all([store.delete(id), chamar.delete(id)]);
     return json({ ok: true });
   }
 
   const depois = url.searchParams.get("depois") || "";
-  const { blobs } = await store.list();
+  const [{ blobs }, pedidos] = await Promise.all([store.list(), chamar.list()]);
   const novas = blobs.map((b) => b.key).filter((k) => k > depois).sort();
   const lote = novas.slice(0, LOTE);
   const respostas = await Promise.all(lote.map(async (id) => {
     const r = await store.get(id, { type: "json" });
     return r && { id, ...r };
   }));
-  return json({ respostas: respostas.filter(Boolean), cursor: lote.at(-1) || depois, mais: novas.length > LOTE });
+  return json({ respostas: respostas.filter(Boolean), cursor: lote.at(-1) || depois, mais: novas.length > LOTE, chamar: pedidos.blobs.map((b) => b.key) });
 };
 
 export const config = {

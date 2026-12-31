@@ -59,6 +59,7 @@ button{width:100%;min-height:60px;border:0;border-radius:12px;background:var(--g
 button:hover{background:var(--gold2)}button:disabled{opacity:.65;cursor:wait}
 #ok .ag{margin-top:36px;padding-bottom:22px}#ok .ag h2{font-size:24px;margin-bottom:8px}#ok .ag p{margin-bottom:20px}
 .cta{display:grid;place-items:center;min-height:60px;padding:10px 16px;border-radius:12px;background:var(--gold);color:#14110a;font-size:18px;font-weight:700;text-decoration:none;text-align:center}.cta:hover{background:var(--gold2)}.cta:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+#ok .ag .nao{margin:24px 0 10px;color:var(--ink)}.sec{background:none;border:1px solid var(--gold);color:var(--gold2)}.sec:hover{background:#26230f}#ok .ag #cok{margin:20px 0 0;color:var(--gold2);font-weight:500}#ok .ag #cok:empty{display:none}#ok .ag .e{color:var(--err);margin:8px 0 0}
 .hp{position:absolute;left:-9999px}
 #ok{outline:0;padding-top:8px}
 #ok h2{font-size:28px;line-height:1.2;margin:0 0 24px}
@@ -106,7 +107,9 @@ button:hover{background:var(--gold2)}button:disabled{opacity:.65;cursor:wait}
 <p class="e" id="fail" role="alert" hidden>Não foi possível enviar. Suas respostas continuam aqui: confira a internet e tente de novo.</p>
 </form>
 <section id="ok" tabindex="-1" hidden><h2>Respostas enviadas. Até a live!</h2><p>Sua palavra para 2027</p><strong id="w"></strong>
-<div class="card ag"><h2>Quer conversar com o time do Joel?</h2><p>Escolha o melhor dia e horário. A conversa dura 30 minutos e nós ligamos para você.</p><a class="cta" id="agenda" href="https://calendly.com/igrasinunes/conversa-com-o-time-do-joel-jota" target="_blank" rel="noopener">Agendar minha conversa</a></div></section>
+<div class="card ag"><h2>Quer conversar com o time do Joel?</h2><p>Escolha o melhor dia e horário. A conversa dura 30 minutos e nós ligamos para você.</p><a class="cta" id="agenda" href="https://calendly.com/igrasinunes/conversa-com-o-time-do-joel-jota" target="_blank" rel="noopener">Agendar minha conversa</a>
+<div id="sem" hidden><p class="nao">Não encontrou um horário bom para você?</p><button type="button" class="sec" id="chamar">Me chame assim que analisar</button><p class="e" id="cf" role="alert" hidden>Não foi possível registrar. Tente de novo.</p></div>
+<p id="cok" role="status"></p></div></section>
 </main>
 </div>
 <script>
@@ -128,7 +131,10 @@ f.addEventListener('submit',async e=>{e.preventDefault();$('fail').hidden=true;
   try{const d=new URLSearchParams(new FormData(f));const it=d.getAll('interesse');d.delete('interesse');d.set('interesse',it.join('; '));d.set('form-name','live-31-dez-2026');
     const post=u=>fetch(u,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:d.toString()}).then(r=>r.ok,()=>false);
     // O painel lê /api/responder; o Netlify Forms guarda uma cópia.
-    const copia=post('/');if(!await post('/api/responder')&&!await copia)throw 0;
+    const copia=post('/'),res=await fetch('/api/responder',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:d.toString()}).catch(()=>({}));
+    if(!res.ok&&!await copia)throw 0;
+    const id=res.ok?await res.json().then(j=>j.id,()=>''):'';$('sem').hidden=!id;
+    $('chamar').onclick=async()=>{const c=$('chamar');c.disabled=true;$('cf').hidden=true;const ok=await fetch('/api/chamar',{method:'POST',body:id}).then(r=>r.ok,()=>false);c.disabled=false;if(ok){$('sem').hidden=true;$('cok').textContent='Pedido registrado. O time vai analisar suas respostas e chamar você no WhatsApp.'}else $('cf').hidden=false};
     $('w').textContent=f.elements['palavra-do-ano'].value.trim();$('agenda').href+='?name='+encodeURIComponent(f.elements.nome.value.trim());f.hidden=true;$('ok').hidden=false;$('ok').focus();$('ok').scrollIntoView()
   }catch{$('fail').hidden=false}
   b.disabled=false;b.textContent='Enviar respostas'});
