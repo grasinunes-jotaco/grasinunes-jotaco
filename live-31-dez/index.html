@@ -24,7 +24,7 @@ main{padding:36px 20px 64px}
 .f{margin:0 0 26px}
 fieldset{border:0;padding:0;margin:0;min-width:0}
 label,legend{display:block;font-weight:650;padding:0;margin-bottom:8px}
-input[type=text],select,textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:12px 14px;min-height:52px}
+input[type=text],input[type=tel],select,textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:12px 14px;min-height:52px}
 textarea{min-height:108px;resize:vertical;display:block}
 :is(input,select,textarea):focus-visible,.sn input:focus-visible+span,button:focus-visible{outline:3px solid #8fa6f5;outline-offset:2px;border-color:var(--blue)}
 .sn{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -52,6 +52,7 @@ button:hover{background:#0d2a9c}button:disabled{opacity:.65;cursor:wait}
 <form name="live-31-dez-2026" method="POST" data-netlify="true" netlify-honeypot="site-url" novalidate>
 <p class="hp" aria-hidden="true"><label>Não preencha <input name="site-url" tabindex="-1" autocomplete="off"></label></p>
 <div class="f"><label for="nome">Nome e sobrenome</label><input type="text" id="nome" name="nome" autocomplete="name" maxlength="120" required></div>
+<div class="f"><label for="whatsapp">WhatsApp com DDD</label><input type="tel" id="whatsapp" name="whatsapp" autocomplete="tel" maxlength="25" placeholder="(11) 91234-5678" required></div>
 <fieldset class="f" id="emp"><legend>Você é empresário(a)?</legend><div class="sn">
 <label><input type="radio" name="empresario" value="Sim" required><span>Sim</span></label>
 <label><input type="radio" name="empresario" value="Não" required><span>Não</span></label></div></fieldset>
@@ -73,10 +74,10 @@ const f=document.forms[0],biz=document.getElementById('biz'),$=i=>document.getEl
 const sync=()=>{const s=f.elements.empresario.value==='Sim';biz.hidden=biz.disabled=!s};
 sync();addEventListener('pageshow',sync);
 const mark=(el,bad)=>{const box=el.closest('.f'),id='e-'+el.name;let m=$(id);
-  if(bad&&!m){m=document.createElement('p');m.className='e';m.id=id;m.textContent=el.type==='radio'||el.tagName==='SELECT'?'Escolha uma opção.':'Preencha este campo.';box.append(m)}
+  if(bad&&!m){m=document.createElement('p');m.className='e';m.id=id;m.textContent=el.type==='tel'?'Informe o número com DDD.':el.type==='radio'||el.tagName==='SELECT'?'Escolha uma opção.':'Preencha este campo.';box.append(m)}
   if(!bad&&m)m.remove();
   f.querySelectorAll('[name="'+el.name+'"]').forEach(x=>{bad?(x.setAttribute('aria-invalid','true'),x.setAttribute('aria-describedby',id)):(x.removeAttribute('aria-invalid'),x.removeAttribute('aria-describedby'))})};
-const bad=el=>el.type==='radio'?!f.elements[el.name].value:!el.value.trim();
+const bad=el=>el.type==='tel'?!/^\d{10,15}$/.test(el.value.replace(/\D/g,'')):el.type==='radio'?!f.elements[el.name].value:!el.value.trim();
 f.addEventListener('input',e=>{if(e.target.name==='empresario')sync();if(e.target.required&&!bad(e.target))mark(e.target,false)});
 f.addEventListener('submit',async e=>{e.preventDefault();$('fail').hidden=true;
   const req=[...f.querySelectorAll('[required]')].filter(x=>!x.matches(':disabled'));
