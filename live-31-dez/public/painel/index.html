@@ -44,7 +44,7 @@ input,select{background:var(--field);border:1px solid var(--line);border-radius:
 .fx i{height:10px;border-radius:3px;background:var(--c);width:var(--w);min-width:2px}
 #seg{list-style:none;margin:0;padding:0;max-height:380px;overflow:auto}#seg li{display:flex;justify-content:space-between;gap:16px;padding:6px 0}#seg span{overflow-wrap:anywhere;min-width:0}
 @media(max-width:600px){.fx{grid-template-columns:minmax(0,1fr)}}
-.res:has(+.emp){margin-bottom:16px}
+.res.emp{margin-bottom:16px}
 .fil{display:grid;gap:10px;margin-bottom:10px}
 #lista{list-style:none;margin:0;padding:0}
 #lista li{border-top:1px solid var(--rule);padding:20px 0;display:grid;gap:14px}
@@ -54,26 +54,26 @@ input,select{background:var(--field);border:1px solid var(--line);border-radius:
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tags span{border:1px solid var(--gold);color:var(--gold2);border-radius:6px;padding:2px 9px;font-size:14px}
 .tags .ch{background:var(--gold);color:#14110a;font-weight:600}#nc{color:var(--gold2)}
 dl{margin:0;display:grid;gap:8px}dt{color:var(--muted);font-size:14px}dd{margin:0;white-space:pre-line}
-.dados dl{grid-template-columns:1fr 1fr;gap:8px 16px}.dados dl div:nth-child(1){grid-column:1/-1}
+.dados dl{grid-template-columns:1fr 1fr;gap:8px 16px}.dados .v{font-size:20px;line-height:1.25;font-weight:700;color:var(--gold2);margin-top:2px}
 .ac{display:flex;gap:8px;align-items:start}.del{border-color:transparent;color:var(--muted)}
 .vazio{padding:48px 0;text-align:center;border-top:1px solid var(--rule)}
-@media(min-width:760px){.res{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) minmax(0,1.1fr)}.res.emp{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}.fil{grid-template-columns:1fr 220px 260px}#lista li{grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr) minmax(0,1.1fr) auto;gap:24px}.ac{flex-direction:column;align-items:stretch}}
+@media(min-width:760px){.res{grid-template-columns:repeat(3,minmax(0,1fr))}.res.emp{grid-template-columns:minmax(0,1fr) minmax(0,3fr)}.fil{grid-template-columns:minmax(0,1fr) 200px 250px 220px}#lista li{grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr) minmax(0,1.1fr) auto;gap:24px}.ac{flex-direction:column;align-items:stretch}}
 </style>
 </head>
 <body>
 <main id="login"><form><h1>Painel da live</h1><p class="m">Live 31 de dezembro, JOEL JOTA</p><label for="senha">Senha</label><input type="password" id="senha" autocomplete="current-password" required><p class="err" id="le" role="alert" hidden></p><button class="b p">Entrar</button></form></main>
 <main id="app" hidden>
 <div class="top"><div><h1>Respostas da live</h1><p class="m" id="st" role="status"></p></div><div class="acts"><button class="b p" id="csv">Baixar planilha</button><button class="b" id="sair">Sair</button></div></div>
-<div class="res">
+<div class="res emp">
 <section class="card tot"><b id="n">0</b><p id="nl">respostas</p><p class="m" id="ne"></p><p id="nc"></p></section>
+<section class="card"><h2>Faturamento das empresas</h2><p class="leg"><span class="k26">Em 2026</span><span class="k27">Previsão para 2027</span></p><div id="fat"></div></section>
+</div>
+<div class="res">
 <section class="card"><h2>O que buscam do Joel</h2><div id="bars"></div></section>
+<section class="card"><h2>Segmentos</h2><ol id="seg"></ol></section>
 <section class="card"><h2>Palavras do ano</h2><p class="pal" id="pal"></p></section>
 </div>
-<div class="res emp">
-<section class="card"><h2>Faturamento das empresas</h2><p class="leg"><span class="k26">Em 2026</span><span class="k27">Previsão para 2027</span></p><div id="fat"></div></section>
-<section class="card"><h2>Segmentos</h2><ol id="seg"></ol></section>
-</div>
-<div class="fil"><input type="search" id="q" placeholder="Buscar nome, empresa, cidade, palavra" aria-label="Buscar"><select id="fe" aria-label="Filtrar pessoas"><option value="">Todas as pessoas</option><option value="Sim">Só empresários</option><option value="Não">Só não empresários</option><option value="chamar">Pediram contato</option></select><select id="ff" aria-label="Filtrar por faturamento em 2026"><option value="">Todo faturamento em 2026</option></select></div>
+<div class="fil"><input type="search" id="q" placeholder="Buscar nome, empresa, cidade, palavra" aria-label="Buscar"><select id="fe" aria-label="Filtrar pessoas"><option value="">Todas as pessoas</option><option value="Sim">Só empresários</option><option value="Não">Só não empresários</option><option value="chamar">Pediram contato</option></select><select id="ff" aria-label="Filtrar por faturamento em 2026"><option value="">Todo faturamento</option></select><select id="fo" aria-label="Ordenar"><option value="">Mais recentes</option><option value="f">Maior faturamento</option></select></div>
 <p class="m" id="qt"></p>
 <ul id="lista"></ul><p class="vazio m" id="vz" hidden></p>
 </main>
@@ -104,7 +104,7 @@ async function busca(){if(rodando)return;rodando=true;
   }catch{const m='Sem conexão com o servidor. Tentando de novo.';if($('app').hidden){$('le').textContent=m;$('le').hidden=false}else{$('st').textContent=m;$('st').className='err'}}
   finally{rodando=false;clearTimeout(timer);if(senha)timer=setTimeout(busca,15000)}}
 function sair(m){senha='';LS.set('');dados.clear();cham.clear();cursor='';clearTimeout(timer);$('lista').replaceChildren();$('app').hidden=true;$('login').hidden=false;$('senha').value='';$('le').hidden=!m;$('le').textContent=m||'';$('senha').focus()}
-const filtra=()=>{const q=norm($('q').value.trim()),e=$('fe').value;return [...dados.values()].sort((a,b)=>a.id<b.id?1:-1).filter(r=>(!op||ints(r).includes(op))&&(!e||(e==='chamar'?cham.has(r.id):r.empresario===e))&&(!$('ff').value||r['faturamento-2026']===$('ff').value)&&(!q||norm(Object.values(r).join(' ')).includes(q)))};
+const filtra=()=>{const q=norm($('q').value.trim()),e=$('fe').value;return [...dados.values()].sort((a,b)=>($('fo').value?F26.indexOf(b['faturamento-2026'])-F26.indexOf(a['faturamento-2026']):0)||(a.id<b.id?1:-1)).filter(r=>(!op||ints(r).includes(op))&&(!e||(e==='chamar'?cham.has(r.id):r.empresario===e))&&(!$('ff').value||r['faturamento-2026']===$('ff').value)&&(!q||norm(Object.values(r).join(' ')).includes(q)))};
 function tela(){const t=[...dados.values()],n=t.length;$('n').textContent=n;$('nl').textContent=n===1?'resposta':'respostas';
   const e=t.filter(r=>r.empresario==='Sim').length,i=t.filter(r=>ints(r).length).length;$('ne').textContent=n?`${e} de empresários, ${i} com interesse marcado`:'';
   const pc=t.filter(r=>cham.has(r.id)).length;$('nc').textContent=pc?(pc===1?'1 pessoa pediu':pc+' pessoas pediram')+' para ser chamada'+(pc===1?'':'s'):'';
@@ -124,7 +124,7 @@ function lista(){const f=filtra();$('qt').textContent=dados.size?`Mostrando ${Ma
 function linha(r){const li=el('li'),a=el('div'),b=el('div'),c=el('div'),d=el('div','ac');
   a.append(el('h3','',r.nome),el('p','m',r.cidade),el('p','m',hora(r.enviado)));const g=el('div','tags');if(cham.has(r.id))g.append(el('span','ch','Pediu para ser chamado(a)'));ints(r).forEach(x=>g.append(el('span','',x)));a.append(g);
   const dl=(box,ps)=>{const l=el('dl');ps.forEach(([k,v])=>{if(v){const x=el('div');x.append(el('dt','',k),el('dd','',v));l.append(x)}});box.append(l)};
-  const ni=v=>v||'Não informado';dl(b,[['Empresário',r.empresario],['Empresa',ni(r.empresa)],['Segmento',ni(r.segmento)],['Faturamento em 2026',ni(r['faturamento-2026'])],['Previsão para 2027',ni(r['previsao-2027'])]]);b.className='dados';
+  const ni=v=>v||'Não informado';dl(b,[['Faturamento em 2026',ni(r['faturamento-2026'])],['Previsão para 2027',ni(r['previsao-2027'])],['Empresa',ni(r.empresa)],['Segmento',ni(r.segmento)],['Empresário',r.empresario]]);b.className='dados';[...b.querySelectorAll('dd')].slice(0,2).forEach((d,i)=>{if(r[i?'previsao-2027':'faturamento-2026'])d.className='v'});
   dl(c,[['Palavra do ano',r['palavra-do-ano']],['Objetivo para 2027',r['objetivo-2027']],['Outros: o que busca',r['interesse-outros']]]);
   let t=r.whatsapp.replace(/\D/g,'').replace(/^0+/,'');if(t.length<=11)t='55'+t;
   const z=el('a','b','WhatsApp');z.href='https://wa.me/'+t;z.target='_blank';z.rel='noopener';z.title=r.whatsapp;z.setAttribute('aria-label',`WhatsApp de ${r.nome}, ${r.whatsapp}`);
@@ -134,7 +134,7 @@ $('csv').onclick=()=>{const cs=[['Enviado em',r=>hora(r.enviado)],['Nome','nome'
   const q=v=>{v=String(v??'');if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
   const s='\ufeff'+[cs.map(c=>q(c[0])),...filtra().map(r=>cs.map(([,k])=>q(typeof k==='function'?k(r):r[k])))].map(l=>l.join(';')).join('\r\n');
   const a=el('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv;charset=utf-8'}));a.download='respostas-live-31-dezembro.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
-$('q').oninput=$('fe').onchange=$('ff').onchange=()=>{MAX=60;lista()};$('sair').onclick=()=>sair();
+$('q').oninput=$('fe').onchange=$('ff').onchange=$('fo').onchange=()=>{MAX=60;lista()};$('sair').onclick=()=>sair();
 $('login').firstElementChild.onsubmit=e=>{e.preventDefault();senha=$('senha').value.trim();$('le').hidden=true;busca()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&senha)busca()});
 if(senha)busca();else $('senha').focus();
