@@ -78,13 +78,13 @@ dl{margin:0;display:grid;gap:8px}dt{color:var(--muted);font-size:14px}dd{margin:
 <ul id="lista"></ul><p class="vazio m" id="vz" hidden></p>
 </main>
 <script>
-const $=i=>document.getElementById(i),OPS=['Mentoria Clax Club','Mídia JJ Podcast','A Trinca Experience','Advisory','Outros'];
+const $=i=>document.getElementById(i),OPS=['Mentoria Clax Club','JJ Podcast','Podcasts da Trinca','A Trinca Experience','Advisory','Outros'];
 const LS={get:()=>{try{return localStorage.painel31||''}catch{return ''}},set:v=>{try{v?localStorage.painel31=v:localStorage.removeItem('painel31')}catch{}}};
 let senha=LS.get(),dados=new Map,cham=new Set,cursor='',op='',timer,ult=0,rodando=false,MAX=60;
 const FX=['Até R$ 100 mil','De R$ 100 mil a R$ 500 mil','De R$ 500 mil a R$ 1 milhão','De R$ 1 milhão a R$ 5 milhões','De R$ 5 milhões a R$ 10 milhões','De R$ 10 milhões a R$ 50 milhões','Acima de R$ 50 milhões'],F26=['Ainda não faturo',...FX];
 F26.forEach(x=>$('ff').append(new Option(x,x)));
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-const ints=r=>(r.interesse||'').split('; ').filter(Boolean);
+const ints=r=>(r.interesse||'').split('; ').filter(Boolean).map(x=>x==='Mídia JJ Podcast'?'JJ Podcast':x);
 const norm=s=>(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const hora=d=>new Date(d).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'});
 const api=(q='',o={})=>fetch('/api/respostas'+q,{...o,headers:{'x-senha':senha}});
@@ -130,7 +130,7 @@ function linha(r){const li=el('li'),a=el('div'),b=el('div'),c=el('div'),d=el('di
   const z=el('a','b','WhatsApp');z.href='https://wa.me/'+t;z.target='_blank';z.rel='noopener';z.title=r.whatsapp;z.setAttribute('aria-label',`WhatsApp de ${r.nome}, ${r.whatsapp}`);
   const x=el('button','b del','Apagar');x.setAttribute('aria-label','Apagar resposta de '+r.nome);x.onclick=async()=>{if(!confirm(`Apagar a resposta de ${r.nome}? Não dá para desfazer.`))return;x.disabled=true;const k=await api('?id='+encodeURIComponent(r.id),{method:'DELETE'}).then(q=>q.ok,()=>false);if(k){dados.delete(r.id);tela()}else{x.disabled=false;alert('Não foi possível apagar. Tente de novo.')}};
   d.append(z,x);li.append(a,b,c,d);return li}
-$('csv').onclick=()=>{const cs=[['Enviado em',r=>hora(r.enviado)],['Nome','nome'],['WhatsApp','whatsapp'],['Cidade','cidade'],['Empresário','empresario'],['Empresa','empresa'],['Segmento','segmento'],['Faturamento 2026','faturamento-2026'],['Previsão 2027','previsao-2027'],['Objetivo 2027','objetivo-2027'],['Palavra do ano','palavra-do-ano'],['Busca do Joel','interesse'],['Outros','interesse-outros'],['Pediu para ser chamado',r=>cham.has(r.id)?'Sim':'Não']];
+$('csv').onclick=()=>{const cs=[['Enviado em',r=>hora(r.enviado)],['Nome','nome'],['WhatsApp','whatsapp'],['Cidade','cidade'],['Empresário','empresario'],['Empresa','empresa'],['Segmento','segmento'],['Faturamento 2026','faturamento-2026'],['Previsão 2027','previsao-2027'],['Objetivo 2027','objetivo-2027'],['Palavra do ano','palavra-do-ano'],['Busca do Joel',r=>ints(r).join('; ')],['Outros','interesse-outros'],['Pediu para ser chamado',r=>cham.has(r.id)?'Sim':'Não']];
   const q=v=>{v=String(v??'');if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
   const s='\ufeff'+[cs.map(c=>q(c[0])),...filtra().map(r=>cs.map(([,k])=>q(typeof k==='function'?k(r):r[k])))].map(l=>l.join(';')).join('\r\n');
   const a=el('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv;charset=utf-8'}));a.download='respostas-live-31-dezembro.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
