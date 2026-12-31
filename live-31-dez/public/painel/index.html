@@ -37,6 +37,14 @@ input,select{background:var(--field);border:1px solid var(--line);border-radius:
 .bar i{grid-column:1/-1;height:8px;border-radius:4px;background:var(--rule);overflow:hidden}.bar i::after{content:"";display:block;height:100%;width:var(--w);background:var(--gold);border-radius:4px}
 .pal{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;margin:0;max-height:210px;overflow:auto}
 .pal span{font-weight:600;overflow-wrap:anywhere}.pal small{color:var(--muted);font-weight:400;font-size:14px}
+.leg{display:flex;flex-wrap:wrap;gap:4px 20px;margin:0 0 12px;font-size:15px}.leg span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;background:var(--c)}
+.k26{--c:#8f96ab}.k27{--c:var(--gold)}
+.fx{display:grid;grid-template-columns:minmax(0,262px) minmax(0,1fr);gap:4px 16px;align-items:center;padding:7px 0}
+.fx div{display:grid;gap:3px}.fx p{margin:0;display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.1;font-variant-numeric:tabular-nums}
+.fx i{height:10px;border-radius:3px;background:var(--c);width:var(--w);min-width:2px}
+#seg{list-style:none;margin:0;padding:0;max-height:380px;overflow:auto}#seg li{display:flex;justify-content:space-between;gap:16px;padding:6px 0}#seg span{overflow-wrap:anywhere;min-width:0}
+@media(max-width:600px){.fx{grid-template-columns:minmax(0,1fr)}}
+.res:has(+.emp){margin-bottom:16px}
 .fil{display:grid;gap:10px;margin-bottom:10px}
 #lista{list-style:none;margin:0;padding:0}
 #lista li{border-top:1px solid var(--rule);padding:20px 0;display:grid;gap:14px}
@@ -45,9 +53,10 @@ input,select{background:var(--field);border:1px solid var(--line);border-radius:
 #lista p{margin:2px 0 0}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tags span{border:1px solid var(--gold);color:var(--gold2);border-radius:6px;padding:2px 9px;font-size:14px}
 dl{margin:0;display:grid;gap:8px}dt{color:var(--muted);font-size:14px}dd{margin:0;white-space:pre-line}
+.dados dl{grid-template-columns:1fr 1fr;gap:8px 16px}.dados dl div:nth-child(1){grid-column:1/-1}
 .ac{display:flex;gap:8px;align-items:start}.del{border-color:transparent;color:var(--muted)}
 .vazio{padding:48px 0;text-align:center;border-top:1px solid var(--rule)}
-@media(min-width:760px){.res{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) minmax(0,1.1fr)}.fil{grid-template-columns:1fr 230px}#lista li{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.3fr) auto;gap:24px}.ac{flex-direction:column;align-items:stretch}}
+@media(min-width:760px){.res{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) minmax(0,1.1fr)}.res.emp{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}.fil{grid-template-columns:1fr 220px 260px}#lista li{grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr) minmax(0,1.1fr) auto;gap:24px}.ac{flex-direction:column;align-items:stretch}}
 </style>
 </head>
 <body>
@@ -59,7 +68,11 @@ dl{margin:0;display:grid;gap:8px}dt{color:var(--muted);font-size:14px}dd{margin:
 <section class="card"><h2>O que buscam do Joel</h2><div id="bars"></div></section>
 <section class="card"><h2>Palavras do ano</h2><p class="pal" id="pal"></p></section>
 </div>
-<div class="fil"><input type="search" id="q" placeholder="Buscar nome, empresa, cidade, palavra" aria-label="Buscar"><select id="fe" aria-label="Filtrar por empresário"><option value="">Todas as pessoas</option><option value="Sim">Só empresários</option><option value="Não">Só não empresários</option></select></div>
+<div class="res emp">
+<section class="card"><h2>Faturamento das empresas</h2><p class="leg"><span class="k26">Em 2026</span><span class="k27">Previsão para 2027</span></p><div id="fat"></div></section>
+<section class="card"><h2>Segmentos</h2><ol id="seg"></ol></section>
+</div>
+<div class="fil"><input type="search" id="q" placeholder="Buscar nome, empresa, cidade, palavra" aria-label="Buscar"><select id="fe" aria-label="Filtrar por empresário"><option value="">Todas as pessoas</option><option value="Sim">Só empresários</option><option value="Não">Só não empresários</option></select><select id="ff" aria-label="Filtrar por faturamento em 2026"><option value="">Todo faturamento em 2026</option></select></div>
 <p class="m" id="qt"></p>
 <ul id="lista"></ul><p class="vazio m" id="vz" hidden></p>
 </main>
@@ -67,6 +80,8 @@ dl{margin:0;display:grid;gap:8px}dt{color:var(--muted);font-size:14px}dd{margin:
 const $=i=>document.getElementById(i),OPS=['Mentoria Clax Club','Mídia JJ Podcast','A Trinca Experience','Advisory','Outros'];
 const LS={get:()=>{try{return localStorage.painel31||''}catch{return ''}},set:v=>{try{v?localStorage.painel31=v:localStorage.removeItem('painel31')}catch{}}};
 let senha=LS.get(),dados=new Map,cursor='',op='',timer,ult=0,rodando=false,MAX=60;
+const FX=['Até R$ 100 mil','De R$ 100 mil a R$ 500 mil','De R$ 500 mil a R$ 1 milhão','De R$ 1 milhão a R$ 5 milhões','De R$ 5 milhões a R$ 10 milhões','De R$ 10 milhões a R$ 50 milhões','Acima de R$ 50 milhões'],F26=['Ainda não faturo',...FX];
+F26.forEach(x=>$('ff').append(new Option(x,x)));
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const ints=r=>(r.interesse||'').split('; ').filter(Boolean);
 const norm=s=>(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -87,13 +102,18 @@ async function busca(){if(rodando)return;rodando=true;
   }catch{const m='Sem conexão com o servidor. Tentando de novo.';if($('app').hidden){$('le').textContent=m;$('le').hidden=false}else{$('st').textContent=m;$('st').className='err'}}
   finally{rodando=false;clearTimeout(timer);if(senha)timer=setTimeout(busca,15000)}}
 function sair(m){senha='';LS.set('');dados.clear();cursor='';clearTimeout(timer);$('lista').replaceChildren();$('app').hidden=true;$('login').hidden=false;$('senha').value='';$('le').hidden=!m;$('le').textContent=m||'';$('senha').focus()}
-const filtra=()=>{const q=norm($('q').value.trim()),e=$('fe').value;return [...dados.values()].sort((a,b)=>a.id<b.id?1:-1).filter(r=>(!op||ints(r).includes(op))&&(!e||r.empresario===e)&&(!q||norm(Object.values(r).join(' ')).includes(q)))};
+const filtra=()=>{const q=norm($('q').value.trim()),e=$('fe').value;return [...dados.values()].sort((a,b)=>a.id<b.id?1:-1).filter(r=>(!op||ints(r).includes(op))&&(!e||r.empresario===e)&&(!$('ff').value||r['faturamento-2026']===$('ff').value)&&(!q||norm(Object.values(r).join(' ')).includes(q)))};
 function tela(){const t=[...dados.values()],n=t.length;$('n').textContent=n;$('nl').textContent=n===1?'resposta':'respostas';
   const e=t.filter(r=>r.empresario==='Sim').length,i=t.filter(r=>ints(r).length).length;$('ne').textContent=n?`${e} de empresários, ${i} com interesse marcado`:'';
   $('bars').replaceChildren(...OPS.map(o=>{const c=t.filter(r=>ints(r).includes(o)).length,b=el('button','bar');b.type='button';b.setAttribute('aria-pressed',op===o);const g=el('i');g.style.setProperty('--w',(n?c/n*100:0)+'%');b.append(el('span','',o),el('b','',c),g);b.onclick=()=>{op=op===o?'':o;MAX=60;tela()};return b}));
   const w=new Map;for(const r of t){const k=norm(r['palavra-do-ano']).trim();if(!k)continue;const v=w.get(k)||{t:r['palavra-do-ano'],c:0};v.c++;w.set(k,v)}
   const ws=[...w.values()].sort((a,b)=>b.c-a.c).slice(0,40),mx=ws[0]?.c||1;
-  $('pal').replaceChildren(...(ws.length?ws.map(v=>{const s=el('span','',v.t);s.style.fontSize=(16+(mx>1?16*(v.c-1)/(mx-1):0))+'px';if(v.c>1)s.append(' ',el('small','',v.c+'x'));return s}):[el('small','','As palavras aparecem aqui conforme as pessoas respondem.')]));lista()}
+  $('pal').replaceChildren(...(ws.length?ws.map(v=>{const s=el('span','',v.t);s.style.fontSize=(16+(mx>1?16*(v.c-1)/(mx-1):0))+'px';if(v.c>1)s.append(' ',el('small','',v.c+'x'));return s}):[el('small','','As palavras aparecem aqui conforme as pessoas respondem.')]));
+  const ct=(k,v)=>t.filter(r=>r[k]===v).length,ls=[['Ainda não fatura ou não sabe',ct('faturamento-2026','Ainda não faturo'),ct('previsao-2027','Ainda não sei')],...FX.map(x=>[x,ct('faturamento-2026',x),ct('previsao-2027',x)])],m=Math.max(1,...ls.flatMap(l=>[l[1],l[2]]));
+  $('fat').replaceChildren(...ls.map(([x,a,b])=>{const d=el('div','fx'),g=el('div');[[a,'k26','Em 2026'],[b,'k27','Previsão para 2027']].forEach(([v,c,n])=>{const q=el('p',c),i=el('i');i.style.setProperty('--w',`calc(${v/m} * (100% - 44px))`);const z=el('b','',v);z.setAttribute('aria-label',n+': '+v);q.append(i,z);g.append(q)});d.append(el('span','',x),g);return d}));
+  const sg=new Map;for(const r of t){const k=norm(r.segmento).trim();if(!k)continue;const v=sg.get(k)||{t:r.segmento,c:0};v.c++;sg.set(k,v)}
+  const so=[...sg.values()].sort((a,b)=>b.c-a.c||a.t.localeCompare(b.t));$('seg').replaceChildren(...(so.length?so.map(v=>{const l=el('li');l.append(el('span','',v.t),el('b','',v.c));return l}):[el('li','m','Os segmentos aparecem aqui conforme as pessoas respondem.')]));
+  lista()}
 function lista(){const f=filtra();$('qt').textContent=dados.size?`Mostrando ${Math.min(f.length,MAX)} de ${f.length}${op?' com interesse em '+op:''}`:'';
   $('lista').replaceChildren(...f.slice(0,MAX).map(linha));
   if(f.length>MAX){const li=el('li'),b=el('button','b','Mostrar mais');b.onclick=()=>{MAX+=60;lista()};li.append(b);$('lista').append(li)}
@@ -101,7 +121,7 @@ function lista(){const f=filtra();$('qt').textContent=dados.size?`Mostrando ${Ma
 function linha(r){const li=el('li'),a=el('div'),b=el('div'),c=el('div'),d=el('div','ac');
   a.append(el('h3','',r.nome),el('p','m',r.cidade),el('p','m',hora(r.enviado)));const g=el('div','tags');ints(r).forEach(x=>g.append(el('span','',x)));a.append(g);
   const dl=(box,ps)=>{const l=el('dl');ps.forEach(([k,v])=>{if(v){const x=el('div');x.append(el('dt','',k),el('dd','',v));l.append(x)}});box.append(l)};
-  dl(b,[[r.empresario==='Sim'?'Empresa':'Empresário','Sim'===r.empresario?[r.empresa,r.segmento].filter(Boolean).join(', '):'Não'],['Empresa',r.empresario==='Não'?[r.empresa,r.segmento].filter(Boolean).join(', '):''],['Faturamento em 2026',r['faturamento-2026']],['Previsão para 2027',r['previsao-2027']]]);
+  const ni=v=>v||'Não informado';dl(b,[['Empresário',r.empresario],['Empresa',ni(r.empresa)],['Segmento',ni(r.segmento)],['Faturamento em 2026',ni(r['faturamento-2026'])],['Previsão para 2027',ni(r['previsao-2027'])]]);b.className='dados';
   dl(c,[['Palavra do ano',r['palavra-do-ano']],['Objetivo para 2027',r['objetivo-2027']],['Outros: o que busca',r['interesse-outros']]]);
   let t=r.whatsapp.replace(/\D/g,'').replace(/^0+/,'');if(t.length<=11)t='55'+t;
   const z=el('a','b','WhatsApp');z.href='https://wa.me/'+t;z.target='_blank';z.rel='noopener';z.title=r.whatsapp;z.setAttribute('aria-label',`WhatsApp de ${r.nome}, ${r.whatsapp}`);
@@ -111,7 +131,7 @@ $('csv').onclick=()=>{const cs=[['Enviado em',r=>hora(r.enviado)],['Nome','nome'
   const q=v=>{v=String(v??'');if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
   const s='\ufeff'+[cs.map(c=>q(c[0])),...filtra().map(r=>cs.map(([,k])=>q(typeof k==='function'?k(r):r[k])))].map(l=>l.join(';')).join('\r\n');
   const a=el('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv;charset=utf-8'}));a.download='respostas-live-31-dezembro.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
-$('q').oninput=$('fe').onchange=()=>{MAX=60;lista()};$('sair').onclick=()=>sair();
+$('q').oninput=$('fe').onchange=$('ff').onchange=()=>{MAX=60;lista()};$('sair').onclick=()=>sair();
 $('login').firstElementChild.onsubmit=e=>{e.preventDefault();senha=$('senha').value.trim();$('le').hidden=true;busca()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&senha)busca()});
 if(senha)busca();else $('senha').focus();
