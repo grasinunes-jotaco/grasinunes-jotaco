@@ -7,6 +7,8 @@
 <meta name="description" content="Conte onde você está em 2026, para onde vai em 2027 e qual é a sua palavra do ano.">
 <meta property="og:title" content="Live de 31 de dezembro">
 <meta property="og:description" content="Conte para onde você vai em 2027 e qual é a sua palavra do ano.">
+<meta property="og:image" content="https://live-31-dezembro-2026.netlify.app/capa.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b0c10">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,7 +19,10 @@
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'Space Grotesk',system-ui,sans-serif}
 .page{max-width:1080px;margin:auto;padding:0 20px 64px}
-header{padding:44px 0 32px}
+header{margin:0 -20px;padding:0 0 32px;position:relative}
+header img{display:block;width:100%;height:min(92vw,56vh);object-fit:cover;object-position:52% 12%}
+header::before{content:"";position:absolute;inset:0 0 auto;height:min(92vw,56vh);background:linear-gradient(transparent 45%,var(--bg) 98%)}
+.t{position:relative;padding:0 20px;margin-top:-72px}
 h1{margin:0;font-size:22px;line-height:1.3;font-weight:600}
 .year{font-size:clamp(104px,35vw,190px);line-height:.86;font-weight:700;letter-spacing:-.045em;color:var(--gold);margin:14px 0 22px -.04em}
 header p{margin:0;color:var(--muted);font-size:18px;max-width:28em}
@@ -47,12 +52,12 @@ button:hover{background:var(--gold2)}button:disabled{opacity:.65;cursor:wait}
 #ok h2{font-size:28px;line-height:1.2;margin:0 0 24px}
 #ok p{margin:0 0 4px;color:var(--muted)}
 #ok strong{display:block;color:var(--gold);font-weight:700;letter-spacing:-.04em;line-height:1.1;font-size:clamp(42px,11vw,84px);overflow-wrap:anywhere}
-@media(min-width:900px){.page{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px}header{position:sticky;top:0;align-self:start;padding-top:72px}main{padding-top:64px}.card{padding:32px 32px 10px}.two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}}
+@media(min-width:900px){.page{max-width:none;padding:0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}header{margin:0;padding:0;position:sticky;top:0;height:100vh;overflow:hidden}header img{height:100%;object-position:54% 0}header::before{inset:0;height:auto;background:linear-gradient(transparent 38%,rgba(11,12,16,.88) 78%,var(--bg))}.t{position:absolute;inset:auto 0 0;margin:0;padding:0 48px 48px}.year{font-size:clamp(120px,14vw,210px)}main{width:100%;max-width:720px;margin:auto;padding:56px 48px 64px}.card{padding:32px 32px 10px}.two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}}
 </style>
 </head>
 <body>
 <div class="page">
-<header><h1>Live de 31 de dezembro</h1><div class="year" aria-hidden="true">2027</div><p>Conte onde você está em 2026, para onde vai em 2027 e qual é a sua palavra do ano.</p></header>
+<header><img src="foto.jpg" width="1340" height="1283" alt="" fetchpriority="high"><div class="t"><h1>Live de 31 de dezembro</h1><div class="year" aria-hidden="true">2027</div><p>Conte onde você está em 2026, para onde vai em 2027 e qual é a sua palavra do ano.</p></div></header>
 <main>
 <form name="live-31-dez-2026" method="POST" data-netlify="true" netlify-honeypot="site-url" novalidate>
 <p class="hp" aria-hidden="true"><label>Não preencha <input name="site-url" tabindex="-1" autocomplete="off"></label></p>
