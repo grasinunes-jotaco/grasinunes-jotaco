@@ -48,6 +48,7 @@ textarea{min-height:120px;resize:vertical;display:block}
 .op input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--gold)}
 .op b{display:block;font-size:18px;font-weight:600;line-height:1.3}
 .op small{display:block;font-size:15px;color:var(--muted);font-weight:400;margin-top:2px}
+.out{display:block;cursor:default}.out label{display:flex;gap:14px;margin:0 0 12px;cursor:pointer}.out textarea{min-height:96px;background:var(--card)}
 .op:has(:checked){border-color:var(--gold);background:#26230f}
 .word input[type=text]{background:none;border:0;border-bottom:2px solid var(--gold);border-radius:0;padding:4px 0;color:var(--gold2);font-size:clamp(34px,9vw,54px);font-weight:700;letter-spacing:-.03em;line-height:1.2}
 .word input::placeholder{color:#857439}
@@ -95,6 +96,8 @@ button:hover{background:var(--gold2)}button:disabled{opacity:.65;cursor:wait}
 <label class="op"><input type="checkbox" name="interesse" value="Mídia JJ Podcast" aria-describedby="op1"><span><b>Mídia JJ Podcast</b><small id="op1">O time entra em contato e explica as opções</small></span></label>
 <label class="op"><input type="checkbox" name="interesse" value="A Trinca Experience" aria-describedby="op2"><span><b>A Trinca Experience</b><small id="op2">O time entra em contato e explica as opções</small></span></label>
 <label class="op"><input type="checkbox" name="interesse" value="Advisory" aria-describedby="op3"><span><b>Advisory</b><small id="op3">O time entra em contato e explica as opções</small></span></label>
+<div class="op out f"><label><input type="checkbox" id="outros" name="interesse" value="Outros"><span><b>Outros</b></span></label>
+<textarea id="outros-texto" name="interesse-outros" maxlength="500" aria-label="Outros: escreva o que você busca" placeholder="Escreva aqui o que você busca"></textarea></div>
 </div></fieldset></section>
 <button>Enviar respostas</button>
 <p class="e" id="fail" role="alert" hidden>Não foi possível enviar. Suas respostas continuam aqui: confira a internet e tente de novo.</p>
@@ -111,7 +114,9 @@ const mark=(el,bad)=>{const box=el.closest('.f'),id='e-'+el.name;let m=$(id);
 const bad=el=>el.type==='tel'?!/^\d{10,15}$/.test(el.value.replace(/\D/g,'')):el.type==='radio'?!f.elements[el.name].value:!el.value.trim();
 const sync=()=>{const n=f.elements.empresario.value==='Não';$('opc').hidden=!n;biz.querySelectorAll('input,select').forEach(x=>{x.required=!n;if(n)mark(x,false)})};
 sync();addEventListener('pageshow',sync);
-f.addEventListener('input',e=>{if(e.target.name==='empresario')sync();if(e.target.required&&!bad(e.target))mark(e.target,false)});
+const ot=$('outros'),tx=$('outros-texto');
+const so=()=>{tx.required=ot.checked;if(!ot.checked)mark(tx,false)};so();addEventListener('pageshow',so);
+f.addEventListener('input',e=>{if(e.target===tx)ot.checked=!!tx.value.trim();if(e.target===tx||e.target===ot)so();if(e.target.name==='empresario')sync();if(e.target.required&&!bad(e.target))mark(e.target,false)});
 f.addEventListener('submit',async e=>{e.preventDefault();$('fail').hidden=true;
   const req=[...f.querySelectorAll('[required]')].filter(x=>!x.matches(':disabled'));
   req.forEach(x=>mark(x,bad(x)));const first=req.find(bad);if(first)return first.focus();
