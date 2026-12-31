@@ -20,9 +20,9 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'Space Grotesk',system-ui,sans-serif}
 .page{max-width:1080px;margin:auto;padding:0 20px 64px}
 header{margin:0 -20px;padding:0 0 32px;position:relative}
-header img{display:block;width:100%;height:min(92vw,56vh);object-fit:cover;object-position:52% 12%}
-header::before{content:"";position:absolute;inset:0 0 auto;height:min(92vw,56vh);background:linear-gradient(transparent 45%,var(--bg) 98%)}
-.t{position:relative;padding:0 20px;margin-top:-104px}
+header img{display:block;width:100%;height:min(82vw,56vh);object-fit:cover;object-position:45% 0}
+header::before{content:"";position:absolute;inset:0 0 auto;height:min(82vw,56vh);background:linear-gradient(transparent 45%,var(--bg) 98%)}
+.t{position:relative;padding:0 20px;margin-top:-76px}
 h1{margin:0;font-size:22px;line-height:1.3;font-weight:600}
 h1 b{display:block;font-size:clamp(50px,16.4vw,86px);line-height:1;font-weight:700;letter-spacing:-.045em;margin-top:4px;white-space:nowrap}
 .year{font-size:clamp(104px,35vw,190px);line-height:.86;font-weight:700;letter-spacing:-.045em;color:var(--gold);margin:8px 0 22px -.04em}
@@ -61,12 +61,12 @@ button:hover{background:var(--gold2)}button:disabled{opacity:.65;cursor:wait}
 #ok h2{font-size:28px;line-height:1.2;margin:0 0 24px}
 #ok p{margin:0 0 4px;color:var(--muted)}
 #ok strong{display:block;color:var(--gold);font-weight:700;letter-spacing:-.04em;line-height:1.1;font-size:clamp(42px,11vw,84px);overflow-wrap:anywhere}
-@media(min-width:900px){.page{max-width:none;padding:0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}header{margin:0;padding:0;position:sticky;top:0;height:100vh;overflow:hidden}header img{height:100%;object-position:54% 0}header::before{inset:0;height:auto;background:linear-gradient(transparent 38%,rgba(11,12,16,.88) 78%,var(--bg))}.t{position:absolute;inset:auto 0 0;margin:0;padding:0 48px 48px}h1 b{font-size:clamp(56px,6.55vw,98px)}.year{font-size:clamp(120px,14vw,210px)}main{width:100%;max-width:720px;margin:auto;padding:56px 48px 64px}.card{padding:32px 32px 10px}.two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}}
+@media(min-width:900px){.page{max-width:none;padding:0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}header{margin:0;padding:0;position:sticky;top:0;height:100vh;overflow:hidden}header img{height:76vh;object-position:66% 0}header::before{height:76vh;background:linear-gradient(transparent 42%,rgba(11,12,16,.8) 78%,var(--bg) 99%)}.t{position:absolute;inset:auto 0 0;margin:0;padding:0 48px 48px}h1 b{font-size:clamp(56px,6.55vw,98px)}.year{font-size:clamp(120px,14vw,210px)}main{width:100%;max-width:720px;margin:auto;padding:56px 48px 64px}.card{padding:32px 32px 10px}.two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}}
 </style>
 </head>
 <body>
 <div class="page">
-<header><img src="foto.jpg" width="1340" height="1283" alt="" fetchpriority="high"><div class="t"><h1>Live 31 de dezembro <b>JOEL JOTA</b></h1><div class="year" aria-hidden="true">2027</div><p>Conte onde você está em 2026, para onde vai em 2027 e qual é a sua palavra do ano.</p></div></header>
+<header><img src="foto.jpg" width="1800" height="1200" alt="" fetchpriority="high"><div class="t"><h1>Live 31 de dezembro <b>JOEL JOTA</b></h1><div class="year" aria-hidden="true">2027</div><p>Conte onde você está em 2026, para onde vai em 2027 e qual é a sua palavra do ano.</p></div></header>
 <main>
 <form name="live-31-dez-2026" method="POST" data-netlify="true" netlify-honeypot="site-url" novalidate>
 <p class="hp" aria-hidden="true"><label>Não preencha <input name="site-url" tabindex="-1" autocomplete="off"></label></p>
@@ -122,8 +122,10 @@ f.addEventListener('submit',async e=>{e.preventDefault();$('fail').hidden=true;
   req.forEach(x=>mark(x,bad(x)));const first=req.find(bad);if(first)return first.focus();
   const b=f.querySelector('button');b.disabled=true;b.textContent='Enviando…';
   try{const d=new URLSearchParams(new FormData(f));const it=d.getAll('interesse');d.delete('interesse');d.set('interesse',it.join('; '));d.set('form-name','live-31-dez-2026');
-    const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:d.toString()});
-    if(!r.ok)throw 0;$('w').textContent=f.elements['palavra-do-ano'].value.trim();f.hidden=true;$('ok').hidden=false;$('ok').focus();scrollTo(0,0)
+    const post=u=>fetch(u,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:d.toString()}).then(r=>r.ok,()=>false);
+    // O painel lê /api/responder; o Netlify Forms guarda uma cópia.
+    const copia=post('/');if(!await post('/api/responder')&&!await copia)throw 0;
+    $('w').textContent=f.elements['palavra-do-ano'].value.trim();f.hidden=true;$('ok').hidden=false;$('ok').focus();scrollTo(0,0)
   }catch{$('fail').hidden=false}
   b.disabled=false;b.textContent='Enviar respostas'});
 </script>
